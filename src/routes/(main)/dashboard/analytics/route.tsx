@@ -19,7 +19,10 @@ const loadData = createServerFn({ method: "GET" }).handler(async () => {
   await requireSession();
   const { requestReference } = await import("@/server/request-reference.server");
   const { readAnalytics } = await import("@/server/data/analytics");
-  return readAnalytics({ renderedAt: requestReference() });
+  const { metricHistory } = await import("@/server/db/fixtures/metric-history.server");
+  const renderedAt = requestReference();
+  const data = await readAnalytics({ renderedAt: renderedAt });
+  return { ...data, renderedAt, history: metricHistory(renderedAt, [0, 2, -3, 4, -2]) };
 });
 
 export const Route = createFileRoute("/(main)/dashboard/analytics")({
@@ -41,7 +44,7 @@ function PageContent() {
 
       <Tabs defaultValue="overview" className="flex min-w-0 flex-col gap-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <TabsList className="group-data-horizontal/tabs:h-auto max-w-full flex-wrap justify-start gap-1 [&_[role=tab]]:h-7">
+          <TabsList className="max-w-full flex-wrap justify-start gap-1 group-data-horizontal/tabs:h-auto [&_[role=tab]]:h-7">
             <TabsTrigger className="text-muted-foreground" value="overview">
               Overview
             </TabsTrigger>

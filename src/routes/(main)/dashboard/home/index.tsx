@@ -5,7 +5,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { DashboardCard, PageHeader, SectionHeader, StatCard } from "@/components/blocks";
 import { CardContent } from "@/components/ui/card";
 import { requireAppRoute } from "@/lib/auth/app-route";
-import type { Task } from "@/server/data/projects.types";
+import { addCivilDays, type Task } from "@/server/data/projects.types";
 
 import { displayDate, relativeDueDate, searchSchema } from "../projects/-components/project-search";
 import { ProjectSummaryCard } from "../projects/-components/project-summary-card";
@@ -35,6 +35,14 @@ function WorkList({
   home: Home;
   className?: string;
 }) {
+  const weekEnd = addCivilDays(home.sampleDate, (7 - new Date(home.sampleDate).getUTCDay()) % 7);
+  const groups = ["Overdue", "Today", "This week", "Later", "Unscheduled"];
+  const bucket = (task: Task) => {
+    if (!task.dueDate) return 4;
+    if (task.dueDate < home.sampleDate) return 0;
+    if (task.dueDate === home.sampleDate) return 1;
+    return task.dueDate <= weekEnd ? 2 : 3;
+  };
   return (
     <DashboardCard className={className}>
       <SectionHeader
@@ -48,39 +56,50 @@ function WorkList({
       />
       <CardContent>
         {tasks.length ? (
-          <ul className="divide-y">
-            {tasks.map((task) => {
-              const project = home.projects.find((p) => p.id === task.projectId);
-              return (
-                <li key={task.id} className="flex items-center gap-3 py-3 first:pt-0 last:pb-0">
-                  <div className="min-w-0 flex-1">
-                    <Link
-                      className="hover:text-primary font-medium break-words hover:underline"
-                      to="/dashboard/projects/$projectId/list"
-                      params={{ projectId: task.projectId }}
-                      search={searchSchema.parse({ query: task.title, limit: 10 })}
-                    >
-                      {task.title}
-                    </Link>
-                    <p className="text-muted-foreground mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
-                      <span>
-                        {taskKey(task)} · {project?.name ?? "Project"}
-                      </span>
-                      <TaskStatusLabel status={task.status} />
-                    </p>
-                  </div>
-                  <time
-                    className="text-muted-foreground shrink-0 text-xs"
-                    dateTime={task.dueDate ?? undefined}
-                    title={displayDate(task.dueDate)}
-                  >
-                    {relativeDueDate(task.dueDate, home.sampleDate)}
-                  </time>
-                  <PersonAvatar person={task.assignee} />
-                </li>
-              );
-            })}
-          </ul>
+          groups.map((group, index) => {
+            const rows = tasks.filter((task) => bucket(task) === index);
+            return rows.length ? (
+              <section key={group} className="mb-4 last:mb-0">
+                <h3 className="text-muted-foreground mb-2 flex justify-between border-b pb-2 text-xs font-medium">
+                  {group}
+                  <span>{rows.length}</span>
+                </h3>
+                <ul className="divide-y">
+                  {rows.map((task) => {
+                    const project = home.projects.find((p) => p.id === task.projectId);
+                    return (
+                      <li key={task.id} className="flex items-center gap-3 py-3 first:pt-0 last:pb-0">
+                        <div className="min-w-0 flex-1">
+                          <Link
+                            className="hover:text-primary font-medium break-words hover:underline"
+                            to="/dashboard/projects/$projectId/list"
+                            params={{ projectId: task.projectId }}
+                            search={searchSchema.parse({ query: task.title, limit: 10 })}
+                          >
+                            {task.title}
+                          </Link>
+                          <p className="text-muted-foreground mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
+                            <span>
+                              {taskKey(task)} · {project?.name ?? "Project"}
+                            </span>
+                            <TaskStatusLabel status={task.status} />
+                          </p>
+                        </div>
+                        <time
+                          className="text-muted-foreground shrink-0 text-xs"
+                          dateTime={task.dueDate ?? undefined}
+                          title={displayDate(task.dueDate)}
+                        >
+                          {relativeDueDate(task.dueDate, home.sampleDate)}
+                        </time>
+                        <PersonAvatar person={task.assignee} />
+                      </li>
+                    );
+                  })}
+                </ul>
+              </section>
+            ) : null;
+          })
         ) : (
           <p className="text-muted-foreground py-4">
             {title === "My tasks" ? "No open tasks assigned to this member." : "No upcoming deadlines."}
@@ -116,10 +135,23 @@ function Page() {
         }
       />
       <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
-        <StatCard label="Open tasks" value={home.metrics.open} />
-        <StatCard label="Overdue" value={home.metrics.overdue} />
-        <StatCard label="Completed" value={home.metrics.completed} />
-        <StatCard label="Active projects" value={home.activeProjects} />
+        <StatCard
+          emphasis="hero"
+          comparison={`${home.metrics.overdue} overdue`}
+          label="Open tasks"
+          value={home.metrics.open}
+        />
+        <StatCard comparison="Past due and still open" label="Overdue" value={home.metrics.overdue} />
+        <StatCard
+          comparison={`${home.metrics.progress}% of non-canceled work`}
+          label="Completed"
+          value={home.metrics.completed}
+        />
+        <StatCard
+          comparison={`Of ${home.projects.length} projects`}
+          label="Active projects"
+          value={home.activeProjects}
+        />
       </div>
       <div className="grid items-start gap-5 xl:grid-cols-2">
         <WorkList

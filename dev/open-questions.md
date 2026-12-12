@@ -310,3 +310,7 @@ Delivery: PR #86; isolated preview version `00e364fc-3be7-49e8-a1da-e50bba85dc18
 PR #87 implements the canvas and passes automated verification: 148 full-catalog four-state axe/runtime checks, hosted Assistant verification, keyboard controls, accessible names/regions/status announcements, reduced motion, recorded create/edit/refresh, five synthetic provider adapters, identity/stale-patch/Stop/session tests and all npm Assistant suites. The preview is recorded-only with ASSETS and no secrets.
 
 A hands-on VoiceOver/NVDA interaction pass was not performed. The screen-reader portion of task 004's accessibility acceptance remains unchecked for reviewer verification; browser accessibility-tree inspection and axe are the available evidence, not a claim of an actual screen-reader session. No implementation decision or scope expansion is pending. Evidence: https://github.com/moeghashim/tenboards/tree/pr-assets/pr-87.
+
+## v0.12 / 002 — Dashboard inventory
+
+The approved task mentions 14 dashboards. The catalog and generated routes contain ten dashboard destinations plus Home. No legacy v1 routes are present at 42a27157. This stack covers all ten and Home and follows the no-new-routes decision. Can the reviewer reconcile the historical count for release?

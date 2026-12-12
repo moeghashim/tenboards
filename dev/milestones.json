@@ -274,7 +274,7 @@
       "tasks": ["001-shell-command", "002-data-storytelling", "003-mobile", "004-states-motion"],
       "taskStatuses": {
         "001-shell-command": "in review",
-        "002-data-storytelling": "planned",
+        "002-data-storytelling": "in review",
         "003-mobile": "planned",
         "004-states-motion": "planned"
       }

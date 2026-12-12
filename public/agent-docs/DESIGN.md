@@ -217,3 +217,7 @@ a brand overlaps success or warning hues. Never hand-edit primary tokens.
 ## Shell and command layer (v0.12)
 
 The catalog owns section and title. Pages without a heading opt into the shell PageHeader. PageActions mounts route controls in the header after hydration. Sticky mode adds a surface and hairline on scroll. Browser-local visits rank four dashboard links and supply five recent destinations. Search reads are session-guarded on demand. Shortcuts yield to editors, IME and dialogs.
+
+## Data storytelling blocks (v0.12)
+
+Use a single hero metric with larger tabular type, a decorative trend and a quieter comparison. Sample histories use the serialized request date and are omitted for connected databases. Weekly activity uses Monday buckets and mean daily counts indexed to 100. Report rows keep original units. Dashes, legend buttons, reference lines and data tables preserve series identity. Home separates overdue and unscheduled work from calendar groups.

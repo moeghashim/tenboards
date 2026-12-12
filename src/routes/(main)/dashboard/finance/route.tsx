@@ -22,7 +22,10 @@ const loadData = createServerFn({ method: "GET" }).handler(async () => {
   await requireSession();
   const { requestReference } = await import("@/server/request-reference.server");
   const { readFinance } = await import("@/server/data/finance");
-  return readFinance({ renderedAt: requestReference() });
+  const { metricHistory } = await import("@/server/db/fixtures/metric-history.server");
+  const renderedAt = requestReference();
+  const data = await readFinance({ renderedAt: renderedAt });
+  return { ...data, renderedAt, history: metricHistory(renderedAt, [0, 2, 3, 4]) };
 });
 
 export const Route = createFileRoute("/(main)/dashboard/finance")({

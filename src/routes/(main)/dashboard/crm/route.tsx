@@ -12,7 +12,10 @@ const loadData = createServerFn({ method: "GET" }).handler(async () => {
   await requireSession();
   const { requestReference } = await import("@/server/request-reference.server");
   const { readCrm } = await import("@/server/data/crm");
-  return readCrm({ renderedAt: requestReference() });
+  const { metricHistory } = await import("@/server/db/fixtures/metric-history.server");
+  const renderedAt = requestReference();
+  const data = await readCrm({ renderedAt: renderedAt });
+  return { ...data, renderedAt, history: metricHistory(renderedAt, [0, -2, 3, 4]) };
 });
 
 export const Route = createFileRoute("/(main)/dashboard/crm")({

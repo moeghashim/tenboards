@@ -1,3 +1,7 @@
+import { getRouteApi } from "@tanstack/react-router";
+
+import { TrendingDown, TrendingUp } from "lucide-react";
+
 import {
   chartAxis,
   chartCursor,
@@ -23,21 +27,36 @@ import { useEcommerce } from "./ecommerce-context";
 const config = seriesConfig({ revenue: "Revenue", profit: "Profit" });
 
 export function KpiStrip() {
+  const { history } = getRouteApi("/(main)/dashboard/ecommerce").useLoaderData();
   const { metrics, revenueOverviewData, revenueCaption } = useEcommerce();
   const motion = useChartMotion();
   return (
     <div className="grid min-w-0 gap-4 xl:col-span-12 xl:grid-cols-12">
       <div className="grid min-w-0 gap-4 sm:grid-cols-2 xl:col-span-5">
-        {metrics.map((metric) => (
+        {metrics.map((metric, index) => (
           <StatCard
+            emphasis={index === 0 ? "hero" : undefined}
+            sparkline={history[index]}
+            comparison={metric.help}
             key={metric.label}
             density="compact"
             label={metric.label}
             value={metric.value}
-            help={
-              <>
-                <span className={metric.positive ? "text-success" : "text-danger"}>{metric.change}</span> {metric.help}
-              </>
+            trend={
+              <span
+                className={
+                  metric.positive
+                    ? "text-success flex items-center gap-1 text-xs"
+                    : "text-danger flex items-center gap-1 text-xs"
+                }
+              >
+                {metric.change.startsWith("+") ? (
+                  <TrendingUp className="size-4" />
+                ) : (
+                  <TrendingDown className="size-4" />
+                )}
+                {metric.change}
+              </span>
             }
           />
         ))}
