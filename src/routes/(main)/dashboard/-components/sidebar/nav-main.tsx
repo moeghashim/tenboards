@@ -1,10 +1,11 @@
-import { useState } from "react";
+import { useContext, useState } from "react";
 
 import { Link, useRouterState } from "@tanstack/react-router";
 
 import { cn } from "cn";
-import { ChevronRight } from "lucide-react";
+import { ChevronRight, LayoutGrid } from "lucide-react";
 
+import { Visits } from "@/components/navigation/visits";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import {
   DropdownMenu,
@@ -26,6 +27,7 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar";
 import type { ProjectNavigationData } from "@/navigation/project-destinations";
+import { jumps } from "@/navigation/shortcuts";
 import type {
   AppPath,
   NavBadge,
@@ -34,6 +36,7 @@ import type {
   NavMainLinkItem,
   NavMainParentItem,
 } from "@/navigation/sidebar/sidebar-items";
+import { primaryOrder } from "@/navigation/sidebar/sidebar-items";
 
 import type { useProjectExpansion } from "./project-expansion";
 import { ProjectNavigation } from "./project-navigation";
@@ -87,12 +90,14 @@ function hasSubItems(item: NavMainItem): item is NavMainParentItem {
   return Boolean(item.subItems?.length);
 }
 
-const primaryOrder = ["home", "projects", "email", "chat", "assistant"];
 const primaryIds = new Set(primaryOrder);
 
 export function NavMain({ items, navigation, expansion }: NavMainProps) {
   const path = useRouterState({ select: (state) => state.location.pathname });
 
+  const { counts } = useContext(Visits);
+  const score = (item: NavMainItem) => (hasSubItems(item) ? 0 : (counts[item.url] ?? 0));
+  const top = (items: NavMainItem[]) => [...items].sort((a, b) => score(b) - score(a)).slice(0, 4);
   const isItemActive = (item: NavMainItem) => {
     if (hasSubItems(item)) {
       return item.subItems.some((sub) => path.startsWith(sub.url));
@@ -138,7 +143,7 @@ export function NavMain({ items, navigation, expansion }: NavMainProps) {
           >
             <SidebarGroupContent>
               <SidebarMenu>
-                {group.items
+                {(group.label === "Dashboards" ? top(group.items) : group.items)
                   .filter((item) => !primaryIds.has(item.id))
                   .map((item) => (
                     <NavItem
@@ -149,6 +154,20 @@ export function NavMain({ items, navigation, expansion }: NavMainProps) {
                       isSubmenuOpen={isSubmenuOpen}
                     />
                   ))}
+                {group.label === "Dashboards" && (
+                  <SidebarMenuItem>
+                    <SidebarMenuButton
+                      tooltip="All dashboards"
+                      isActive={group.items.some(isItemActive) && !top(group.items).some(isItemActive)}
+                      onClick={(e) =>
+                        document.dispatchEvent(new CustomEvent("tenboards:dashboards", { detail: e.currentTarget }))
+                      }
+                    >
+                      <LayoutGrid />
+                      <span>All dashboards…</span>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                )}
               </SidebarMenu>
             </SidebarGroupContent>
           </NavSection>
@@ -223,7 +242,7 @@ function NavLinkItem({ item, isActive, showIconFallback }: NavLinkItemProps) {
         }
         aria-disabled={item.disabled}
         aria-current={isActive ? "page" : undefined}
-        tooltip={item.title}
+        tooltip={[item.title, jumps.find((j) => j.path === item.url)?.hint].filter(Boolean).join(" · ")}
         isActive={isActive}
       >
         <NavLinkIcon item={item} showFallback={showIconFallback} />

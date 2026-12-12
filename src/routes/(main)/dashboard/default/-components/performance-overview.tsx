@@ -48,7 +48,7 @@ export function PerformanceOverview() {
 
   const motion = useChartMotion();
   return (
-    <Card className="@container/card">
+    <Card id="activity" className="@container/card">
       <SectionHeader
         title="Customer Activity"
         description={

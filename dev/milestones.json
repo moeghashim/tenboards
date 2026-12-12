@@ -270,10 +270,10 @@
     },
     {
       "id": "v0.12-experience",
-      "status": "planned",
+      "status": "in progress",
       "tasks": ["001-shell-command", "002-data-storytelling", "003-mobile", "004-states-motion"],
       "taskStatuses": {
-        "001-shell-command": "planned",
+        "001-shell-command": "in review",
         "002-data-storytelling": "planned",
         "003-mobile": "planned",
         "004-states-motion": "planned"

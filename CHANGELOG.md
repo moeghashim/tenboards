@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.12.0 — Experience upgrade (unreleased)
+
+- Open quick search with ⌘K or Ctrl+K to find pages, workspace records and actions. Press ? for keyboard shortcuts or [ to toggle navigation.
+
 ## v0.11.0 — Brand colour (2026-11-11)
 
 Release: [v0.11.0](https://github.com/moeghashim/tenboards/releases/tag/v0.11.0). Merged as #89.

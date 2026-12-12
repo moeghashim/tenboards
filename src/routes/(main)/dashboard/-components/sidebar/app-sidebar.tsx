@@ -37,7 +37,11 @@ export function AppSidebar({
     navigation.projects.map((p) => p.id),
     pathname,
   );
-  const { setOpenMobile } = useSidebar();
+  const { setOpenMobile, toggleSidebar } = useSidebar();
+  useEffect(() => {
+    document.addEventListener("tenboards:sidebar", toggleSidebar);
+    return () => document.removeEventListener("tenboards:sidebar", toggleSidebar);
+  }, [toggleSidebar]);
   useEffect(() => router.subscribe("onResolved", () => setOpenMobile(false)), [router, setOpenMobile]);
   const { sidebarVariant, sidebarCollapsible, isSynced } = usePreferencesStore(
     useShallow((s) => ({

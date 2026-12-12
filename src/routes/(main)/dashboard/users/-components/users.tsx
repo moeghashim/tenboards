@@ -1,5 +1,6 @@
 import * as React from "react";
 
+import { useRouterState } from "@tanstack/react-router";
 import {
   type ColumnFiltersState,
   type ColumnVisibilityState,
@@ -42,6 +43,13 @@ export function Users({ users }: { users: UserRow[] }) {
     pageSize: 10,
   });
 
+  const hash = useRouterState({ select: (s) => s.location.hash });
+  React.useEffect(() => {
+    if (hash && users.some((user) => user.email === hash)) {
+      setColumnFilters([{ id: "search", value: hash }]);
+      setPagination((p) => ({ ...p, pageIndex: 0 }));
+    }
+  }, [hash, users]);
   const table = useTable({
     features: dataTableFeatures,
     data: users,

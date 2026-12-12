@@ -15,6 +15,8 @@ Point Codex or Claude Code at a clone and ask for a dashboard or page. Agents ge
 
 v0.10.1 refines controls with one accessible field/outline recipe, clearable filters, searchable role options, quieter toolbars and aligned filter rows. Active filters keep their value and clear button inside one tinted control; menu search uses a borderless icon row. See the kit’s Controls example.
 
+Open quick search with ⌘K or Ctrl+K to find pages, workspace records and actions. Press ? for keyboard shortcuts or [ to toggle navigation.
+
 ## Build with an agent
 
 Start a fresh Codex or Claude Code session in your clone and ask, for example, “add a Sales dashboard with revenue KPIs and a top-products table” or “add a Vendors page listing vendors”.

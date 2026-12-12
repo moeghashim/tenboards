@@ -140,6 +140,7 @@ export function LayoutControls({ sidebar = false }: { sidebar?: boolean }) {
           <Button
             variant="ghost"
             size={sidebar ? "default" : "icon"}
+            data-settings-trigger={sidebar ? undefined : "header"}
             aria-label="Layout settings"
             className={sidebar ? "px-2 group-data-[collapsible=icon]:px-0" : ""}
           />
