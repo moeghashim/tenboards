@@ -1,8 +1,10 @@
 // biome-ignore-all lint/a11y/noNoninteractiveTabindex: Named chart and table regions support keyboard scrolling.
+
 import { useEffect, useState } from "react";
 
 import { ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
 
+import { EmptyState } from "@/components/blocks";
 import { Button } from "@/components/ui/button";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { Input } from "@/components/ui/input";
@@ -96,6 +98,18 @@ export function ProjectTimeline({
     data.renderedAt,
     local ? Intl.DateTimeFormat().resolvedOptions().timeZone : "UTC",
   );
+  const resetFilters = () => {
+    setQuery("");
+    update({
+      query: "",
+      status: undefined,
+      assigneeId: undefined,
+      priority: undefined,
+      label: undefined,
+      start: undefined,
+      periods: undefined,
+    });
+  };
   const shift = (n: number) =>
     update({
       start:
@@ -139,13 +153,7 @@ export function ProjectTimeline({
           ]}
           onChange={(value) => update({ status: taskStatuses.find((s) => s === value) })}
         />
-        <Button
-          variant="ghost"
-          onClick={() => {
-            setQuery("");
-            update({ query: "", status: undefined, assigneeId: undefined, priority: undefined, label: undefined });
-          }}
-        >
+        <Button variant="ghost" onClick={resetFilters}>
           Reset filters
         </Button>
       </div>
@@ -322,10 +330,12 @@ export function ProjectTimeline({
               </div>
             </section>
           )}
-          {!visible.length && (
-            <p className="text-muted-foreground py-3">
-              No scheduled tasks in this range. Choose Today or adjust the dates.
-            </p>
+          {rows.length > 0 && !visible.length && (
+            <EmptyState
+              title="No scheduled tasks in this range"
+              description="Choose Today or adjust the dates."
+              onClear={resetFilters}
+            />
           )}
         </>
       )}
@@ -340,9 +350,7 @@ export function ProjectTimeline({
           />
         </section>
       )}
-      {!rows.length && (
-        <p className="text-muted-foreground">No matching tasks. Reset filters or choose another project.</p>
-      )}
+      {!rows.length && <EmptyState title="No matching tasks" onClear={resetFilters} />}
       {unscheduled.length > 0 && (
         <Collapsible className="rounded-xl border">
           <CollapsibleTrigger className="hover:bg-muted flex w-full items-center justify-between gap-3 rounded-xl p-3 text-left font-medium">
@@ -410,7 +418,7 @@ export function ProjectTimeline({
                 </Table>
               </section>
             ) : (
-              <p className="text-muted-foreground p-3">No matching calendar events.</p>
+              <EmptyState title="No matching calendar events" onClear={resetFilters} />
             )}
           </CollapsibleContent>
         </Collapsible>

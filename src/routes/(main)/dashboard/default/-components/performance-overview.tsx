@@ -69,7 +69,7 @@ export function PerformanceOverview() {
 
   const motion = useChartMotion();
   return (
-    <Card id="activity" className="@container/card">
+    <Card className="@container/card">
       <SectionHeader
         title="Customer Activity"
         description="Daily averages · last 3 months. Each series is indexed to its first period (100)."

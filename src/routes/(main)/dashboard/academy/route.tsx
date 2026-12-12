@@ -3,7 +3,9 @@ import { createServerFn } from "@tanstack/react-start";
 
 import { BookOpenCheck, Megaphone, Plus } from "lucide-react";
 
+import { DashboardPending } from "@/components/blocks";
 import { Button } from "@/components/ui/button";
+import { demoFeedback } from "@/lib/demo-feedback";
 
 import { AssignmentStatus } from "./-components/assignment-status";
 import { ClassSchedule } from "./-components/class-schedule";
@@ -23,6 +25,9 @@ const loadData = createServerFn({ method: "GET" }).handler(async () => {
   return { ...data, renderedAt, history: metricHistory(renderedAt, [0, 2, 3, 4]) };
 });
 export const Route = createFileRoute("/(main)/dashboard/academy")({
+  pendingComponent: DashboardPending,
+  pendingMs: 180,
+  pendingMinMs: 150,
   loader: () => loadData(),
   component: Page,
 });
@@ -45,15 +50,15 @@ function PageContent() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2 lg:w-fit">
-          <Button size="sm">
+          <Button onClick={() => demoFeedback("New Announcement")} size="sm">
             <Megaphone />
             New Announcement
           </Button>
-          <Button size="sm" variant="ghost">
+          <Button onClick={() => demoFeedback("Gradebook")} size="sm" variant="ghost">
             <BookOpenCheck />
             Gradebook
           </Button>
-          <Button size="sm" variant="ghost">
+          <Button onClick={() => demoFeedback("Add Assignment")} size="sm" variant="ghost">
             <Plus />
             Add Assignment
           </Button>

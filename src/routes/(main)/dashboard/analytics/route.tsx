@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
 
+import { DashboardPending } from "@/components/blocks";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 import { AnalyticsKpiStrip } from "./-components/analytics-kpi-strip";
@@ -26,6 +27,9 @@ const loadData = createServerFn({ method: "GET" }).handler(async () => {
 });
 
 export const Route = createFileRoute("/(main)/dashboard/analytics")({
+  pendingComponent: DashboardPending,
+  pendingMs: 180,
+  pendingMinMs: 150,
   loader: () => loadData(),
   component: Page,
 });

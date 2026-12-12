@@ -10,6 +10,8 @@ import { ExampleSource } from "./-components/example-source";
 import { HeaderExample } from "./-components/header-example";
 import headerSource from "./-components/header-example?raw";
 import { RegistryInstall } from "./-components/registry-install";
+import { StatesExample } from "./-components/states-example";
+import statesSource from "./-components/states-example?raw";
 import { TableExample } from "./-components/table-example";
 import tableSource from "./-components/table-example?raw";
 
@@ -28,6 +30,7 @@ function KitPage() {
           ["cards", "Cards and sections"],
           ["charts", "Charts"],
           ["data-table", "DataTable"],
+          ["states", "States"],
         ].map(([id, title]) => (
           <a key={id} href={`#${id}`} className="text-primary rounded-sm underline underline-offset-4">
             {title}
@@ -69,6 +72,12 @@ function KitPage() {
         <ChartExample />
         <ExampleSource name="Charts" source={chartSource} />
         <RegistryInstall section="charts" />
+      </section>
+      <section id="states" className="scroll-mt-20 space-y-4 border-t pt-6">
+        <h2 className="text-lg font-medium">Loading, empty and error states</h2>
+        <StatesExample />
+        <ExampleSource name="States" source={statesSource} />
+        <RegistryInstall section="states" />
       </section>
       <section id="data-table" aria-labelledby="data-table-title" className="scroll-mt-20 space-y-4 border-t pt-6">
         <h2 id="data-table-title" className="text-lg font-medium">

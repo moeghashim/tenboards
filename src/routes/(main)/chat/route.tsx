@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 import { createFileRoute } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
 
@@ -27,15 +29,15 @@ function Page() {
   const { auth } = Route.useRouteContext();
   useSessionRefresh(auth.mode === "auth");
   const data = Route.useLoaderData();
-  const conversations = data.conversations;
+  const [query, setQuery] = useState("");
   return (
     <ChatProvider data={data}>
       <div className="[--header-height:calc(--spacing(14))]">
         <SidebarProvider className="flex flex-col">
-          <ChatHeader />
+          <ChatHeader query={query} onQuery={setQuery} />
           <div className="flex flex-1">
             <ChatSidebar />
-            <Chat conversations={conversations} />
+            <Chat conversations={data.conversations} query={query} onClear={() => setQuery("")} />
           </div>
         </SidebarProvider>
       </div>

@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
 
+import { TablePending } from "@/components/blocks";
+
 import { DataProvider } from "./-components/data-context";
 import { Logistics } from "./-components/logistics";
 
@@ -14,6 +16,9 @@ const loadData = createServerFn({ method: "GET" }).handler(async () => {
   return readLogistics();
 });
 export const Route = createFileRoute("/(main)/dashboard/logistics")({
+  pendingComponent: TablePending,
+  pendingMs: 180,
+  pendingMinMs: 150,
   loader: () => loadData(),
   component: Page,
 });

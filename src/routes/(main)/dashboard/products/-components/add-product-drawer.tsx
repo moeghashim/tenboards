@@ -18,6 +18,7 @@ import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@/c
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+import { demoFeedback } from "@/lib/demo-feedback";
 
 import { useCatalog } from "./catalog-context";
 import type { Category, ProductStatus } from "./data";
@@ -80,7 +81,8 @@ export function AddProductDrawer() {
     <Drawer
       swipeDirection="right"
       onOpenChange={(open) => {
-        if (!open) form.reset();
+        if (open) demoFeedback("Add product");
+        else form.reset();
       }}
     >
       <DrawerTrigger render={<Button size="sm" />}>
@@ -99,7 +101,11 @@ export function AddProductDrawer() {
             </DrawerClose>
           </div>
         </DrawerHeader>
-        <form className="flex min-h-0 flex-1 flex-col" noValidate onSubmit={form.handleSubmit(() => undefined)}>
+        <form
+          className="flex min-h-0 flex-1 flex-col"
+          noValidate
+          onSubmit={form.handleSubmit(() => demoFeedback("Product validated"))}
+        >
           <div className="min-h-0 flex-1 overflow-y-auto p-4">
             <FieldGroup className="gap-4">
               <Field data-invalid={!!errors.name}>

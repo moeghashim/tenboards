@@ -5,6 +5,7 @@ import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Field, FieldLabel } from "@/components/ui/field";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { demoFeedback } from "@/lib/demo-feedback";
 import { getInitials } from "@/lib/utils";
 
 import type { InvoiceFormValues } from "./data";
@@ -18,7 +19,7 @@ export function ClientSelector() {
     <section className="flex flex-col gap-4">
       <div className="flex items-center justify-between gap-3">
         <h2 className="font-medium tracking-tight">Billed To</h2>
-        <Button type="button" variant="ghost" size="sm">
+        <Button onClick={() => demoFeedback("Add New Client")} type="button" variant="ghost" size="sm">
           <Plus data-icon="inline-start" />
           Add New Client
         </Button>

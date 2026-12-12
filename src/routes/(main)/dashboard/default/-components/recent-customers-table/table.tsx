@@ -20,6 +20,7 @@ import {
   UsersRound,
 } from "lucide-react";
 
+import { EmptyState } from "@/components/blocks";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -280,7 +281,17 @@ export function RecentCustomersTable({ data }: { data: RecentCustomerRow[] }) {
             ) : (
               <TableRow>
                 <TableCell colSpan={table.getVisibleLeafColumns().length} className="h-24 text-center">
-                  No results.
+                  <EmptyState
+                    title="No matching customers"
+                    description={
+                      table.state.columnFilters.map((f) => `${f.id}: ${String(f.value)}`).join(" · ") ||
+                      "Try a different search."
+                    }
+                    onClear={() => {
+                      table.resetColumnFilters();
+                      table.setPageIndex(0);
+                    }}
+                  />
                 </TableCell>
               </TableRow>
             )}

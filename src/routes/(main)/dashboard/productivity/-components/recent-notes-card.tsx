@@ -3,6 +3,7 @@ import { BookOpen, FileText } from "lucide-react";
 import { DashboardCard as Card, SectionHeader } from "@/components/blocks";
 import { Button } from "@/components/ui/button";
 import { CardContent } from "@/components/ui/card";
+import { demoFeedback } from "@/lib/demo-feedback";
 
 import { useDashboardData } from "./data-context";
 
@@ -18,7 +19,12 @@ export function RecentNotesCard() {
       <SectionHeader
         title="Recent Notes"
         actions={
-          <Button variant="ghost" size="sm" className="text-muted-foreground">
+          <Button
+            onClick={() => demoFeedback("View all notes")}
+            variant="ghost"
+            size="sm"
+            className="text-muted-foreground"
+          >
             View all
           </Button>
         }

@@ -16,6 +16,7 @@ import { CartesianGrid, Legend, Line, LineChart, XAxis, YAxis } from "@/componen
 import { CardContent } from "@/components/ui/card";
 import { ChartTooltip } from "@/components/ui/chart";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { demoFeedback } from "@/lib/demo-feedback";
 import { formatCurrency } from "@/lib/utils";
 
 import { ChartControls } from "../../-components/mobile-controls";
@@ -55,7 +56,16 @@ export function TransactionsOverviewCard() {
         title="Spending Overview"
         actions={
           <ChartControls label={period}>
-            <Select value={period} onValueChange={(value) => value && setPeriod(value)} items={transactionPeriodItems}>
+            <Select
+              value={period}
+              onValueChange={(value) => {
+                if (value) {
+                  setPeriod(value);
+                  demoFeedback("Spending period");
+                }
+              }}
+              items={transactionPeriodItems}
+            >
               <SelectTrigger aria-label="Spending period" className="w-28" size="sm">
                 <SelectValue />
               </SelectTrigger>

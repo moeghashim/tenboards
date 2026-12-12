@@ -1,6 +1,7 @@
 import { CheckSquare, FileText, Focus, Orbit, Upload } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { demoFeedback } from "@/lib/demo-feedback";
 
 const quickActions = [
   { label: "New Note", icon: FileText },
@@ -16,7 +17,12 @@ export function QuickActions() {
       <h2 className="text-base font-medium tracking-tight">Quick Actions</h2>
       <div className="flex flex-wrap gap-2">
         {quickActions.map((action) => (
-          <Button key={action.label} variant="outline" className="justify-start">
+          <Button
+            onClick={() => demoFeedback(action.label)}
+            key={action.label}
+            variant="outline"
+            className="justify-start"
+          >
             <action.icon data-icon="inline-start" />
             {action.label}
           </Button>

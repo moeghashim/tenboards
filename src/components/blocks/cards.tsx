@@ -1,4 +1,4 @@
-import { type ComponentProps, type ReactNode, useId } from "react";
+import { type ComponentProps, type ReactNode, useEffect, useId, useRef } from "react";
 
 import { cn } from "cn";
 
@@ -117,7 +117,7 @@ export function StatCard({
               emphasis === "hero" ? "text-3xl font-semibold xl:text-4xl" : "text-2xl",
             )}
           >
-            {value}
+            <MetricValue value={value} />
           </div>
           {trend}
         </div>
@@ -154,5 +154,52 @@ function Sparkline({ data, lead }: { data: readonly number[]; lead: boolean }) {
       <path d={path} fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
       <circle cx={78} cy={points.at(-1)?.[1]} r={2} fill="currentColor" />
     </svg>
+  );
+}
+
+// Reserve the formatted final width and keep the accessible value stable.
+function MetricValue({ value }: { value: ReactNode }) {
+  const node = useRef<HTMLSpanElement>(null);
+  const animated = useRef(false);
+  const text = typeof value === "number" || typeof value === "string" ? String(value) : null;
+  useEffect(() => {
+    const el = node.current;
+    if (!el || !text || animated.current) return;
+    const parts = text.match(/^([^0-9]*)([0-9][0-9,]*(?:\.[0-9]+)?)([^0-9]*)$/);
+    const media = matchMedia("(prefers-reduced-motion: reduce)");
+    if (!parts || media.matches) return;
+    const [, prefix, number, suffix] = parts;
+    const amount = Number(number.replaceAll(",", ""));
+    if (!Number.isFinite(amount) || amount <= 0 || /[-−]/.test(prefix)) return;
+    const decimals = number.split(".")[1]?.length ?? 0;
+    const format = new Intl.NumberFormat("en-US", {
+      minimumFractionDigits: decimals,
+      maximumFractionDigits: decimals,
+      useGrouping: number.includes(","),
+    });
+    const start = performance.now();
+    const tick = (now: number) => {
+      animated.current = true;
+      const t = Math.min(1, Math.max(0, (now - start) / 200));
+      if (media.matches || t === 1) {
+        el.textContent = text;
+        return;
+      }
+      el.textContent = `${prefix}${format.format(amount * (1 - 0.08 * (1 - t) ** 3))}${suffix}`;
+      frame = requestAnimationFrame(tick);
+    };
+    let frame = requestAnimationFrame(tick);
+    return () => {
+      cancelAnimationFrame(frame);
+    };
+  }, [text]);
+  if (text === null) return value;
+  return (
+    <span className="relative inline-block">
+      <span className="opacity-0">{text}</span>
+      <span ref={node} aria-hidden="true" className="absolute inset-0">
+        {text}
+      </span>
+    </span>
   );
 }

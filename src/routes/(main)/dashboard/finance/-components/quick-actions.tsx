@@ -16,6 +16,7 @@ import { Button } from "@/components/ui/button";
 import { CardContent } from "@/components/ui/card";
 import { Field } from "@/components/ui/field";
 import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from "@/components/ui/input-group";
+import { demoFeedback } from "@/lib/demo-feedback";
 
 import { useDashboardData } from "./data-context";
 
@@ -62,7 +63,7 @@ export function QuickActions() {
                 <InputGroupText>USD</InputGroupText>
               </InputGroupAddon>
             </InputGroup>
-            <Button>Send</Button>
+            <Button onClick={() => demoFeedback("Send transfer")}>Send</Button>
           </Field>
         </CardContent>
       </Card>
@@ -75,7 +76,12 @@ export function QuickActions() {
               const Icon = shortcut.icon;
               return (
                 <div key={shortcut.id} className="flex flex-col items-center gap-2.5">
-                  <Button aria-label={shortcut.label} variant="outline" className="size-10 rounded-md">
+                  <Button
+                    onClick={() => demoFeedback(shortcut.label)}
+                    aria-label={shortcut.label}
+                    variant="outline"
+                    className="size-10 rounded-md"
+                  >
                     <Icon className="size-5" />
                   </Button>
                   <span className="text-muted-foreground text-center text-xs">{shortcut.label}</span>

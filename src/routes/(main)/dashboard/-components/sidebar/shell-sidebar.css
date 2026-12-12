@@ -189,3 +189,48 @@
     background: var(--surface);
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-route-content] {
+    view-transition-name: dashboard-content;
+  }
+  ::view-transition-old(root) {
+    animation: none;
+    opacity: 0;
+  }
+  ::view-transition-new(root) {
+    animation: none;
+  }
+  ::view-transition-group(dashboard-content),
+  ::view-transition-old(dashboard-content),
+  ::view-transition-new(dashboard-content),
+  ::view-transition-group(active-page) {
+    animation-duration: var(--duration-normal);
+  }
+  .tenboards-shell [data-sidebar="menu-button"][aria-current="page"] {
+    view-transition-name: active-page;
+  }
+  .tenboards-shell [data-slot="button"]:active {
+    scale: 0.98;
+  }
+  [data-command-palette] {
+    transition:
+      scale var(--duration-fast),
+      opacity var(--duration-fast);
+  }
+  [data-command-palette]:is([data-starting-style], [data-ending-style]) {
+    opacity: 0;
+    scale: 0.97;
+  }
+  [data-route-content] > :not([role="status"]) {
+    animation: resolve-content var(--duration-fast) ease-out;
+  }
+  @keyframes resolve-content {
+    from {
+      opacity: 0.75;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}

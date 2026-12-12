@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { demoFeedback } from "@/lib/demo-feedback";
 
 import type { Shipment } from "./shipment-data";
 import { ShipmentRouteMap } from "./shipment-route-map";
@@ -64,7 +65,12 @@ function ShipmentOverview({ shipment }: { shipment: Shipment }) {
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
         <div className="flex items-center gap-2">
           <h1 className="text-lg font-medium tracking-tight tabular-nums sm:text-xl">#{shipment.id}</h1>
-          <Button variant="ghost" size="icon-sm" aria-label="Copy shipment ID">
+          <Button
+            onClick={() => demoFeedback("Copy shipment ID")}
+            variant="ghost"
+            size="icon-sm"
+            aria-label="Copy shipment ID"
+          >
             <Copy />
           </Button>
         </div>
@@ -115,7 +121,7 @@ function ShipmentOverview({ shipment }: { shipment: Shipment }) {
         <div className="flex items-start justify-between gap-4">
           <h2 className="font-medium">Cargo details</h2>
 
-          <Button variant="outline" size="sm">
+          <Button onClick={() => demoFeedback(contactLabel)} variant="outline" size="sm">
             <ContactIcon data-icon="inline-start" />
             {contactLabel}
           </Button>

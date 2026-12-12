@@ -2,7 +2,7 @@ import { createFileRoute, stripSearchParams } from "@tanstack/react-router";
 
 import { FolderSearch } from "lucide-react";
 
-import { PageHeader } from "@/components/blocks";
+import { EmptyState, PageHeader } from "@/components/blocks";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { requireAppRoute } from "@/lib/auth/app-route";
@@ -76,26 +76,19 @@ function Page() {
           ))}
         </div>
       ) : (
-        <div className="flex flex-col items-center gap-3 rounded-xl border py-12 text-center">
-          <FolderSearch aria-hidden="true" className="text-muted-foreground size-7" />
-          <h2 className="text-base font-medium">{total ? "No matching projects" : "No projects yet"}</h2>
-          <p className="text-muted-foreground max-w-sm px-4">
-            {total
-              ? "Try another name or clear the filters to see all projects."
-              : "Projects will appear here when they are available."}
-          </p>
-          {total > 0 && (
-            <Button
-              variant="outline"
-              onClick={() => {
-                setQuery("");
-                update({ query: "", status: undefined });
-              }}
-            >
-              Show all projects
-            </Button>
-          )}
-        </div>
+        <EmptyState
+          icon={<FolderSearch />}
+          title={total ? "No matching projects" : "No projects yet"}
+          description={total ? "Try another name or clear the filters." : "Projects will appear here when available."}
+          onClear={
+            total
+              ? () => {
+                  setQuery("");
+                  update({ query: "", status: undefined });
+                }
+              : undefined
+          }
+        />
       )}
     </section>
   );

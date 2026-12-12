@@ -13,8 +13,8 @@ import {
   Tags,
 } from "lucide-react";
 
+import { EmptyState } from "@/components/blocks";
 import { Button } from "@/components/ui/button";
-import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/empty";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import type { DataTableFeatures } from "@/lib/data-table-features";
@@ -116,15 +116,11 @@ export function ProductsTable({
           {!table.getRowModel().rows.length && (
             <TableRow>
               <TableCell colSpan={table.getVisibleLeafColumns().length}>
-                <Empty>
-                  <EmptyHeader>
-                    <EmptyTitle>No products found</EmptyTitle>
-                    <EmptyDescription>Try another search or clear your filters.</EmptyDescription>
-                  </EmptyHeader>
-                  <Button variant="outline" size="sm" onClick={onReset}>
-                    Clear filters
-                  </Button>
-                </Empty>
+                <EmptyState
+                  title="No products found"
+                  description="Try another search or clear your filters."
+                  onClear={onReset}
+                />
               </TableCell>
             </TableRow>
           )}

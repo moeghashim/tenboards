@@ -4,6 +4,7 @@ import { CalendarDays, CalendarRange } from "lucide-react";
 import { DashboardCard as Card, SectionHeader } from "@/components/blocks";
 import { Button } from "@/components/ui/button";
 import { CardContent } from "@/components/ui/card";
+import { demoFeedback } from "@/lib/demo-feedback";
 
 import { useDashboardData } from "./data-context";
 
@@ -27,7 +28,7 @@ export function TaskReminders() {
         <SectionHeader
           title="Upcoming Meetings"
           actions={
-            <Button variant="outline" size="sm">
+            <Button onClick={() => demoFeedback("View Calendar")} variant="outline" size="sm">
               <CalendarDays data-icon="inline-start" />
               View Calendar
             </Button>

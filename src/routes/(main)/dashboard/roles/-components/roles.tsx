@@ -10,6 +10,7 @@ import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/in
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { dataTableFeatures } from "@/lib/data-table-features";
+import { demoFeedback } from "@/lib/demo-feedback";
 
 import { rolesColumns } from "./roles-table/columns";
 import type { Role } from "./roles-table/data";
@@ -79,11 +80,13 @@ export function Roles({ roles }: { roles: Role[] }) {
         </div>
 
         <div className="flex items-center gap-2">
-          <Button size="sm" variant="ghost">
+          <Button size="sm" variant="ghost" onClick={() => demoFeedback("Import JSON")}>
             <FileUp data-icon="inline-start" />
             Import JSON
           </Button>
-          <Button size="sm">Create role</Button>
+          <Button size="sm" onClick={() => demoFeedback("Create role")}>
+            Create role
+          </Button>
         </div>
       </div>
 
@@ -110,7 +113,7 @@ export function Roles({ roles }: { roles: Role[] }) {
               <AlertTitle>Review required</AlertTitle>
               <AlertDescription>{`${roles.filter((role) => role.status === "Needs review").length} roles have unreviewed permission changes.`}</AlertDescription>
               <AlertAction>
-                <Button size="sm" variant="link">
+                <Button size="sm" variant="link" onClick={() => demoFeedback("Review changes")}>
                   Review changes
                   <ChevronRight data-icon="inline-end" />
                 </Button>

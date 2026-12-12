@@ -4,6 +4,7 @@ import { FlexRender, type ReactTable } from "@tanstack/react-table";
 
 import { cn } from "cn";
 
+import { EmptyState } from "@/components/blocks";
 import { Badge } from "@/components/ui/badge";
 import {
   Pagination,
@@ -90,7 +91,17 @@ export function RolesTable({ table }: { table: ReactTable<DataTableFeatures, Rol
           ) : (
             <TableRow>
               <TableCell colSpan={colCount} className="text-muted-foreground h-24 text-center">
-                No roles found. Try another search or adjust your filters.
+                <EmptyState
+                  title="No matching roles"
+                  description={
+                    table.state.columnFilters.map((f) => `${f.id}: ${String(f.value)}`).join(" · ") ||
+                    "Try a different search."
+                  }
+                  onClear={() => {
+                    table.resetColumnFilters();
+                    table.setPageIndex(0);
+                  }}
+                />
               </TableCell>
             </TableRow>
           )}

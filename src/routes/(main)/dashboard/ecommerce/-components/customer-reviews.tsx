@@ -4,6 +4,7 @@ import { DashboardCard as Card } from "@/components/blocks";
 import { Avatar, AvatarFallback, AvatarGroup, AvatarGroupCount } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { demoFeedback } from "@/lib/demo-feedback";
 
 import { useEcommerce } from "./ecommerce-context";
 
@@ -36,10 +37,20 @@ export function CustomerReviews() {
             </div>
 
             <div className="flex gap-1">
-              <Button aria-label="Previous review" size="icon-xs" variant="outline">
+              <Button
+                onClick={() => demoFeedback("Previous review")}
+                aria-label="Previous review"
+                size="icon-xs"
+                variant="outline"
+              >
                 <ArrowLeft />
               </Button>
-              <Button aria-label="Next review" size="icon-xs" variant="outline">
+              <Button
+                onClick={() => demoFeedback("Next review")}
+                aria-label="Next review"
+                size="icon-xs"
+                variant="outline"
+              >
                 <ArrowRight />
               </Button>
             </div>

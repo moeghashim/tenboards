@@ -11,6 +11,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { demoFeedback } from "@/lib/demo-feedback";
 
 const analyticsRangeItems = [
   { value: "last-7-days", label: "Last 7 days" },
@@ -22,7 +23,11 @@ const analyticsRangeItems = [
 export function AnalyticsToolbar() {
   return (
     <div className="flex items-center gap-2">
-      <Select defaultValue="last-4-weeks" items={analyticsRangeItems}>
+      <Select
+        onValueChange={() => demoFeedback("Analytics period")}
+        defaultValue="last-4-weeks"
+        items={analyticsRangeItems}
+      >
         <SelectTrigger aria-label="Analytics period" className="w-34">
           <SelectValue placeholder="Select range" />
         </SelectTrigger>
@@ -44,22 +49,22 @@ export function AnalyticsToolbar() {
         <DropdownMenuContent align="end" className="w-48">
           <DropdownMenuGroup>
             <DropdownMenuLabel>Analytics actions</DropdownMenuLabel>
-            <DropdownMenuItem>
+            <DropdownMenuItem onClick={() => demoFeedback("Export report")}>
               <FileDown />
               Export report
             </DropdownMenuItem>
-            <DropdownMenuItem>
+            <DropdownMenuItem onClick={() => demoFeedback("Import data")}>
               <FileUp />
               Import data
             </DropdownMenuItem>
-            <DropdownMenuItem>
+            <DropdownMenuItem onClick={() => demoFeedback("Share dashboard")}>
               <Share2 />
               Share dashboard
             </DropdownMenuItem>
           </DropdownMenuGroup>
           <DropdownMenuSeparator />
           <DropdownMenuGroup>
-            <DropdownMenuItem>
+            <DropdownMenuItem onClick={() => demoFeedback("Refresh metrics")}>
               <RefreshCw />
               Refresh metrics
             </DropdownMenuItem>

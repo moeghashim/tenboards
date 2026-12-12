@@ -29,6 +29,7 @@ The AI Assistant composes public blocks from five audited series (performance, t
 - [DashboardTooltip](/r/dashboard-tooltip.json): Series samples, values, previous-point deltas and caller-owned formatting.
 - [DashboardLegend](/r/dashboard-legend.json): Wrapping legend with labelled, distinct line patterns.
 - [DataTable](/r/data-table.json): Caller-owned TanStack Table v9 with sorting, pagination, mobile reflow and empty state.
+- [States](/r/states.json): Accessible empty and retry blocks with shape-matched pending companions.
 
 ## Generators
 

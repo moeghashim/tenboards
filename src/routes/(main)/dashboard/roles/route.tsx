@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
 
+import { TablePending } from "@/components/blocks";
+
 import { Roles } from "./-components/roles";
 
 const loadRoles = createServerFn({ method: "GET" }).handler(async () => {
@@ -11,6 +13,9 @@ const loadRoles = createServerFn({ method: "GET" }).handler(async () => {
 });
 
 export const Route = createFileRoute("/(main)/dashboard/roles")({
+  pendingComponent: TablePending,
+  pendingMs: 180,
+  pendingMinMs: 150,
   loader: () => loadRoles(),
   component: Page,
 });

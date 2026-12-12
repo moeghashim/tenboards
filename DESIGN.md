@@ -225,3 +225,7 @@ Use a single hero metric with larger tabular type, a decorative trend and a quie
 ## Mobile-first responsive pass (v0.12)
 
 Below 640px a lead stat spans two columns and the remaining metrics pair up. Full-height views reserve the safe-area navigation footprint. Chart options and multi-field filters use the existing drawer. DataTable supports optional rowActions and a sticky first column in scroll mode. Run node --experimental-strip-types scripts/mobile-width.ts against a local origin to check all catalog destinations at 360px.
+
+## States, feedback and motion (v0.12)
+
+Use the skeleton companion matching the route and a 180ms pending threshold. Show a specific clear action for filtered results. Errors keep retry visible and put details behind a disclosure. Navigation uses native view transitions when available. Content resolves within 200ms. Metric labels retain final accessible values throughout. Reduced motion bypasses all interpolated states. Measure initial layout shift with node --experimental-strip-types scripts/experience-cls.ts.

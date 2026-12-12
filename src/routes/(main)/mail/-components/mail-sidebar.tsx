@@ -30,6 +30,7 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import { demoFeedback } from "@/lib/demo-feedback";
 import { getInitials } from "@/lib/utils";
 
 import { type MailAccount, type MailNavItem, mailNavigation as navigation } from "./data";
@@ -120,6 +121,7 @@ export function MailSidebar() {
         </div>
 
         <Button
+          onClick={() => demoFeedback("New email")}
           size={isCollapsed ? "icon-sm" : "sm"}
           variant="outline"
           aria-label="New email"
@@ -149,7 +151,13 @@ export function MailSidebar() {
 function renderNavItem(nav: MailNavItem) {
   return (
     <SidebarMenuItem key={nav.id}>
-      <SidebarMenuButton className="[&_svg]:size-3.5" size="sm" isActive={nav.isActive} tooltip={nav.title}>
+      <SidebarMenuButton
+        onClick={() => demoFeedback(nav.title)}
+        className="[&_svg]:size-3.5"
+        size="sm"
+        isActive={nav.isActive}
+        tooltip={nav.title}
+      >
         <nav.icon />
         <span className="font-medium">{nav.title}</span>
       </SidebarMenuButton>
@@ -224,22 +232,22 @@ function AccountMenuContent({
         </>
       )}
       <DropdownMenuGroup>
-        <DropdownMenuItem>
+        <DropdownMenuItem onClick={() => demoFeedback("Add account")}>
           <UserPlus />
           Add account
         </DropdownMenuItem>
-        <DropdownMenuItem>
+        <DropdownMenuItem onClick={() => demoFeedback("Manage accounts")}>
           <UsersRound />
           Manage accounts
         </DropdownMenuItem>
-        <DropdownMenuItem>
+        <DropdownMenuItem onClick={() => demoFeedback("Account settings")}>
           <Settings2 />
           Account settings
         </DropdownMenuItem>
       </DropdownMenuGroup>
       <DropdownMenuSeparator />
       <DropdownMenuGroup>
-        <DropdownMenuItem>
+        <DropdownMenuItem onClick={() => demoFeedback("Sign out")}>
           <LogOut />
           Sign out
         </DropdownMenuItem>

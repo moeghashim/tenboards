@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
 
+import { DashboardPending } from "@/components/blocks";
+
 import { CalendarPanel } from "./-components/calendar-panel";
 import { DataProvider, useDashboardData } from "./-components/data-context";
 import { FocusCard } from "./-components/focus-card";
@@ -23,6 +25,9 @@ const loadData = createServerFn({ method: "GET" }).handler(async () => {
   return { ...data, renderedAt, history: metricHistory(renderedAt, [0, 2, 3]) };
 });
 export const Route = createFileRoute("/(main)/dashboard/productivity")({
+  pendingComponent: DashboardPending,
+  pendingMs: 180,
+  pendingMinMs: 150,
   loader: () => loadData(),
   component: Page,
 });

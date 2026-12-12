@@ -3,10 +3,12 @@ import { createServerFn } from "@tanstack/react-start";
 
 import { Network, Printer, Volume2 } from "lucide-react";
 
+import { TablePending } from "@/components/blocks";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { demoFeedback } from "@/lib/demo-feedback";
 
 import { DataProvider, useDashboardData } from "./-components/data-context";
 import { PatientMonitoring } from "./-components/patient-monitoring";
@@ -19,6 +21,9 @@ const loadData = createServerFn({ method: "GET" }).handler(async () => {
   return readPatients();
 });
 export const Route = createFileRoute("/(main)/dashboard/patient-monitoring")({
+  pendingComponent: TablePending,
+  pendingMs: 180,
+  pendingMinMs: 150,
   loader: () => loadData(),
   component: Page,
 });
@@ -82,16 +87,26 @@ function PageContent() {
 
       <Separator />
       <footer className="flex flex-wrap gap-2 p-2 *:data-[slot=button]:h-11 *:data-[slot=button]:min-w-32 *:data-[slot=button]:flex-1 *:data-[slot=button]:rounded-lg">
-        <Button variant="ghost">Main screen</Button>
-        <Button variant="ghost">Patient setup</Button>
-        <Button variant="ghost">Alarm review</Button>
-        <Button variant="ghost">Wave review</Button>
-        <Button variant="ghost">Trends</Button>
-        <Button variant="ghost">
+        <Button onClick={() => demoFeedback("Main screen")} variant="ghost">
+          Main screen
+        </Button>
+        <Button onClick={() => demoFeedback("Patient setup")} variant="ghost">
+          Patient setup
+        </Button>
+        <Button onClick={() => demoFeedback("Alarm review")} variant="ghost">
+          Alarm review
+        </Button>
+        <Button onClick={() => demoFeedback("Wave review")} variant="ghost">
+          Wave review
+        </Button>
+        <Button onClick={() => demoFeedback("Trends")} variant="ghost">
+          Trends
+        </Button>
+        <Button onClick={() => demoFeedback("Print")} variant="ghost">
           <Printer data-icon="inline-start" />
           Print
         </Button>
-        <Button variant="ghost">
+        <Button onClick={() => demoFeedback("Silence")} variant="ghost">
           <Volume2 data-icon="inline-start" />
           Silence
         </Button>

@@ -13,6 +13,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import type { DataTableFeatures } from "@/lib/data-table-features";
+import { demoFeedback } from "@/lib/demo-feedback";
 
 import type { Role } from "./data";
 
@@ -122,19 +123,29 @@ export const rolesColumns: ColumnDef<DataTableFeatures, Role>[] = [
           </DropdownMenuTrigger>
           <DropdownMenuContent className="w-48" align="end">
             <DropdownMenuGroup>
-              {needsReview ? <DropdownMenuItem>Review changes</DropdownMenuItem> : null}
-              <DropdownMenuItem>View details</DropdownMenuItem>
-              <DropdownMenuItem disabled={isSystemRole}>Edit role</DropdownMenuItem>
-              <DropdownMenuItem disabled={isSystemRole}>Duplicate role</DropdownMenuItem>
+              {needsReview ? (
+                <DropdownMenuItem onClick={() => demoFeedback("Review changes")}>Review changes</DropdownMenuItem>
+              ) : null}
+              <DropdownMenuItem onClick={() => demoFeedback("View details")}>View details</DropdownMenuItem>
+              <DropdownMenuItem onClick={() => demoFeedback("Edit role")} disabled={isSystemRole}>
+                Edit role
+              </DropdownMenuItem>
+              <DropdownMenuItem onClick={() => demoFeedback("Duplicate role")} disabled={isSystemRole}>
+                Duplicate role
+              </DropdownMenuItem>
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
             <DropdownMenuGroup>
-              <DropdownMenuItem>Review permissions</DropdownMenuItem>
-              <DropdownMenuItem>Manage members</DropdownMenuItem>
+              <DropdownMenuItem onClick={() => demoFeedback("Review permissions")}>Review permissions</DropdownMenuItem>
+              <DropdownMenuItem onClick={() => demoFeedback("Manage members")}>Manage members</DropdownMenuItem>
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
             <DropdownMenuGroup>
-              <DropdownMenuItem disabled={isSystemRole} variant="destructive">
+              <DropdownMenuItem
+                onClick={() => demoFeedback("Archive role")}
+                disabled={isSystemRole}
+                variant="destructive"
+              >
                 Archive role
               </DropdownMenuItem>
             </DropdownMenuGroup>

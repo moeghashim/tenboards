@@ -110,3 +110,8 @@ inside the chart for keyboard toggles and previous-point comparisons.
 Below 640px DataTable defaults to labeled cards. Provide rowActions for
 record-specific menu commands. Use mobile="scroll" for comparison tables.
 Check narrow layouts with node --experimental-strip-types scripts/mobile-width.ts.
+
+Use EmptyState with a clear action for filtered results, ErrorState with retry
+and sanitized details for failures, and DashboardPending or TablePending for
+delayed loading. Keep metric values final in SSR. Only animate after hydration
+and honor reduced motion. Use the existing toast manager for demo feedback.

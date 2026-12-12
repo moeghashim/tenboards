@@ -18,6 +18,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import type { DataTableFeatures } from "@/lib/data-table-features";
+import { demoFeedback } from "@/lib/demo-feedback";
 import { getInitials } from "@/lib/utils";
 
 import { statusMeta, type UserRow } from "./data";
@@ -193,14 +194,16 @@ export const usersColumns: ColumnDef<DataTableFeatures, UserRow>[] = [
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
             <DropdownMenuGroup>
-              <DropdownMenuItem>View profile</DropdownMenuItem>
-              <DropdownMenuItem>Edit user</DropdownMenuItem>
-              <DropdownMenuItem>Manage team</DropdownMenuItem>
-              <DropdownMenuItem>Resend invite</DropdownMenuItem>
+              <DropdownMenuItem onClick={() => demoFeedback("View profile")}>View profile</DropdownMenuItem>
+              <DropdownMenuItem onClick={() => demoFeedback("Edit user")}>Edit user</DropdownMenuItem>
+              <DropdownMenuItem onClick={() => demoFeedback("Manage team")}>Manage team</DropdownMenuItem>
+              <DropdownMenuItem onClick={() => demoFeedback("Resend invite")}>Resend invite</DropdownMenuItem>
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
             <DropdownMenuGroup>
-              <DropdownMenuItem variant="destructive">Deactivate user</DropdownMenuItem>
+              <DropdownMenuItem onClick={() => demoFeedback("Deactivate user")} variant="destructive">
+                Deactivate user
+              </DropdownMenuItem>
             </DropdownMenuGroup>
           </DropdownMenuContent>
         </DropdownMenu>

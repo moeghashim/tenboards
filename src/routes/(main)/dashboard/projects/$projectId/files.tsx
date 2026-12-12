@@ -4,6 +4,7 @@ import { createFileRoute, getRouteApi, notFound, stripSearchParams } from "@tans
 
 import { z } from "zod";
 
+import { EmptyState } from "@/components/blocks";
 import { Input } from "@/components/ui/input";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { requireAppRoute } from "@/lib/auth/app-route";
@@ -91,9 +92,13 @@ function Files() {
       </div>
       {files.length > 0 && (view === "grid" ? <FileGridView files={files} /> : <FileListView files={files} />)}
       {!files.length && (
-        <p className="text-muted-foreground">
-          No matching files in {project?.name}. Clear search or choose another file type.
-        </p>
+        <EmptyState
+          title={`No matching files in ${project?.name}`}
+          onClear={() => {
+            setQuery("");
+            setKind("");
+          }}
+        />
       )}
       {data.files.length < data.total && (
         <p className="text-muted-foreground">
