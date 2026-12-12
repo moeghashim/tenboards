@@ -2,6 +2,7 @@ import { useCallback, useContext, useEffect, useRef, useState } from "react";
 
 import { useNavigate, useRouterState } from "@tanstack/react-router";
 
+import { defaultFilter } from "cmdk";
 import {
   File,
   Keyboard,
@@ -47,13 +48,12 @@ import { Visits } from "./visits";
 const aliasRoutes = new Set(["/", "/dashboard", "/dashboard/", "/auth/v2"]);
 const searchRoutes = routeCatalog.filter((item) => !aliasRoutes.has(item.route));
 type Result = { label: string; context: string; icon: LucideIcon; path?: string; hint?: string; run: () => unknown };
-function Row({ item }: { item: Result }) {
+function rowId(group: string, item: Result) {
+  return `${group}-${item.label}-${item.path ?? item.context}`;
+}
+function Row({ item, group }: { item: Result; group: string }) {
   return (
-    <CommandItem
-      value={`${item.label} ${item.context} ${item.path ?? ""}`}
-      onSelect={item.run}
-      className="min-h-10 gap-3"
-    >
+    <CommandItem value={rowId(group, item)} onSelect={item.run} className="min-h-10 gap-3">
       <item.icon aria-hidden="true" />
       <span className="min-w-0 flex-1 truncate">{item.label}</span>
       <span className="text-muted-foreground max-w-1/3 truncate text-xs">{item.context}</span>
@@ -65,6 +65,7 @@ function Row({ item }: { item: Result }) {
 }
 export function CommandPalette() {
   const [open, setOpen] = useState(false);
+  const [selected, setSelected] = useState("");
   const [query, setQuery] = useState("");
   const returnFocus = useRef<HTMLElement | null>(null);
   const input = useRef<HTMLInputElement | null>(null);
@@ -104,6 +105,7 @@ export function CommandPalette() {
         event instanceof CustomEvent && event.detail instanceof HTMLElement
           ? event.detail
           : (document.activeElement as HTMLElement);
+      setSelected("");
       setQuery(event?.type === "tenboards:dashboards" ? "Dashboards" : "");
       setOpen(true);
     };
@@ -298,6 +300,27 @@ export function CommandPalette() {
       })),
     ],
   ];
+  // Rank the rendered rows and selection together, including async results
+  // arriving after an empty query. Exact route names must beat fuzzy context.
+  const term = query.trim().toLowerCase();
+  const score = (r: Result) => {
+    if (!term) return 1;
+    const label = r.label.toLowerCase();
+    if (label === term) return 3;
+    if (label.startsWith(term)) return 2;
+    return defaultFilter(r.label, term, [r.context, r.path ?? ""]);
+  };
+  const filtered = groups
+    .map(([heading, rows]) => {
+      const ranked = rows
+        .map((item) => ({ item, rank: score(item) }))
+        .filter((r) => r.rank > 0)
+        .sort((a, b) => b.rank - a.rank);
+      return { heading, rank: ranked[0]?.rank ?? 0, rows: ranked.map((r) => r.item) };
+    })
+    .filter((g) => g.rows.length)
+    .sort((a, b) => b.rank - a.rank);
+  const ids = filtered.flatMap((g) => g.rows.map((item) => rowId(g.heading, item)));
   return (
     <>
       <Sheet open={help} onOpenChange={setHelp}>
@@ -349,6 +372,9 @@ export function CommandPalette() {
             <DialogDescription>Find pages, actions and workspace records.</DialogDescription>
           </DialogHeader>
           <Command
+            shouldFilter={false}
+            value={ids.includes(selected) ? selected : (ids[0] ?? "")}
+            onValueChange={setSelected}
             label="Search pages"
             className="[&_[data-slot=input-group]:focus-within]:outline-ring min-h-0 rounded-none! p-2 [&_[data-slot=input-group]:focus-within]:[outline:2px_solid_var(--ring)] [&_[data-slot=input-group]:focus-within]:outline-offset-2"
           >
@@ -358,16 +384,19 @@ export function CommandPalette() {
               aria-label="Search pages"
               placeholder="Search pages, actions, people…"
               value={query}
-              onValueChange={setQuery}
+              onValueChange={(value) => {
+                setSelected("");
+                setQuery(value);
+              }}
             />
             <CommandList className="max-h-[50dvh]">
               <CommandEmpty>No matches. Try “Users”, “Projects” or “theme”.</CommandEmpty>
-              {groups.map(
-                ([heading, rows]) =>
+              {filtered.map(
+                ({ heading, rows }) =>
                   rows.length > 0 && (
                     <CommandGroup heading={heading} key={heading}>
                       {rows.map((item) => (
-                        <Row key={item.path ?? item.label} item={item} />
+                        <Row key={rowId(heading, item)} group={heading} item={item} />
                       ))}
                     </CommandGroup>
                   ),

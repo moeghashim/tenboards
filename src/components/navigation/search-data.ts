@@ -7,15 +7,18 @@ export const searchData = createServerFn({ method: "GET" }).handler(async () => 
   const { readProjects, readProjectTasks } = await import("@/server/data/projects");
   const [users, store, projects] = await Promise.all([readUsers(), readEcommerce(), readProjects()]);
   const tasks = await Promise.all(
-    projects.map(
-      async (project) =>
-        (await readProjectTasks({ projectId: project.id }))?.items.map(({ id, title }) => ({
-          id,
-          title,
-          projectId: project.id,
-          project: project.name,
-        })) ?? [],
-    ),
+    projects.map(async (project) => {
+      const rows: { id: string; title: string; projectId: string; project: string }[] = [];
+      for (;;) {
+        const page = await readProjectTasks({ projectId: project.id, offset: rows.length });
+        if (!page?.items.length) break;
+        for (const { id, title } of page.items) {
+          rows.push({ id, title, projectId: project.id, project: project.name });
+        }
+        if (!page.hasMore) break;
+      }
+      return rows;
+    }),
   );
   return {
     users: users.map(({ name, email }) => ({ name, email })),

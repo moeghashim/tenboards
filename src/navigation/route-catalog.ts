@@ -1,4 +1,4 @@
-import { sidebarItems } from "./sidebar/sidebar-items.ts";
+import { primaryOrder, sidebarItems } from "./sidebar/sidebar-items.ts";
 
 // Explicit coverage contract. Compare against generated metadata on every capture run.
 // Dynamic project routes use concrete capture paths and guarded palette destinations.
@@ -153,7 +153,11 @@ export const captureRoutes = [
 
 const navRoutes = sidebarItems.flatMap((group) =>
   group.items.flatMap((item) =>
-    (item.subItems ?? [item]).map((link) => ({ ...link, group: group.label ?? "Pages", icon: link.icon ?? item.icon })),
+    (item.subItems ?? [item]).map((link) => ({
+      ...link,
+      group: primaryOrder.includes(item.id) ? "Workspace" : (group.label ?? "More"),
+      icon: link.icon ?? item.icon,
+    })),
   ),
 );
 const extraLabels: Record<string, string> = {

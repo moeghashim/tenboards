@@ -36,6 +36,7 @@ import type {
   NavMainLinkItem,
   NavMainParentItem,
 } from "@/navigation/sidebar/sidebar-items";
+import { primaryOrder } from "@/navigation/sidebar/sidebar-items";
 
 import type { useProjectExpansion } from "./project-expansion";
 import { ProjectNavigation } from "./project-navigation";
@@ -89,7 +90,6 @@ function hasSubItems(item: NavMainItem): item is NavMainParentItem {
   return Boolean(item.subItems?.length);
 }
 
-const primaryOrder = ["home", "projects", "email", "chat", "assistant"];
 const primaryIds = new Set(primaryOrder);
 
 export function NavMain({ items, navigation, expansion }: NavMainProps) {
