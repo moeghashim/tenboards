@@ -32,6 +32,7 @@ import {
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { dataTableFeatures } from "@/lib/data-table-features";
 
+import { MobileFilters } from "../../-components/mobile-controls";
 import { useDashboardData } from "./data-context";
 import { opportunitiesColumns } from "./opportunities-table/columns";
 import { opportunitiesSchema } from "./opportunities-table/schema";
@@ -109,50 +110,75 @@ export function OpportunitiesSection() {
                   table.setPageIndex(0);
                 }}
               />
-              <DropdownMenu>
-                <DropdownMenuTrigger render={<Button variant="outline" size="sm" />}>
-                  <ListFilter data-icon="inline-start" />
-                  Stage
-                  <ChevronDownIcon data-icon="inline-end" />
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="end" className="w-40">
-                  <DropdownMenuRadioGroup
-                    value={stageFilter}
-                    onValueChange={(value) => {
-                      table.getColumn("stage")?.setFilterValue(value === "all" ? undefined : value);
-                      table.setPageIndex(0);
-                    }}
-                  >
-                    {stageOptions.map((option) => (
-                      <DropdownMenuRadioItem key={option} value={option}>
-                        {option === "all" ? "All stages" : option}
-                      </DropdownMenuRadioItem>
-                    ))}
-                  </DropdownMenuRadioGroup>
-                </DropdownMenuContent>
-              </DropdownMenu>
-              <DropdownMenu>
-                <DropdownMenuTrigger render={<Button variant="outline" size="sm" />}>
-                  <ListFilter data-icon="inline-start" />
-                  Health
-                  <ChevronDownIcon data-icon="inline-end" />
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="end" className="w-40">
-                  <DropdownMenuRadioGroup
-                    value={healthFilter}
-                    onValueChange={(value) => {
-                      table.getColumn("health")?.setFilterValue(value === "all" ? undefined : value);
-                      table.setPageIndex(0);
-                    }}
-                  >
-                    {healthOptions.map((option) => (
-                      <DropdownMenuRadioItem key={option} value={option}>
-                        {option === "all" ? "All health" : option}
-                      </DropdownMenuRadioItem>
-                    ))}
-                  </DropdownMenuRadioGroup>
-                </DropdownMenuContent>
-              </DropdownMenu>
+              <MobileFilters
+                fields={[
+                  {
+                    id: "stage",
+                    label: "Stage",
+                    value: stageFilter,
+                    options: stageOptions.map((value) => ({ value, label: value === "all" ? "All stages" : value })),
+                    allValue: "all",
+                  },
+                  {
+                    id: "health",
+                    label: "Health",
+                    value: healthFilter,
+                    options: healthOptions.map((value) => ({ value, label: value === "all" ? "All health" : value })),
+                    allValue: "all",
+                  },
+                ]}
+                apply={(values) => {
+                  for (const [id, value] of Object.entries(values))
+                    table.getColumn(id)?.setFilterValue(value === "all" ? undefined : value);
+                  table.setPageIndex(0);
+                }}
+              />
+              <div className="hidden sm:contents">
+                <DropdownMenu>
+                  <DropdownMenuTrigger render={<Button variant="outline" size="sm" />}>
+                    <ListFilter data-icon="inline-start" />
+                    Stage
+                    <ChevronDownIcon data-icon="inline-end" />
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="end" className="w-40">
+                    <DropdownMenuRadioGroup
+                      value={stageFilter}
+                      onValueChange={(value) => {
+                        table.getColumn("stage")?.setFilterValue(value === "all" ? undefined : value);
+                        table.setPageIndex(0);
+                      }}
+                    >
+                      {stageOptions.map((option) => (
+                        <DropdownMenuRadioItem key={option} value={option}>
+                          {option === "all" ? "All stages" : option}
+                        </DropdownMenuRadioItem>
+                      ))}
+                    </DropdownMenuRadioGroup>
+                  </DropdownMenuContent>
+                </DropdownMenu>
+                <DropdownMenu>
+                  <DropdownMenuTrigger render={<Button variant="outline" size="sm" />}>
+                    <ListFilter data-icon="inline-start" />
+                    Health
+                    <ChevronDownIcon data-icon="inline-end" />
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="end" className="w-40">
+                    <DropdownMenuRadioGroup
+                      value={healthFilter}
+                      onValueChange={(value) => {
+                        table.getColumn("health")?.setFilterValue(value === "all" ? undefined : value);
+                        table.setPageIndex(0);
+                      }}
+                    >
+                      {healthOptions.map((option) => (
+                        <DropdownMenuRadioItem key={option} value={option}>
+                          {option === "all" ? "All health" : option}
+                        </DropdownMenuRadioItem>
+                      ))}
+                    </DropdownMenuRadioGroup>
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              </div>
             </div>
           }
         />

@@ -50,6 +50,14 @@ export function TableExample() {
       </div>
       <DataTable
         table={table}
+        rowActions={(row) => [
+          {
+            label: "Copy request ID",
+            onSelect: () => {
+              void navigator.clipboard.writeText(row.id);
+            },
+          },
+        ]}
         label="Illustrative requests"
         mobile={reflow ? "reflow" : "scroll"}
         empty={

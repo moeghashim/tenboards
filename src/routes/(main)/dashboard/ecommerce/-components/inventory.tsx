@@ -81,7 +81,7 @@ export function Inventory() {
         </CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
-        <DashboardChart config={chartConfig} className="mx-auto h-40 w-full sm:h-40">
+        <DashboardChart config={chartConfig} className="mx-auto h-40 w-full max-sm:min-h-52 sm:h-40">
           <PieChart>
             <Pie
               {...motion}

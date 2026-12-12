@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 import {
   DashboardCard as Card,
   chartAxis,
@@ -16,6 +18,7 @@ import { ChartTooltip } from "@/components/ui/chart";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { formatCurrency } from "@/lib/utils";
 
+import { ChartControls } from "../../-components/mobile-controls";
 import { useDashboardData } from "./data-context";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -38,6 +41,7 @@ const transactionPeriodItems = [
 ] as const;
 
 export function TransactionsOverviewCard() {
+  const [period, setPeriod] = useState("weekly");
   const chartData = useDashboardData().transactionsOverviewCardChartData;
   const first = new Date(chartData[0]?.date ?? 0);
   const weekStart = Date.UTC(first.getUTCFullYear(), first.getUTCMonth(), first.getUTCDate());
@@ -50,20 +54,22 @@ export function TransactionsOverviewCard() {
       <SectionHeader
         title="Spending Overview"
         actions={
-          <Select defaultValue="weekly" items={transactionPeriodItems}>
-            <SelectTrigger aria-label="Spending period" className="w-28" size="sm">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectGroup>
-                {transactionPeriodItems.map((item) => (
-                  <SelectItem key={item.value} value={item.value}>
-                    {item.label}
-                  </SelectItem>
-                ))}
-              </SelectGroup>
-            </SelectContent>
-          </Select>
+          <ChartControls label={period}>
+            <Select value={period} onValueChange={(value) => value && setPeriod(value)} items={transactionPeriodItems}>
+              <SelectTrigger aria-label="Spending period" className="w-28" size="sm">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectGroup>
+                  {transactionPeriodItems.map((item) => (
+                    <SelectItem key={item.value} value={item.value}>
+                      {item.label}
+                    </SelectItem>
+                  ))}
+                </SelectGroup>
+              </SelectContent>
+            </Select>
+          </ChartControls>
         }
       />
 

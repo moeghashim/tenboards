@@ -6,6 +6,8 @@ import { Input } from "@/components/ui/input";
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
+import { MobileFilters } from "../../-components/mobile-controls";
+
 export function ControlsExample() {
   const [status, setStatus] = useState("All");
   return (
@@ -49,15 +51,31 @@ export function ControlsExample() {
           <Button>Apply</Button>
         </div>
       </div>
-      <FilterSelect
-        label="Status"
-        value={status}
-        onValueChange={setStatus}
-        options={[
-          { value: "All", label: "All" },
-          { value: "Active", label: "Active", count: 4 },
+      <MobileFilters
+        fields={[
+          {
+            label: "Status",
+            id: "status",
+            value: status,
+            options: [
+              { value: "All", label: "All" },
+              { value: "Active", label: "Active", count: 4 },
+            ],
+          },
         ]}
+        apply={(v) => setStatus(v.status)}
       />
+      <div className="hidden sm:block">
+        <FilterSelect
+          label="Status"
+          value={status}
+          onValueChange={setStatus}
+          options={[
+            { value: "All", label: "All" },
+            { value: "Active", label: "Active", count: 4 },
+          ]}
+        />
+      </div>
     </section>
   );
 }

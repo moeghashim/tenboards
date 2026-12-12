@@ -10,6 +10,7 @@ import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/in
 import { toast } from "@/components/ui/toast";
 import { dataTableFeatures } from "@/lib/data-table-features";
 
+import { MobileFilters } from "../../-components/mobile-controls";
 import { useCatalog } from "./catalog-context";
 import type { Product } from "./data";
 import { ProductForm } from "./product-form";
@@ -87,7 +88,26 @@ export function Products() {
             onChange={(event) => filterColumn("search", event.target.value)}
           />
         </InputGroup>
-        <div className="flex flex-wrap items-center gap-2">
+        <MobileFilters
+          fields={[
+            {
+              id: "status",
+              label: "Status",
+              value: status,
+              options: ["All", ...statuses].map((value) => ({ value, label: value })),
+            },
+            {
+              id: "category",
+              label: "Category",
+              value: category,
+              options: ["All", ...categories].map((value) => ({ value, label: value })),
+            },
+          ]}
+          apply={(values) => {
+            for (const [key, value] of Object.entries(values)) filterColumn(key, value);
+          }}
+        />
+        <div className="hidden flex-wrap items-center gap-2 sm:flex">
           {(search || status !== "All" || category !== "All") && (
             <Button variant="ghost" size="sm" onClick={resetFilters}>
               Clear filters

@@ -190,6 +190,11 @@
       "dependencies": ["cn", "@tanstack/react-table", "lucide-react", "@base-ui/react", "class-variance-authority"],
       "files": [
         {
+          "path": "src/components/ui/dropdown-menu.tsx",
+          "type": "registry:component",
+          "target": "@components/tenboards/ui/dropdown-menu.tsx"
+        },
+        {
           "path": "src/components/blocks/data-table.tsx",
           "type": "registry:component",
           "target": "@components/tenboards/data-table.tsx"

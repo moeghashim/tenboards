@@ -10,6 +10,7 @@ import { type DataTableFeatures, dataTableFeatures } from "@/lib/data-table-feat
 import type { readProjectTasks } from "@/server/data/projects";
 import { priorities, type Task, taskStatuses } from "@/server/data/projects.types";
 
+import { MobileFilters } from "../../-components/mobile-controls";
 import { TaskCard } from "./kanban/task-card";
 import { ProjectSelect, useSearchDraft } from "./project-controls";
 import { displayDate, type ProjectSearch, statusLabels } from "./project-search";
@@ -100,74 +101,134 @@ export function ProjectTasks({
             maxLength={200}
           />
         </label>
-        <ProjectSelect
-          label="Status"
-          value={search.status ?? "all"}
-          options={[
-            { value: "all", label: "All statuses" },
-            ...taskStatuses.map((value) => ({ value, label: statusLabels[value] })),
+        <MobileFilters
+          fields={[
+            {
+              id: "status",
+              label: "Status",
+              value: search.status ?? "all",
+              allValue: "all",
+              options: [
+                { value: "all", label: "All statuses" },
+                ...taskStatuses.map((value) => ({ value, label: statusLabels[value] })),
+              ],
+            },
+            {
+              id: "assignee",
+              label: "Assignee",
+              value: search.assigneeId ?? "all",
+              allValue: "all",
+              options: [
+                { value: "all", label: "All members" },
+                { value: "unassigned", label: "Unassigned" },
+                ...(project?.members ?? []).map((m) => ({ value: m.id, label: m.name })),
+              ],
+            },
+            {
+              id: "priority",
+              label: "Priority",
+              value: search.priority ?? "all",
+              allValue: "all",
+              options: [
+                { value: "all", label: "All priorities" },
+                ...priorities.map((value) => ({ value, label: titlePriority[value] })),
+              ],
+            },
+            { id: "label", label: "Label", value: label, allValue: "" },
+            {
+              id: "sort",
+              label: "Sort",
+              value: search.sort,
+              allValue: "position",
+              options: [
+                { value: "position", label: "Original order" },
+                { value: "title", label: "Title A–Z" },
+                { value: "dueDate", label: "Due date" },
+              ],
+            },
           ]}
-          onChange={(value) => update({ status: taskStatuses.find((s) => s === value) })}
-        />
-        <ProjectSelect
-          label="Assignee"
-          value={search.assigneeId ?? "all"}
-          options={[
-            { value: "all", label: "All members" },
-            { value: "unassigned", label: "Unassigned" },
-            ...(project?.members ?? []).map((m) => ({ value: m.id, label: m.name })),
-          ]}
-          onChange={(value) => update({ assigneeId: value === "all" ? undefined : value })}
-        />
-        <ProjectSelect
-          label="Priority"
-          value={search.priority ?? "all"}
-          options={[
-            { value: "all", label: "All priorities" },
-            ...priorities.map((value) => ({ value, label: titlePriority[value] })),
-          ]}
-          onChange={(value) => update({ priority: priorities.find((p) => p === value) })}
-        />
-        <label htmlFor="project-task-label" className="flex w-36 flex-col gap-1 text-xs">
-          Label
-          <Input
-            id="project-task-label"
-            value={label}
-            onChange={(event) => setLabel(event.target.value)}
-            placeholder="Exact label"
-            maxLength={80}
-          />
-        </label>
-        <ProjectSelect
-          label="Sort"
-          value={search.sort}
-          options={[
-            { value: "position", label: "Original order" },
-            { value: "title", label: "Title A–Z" },
-            { value: "dueDate", label: "Due date" },
-          ]}
-          onChange={(value) => update({ sort: value as ProjectSearch["sort"] })}
-        />
-        <Button
-          type="button"
-          variant="ghost"
-          onClick={() => {
-            setQuery("");
-            setLabel("");
-            onSearch({
-              query: "",
-              status: undefined,
-              priority: undefined,
-              assigneeId: undefined,
-              label: undefined,
-              sort: "position",
-              offset: 0,
-              limit: view === "board" ? 100 : 10,
+          apply={(v) => {
+            setLabel(v.label);
+            update({
+              query,
+              label: v.label || undefined,
+              status: taskStatuses.find((s) => s === v.status),
+              priority: priorities.find((p) => p === v.priority),
+              assigneeId: v.assignee === "all" ? undefined : v.assignee,
+              sort: v.sort as ProjectSearch["sort"],
             });
           }}
-        >
-          Reset filters
-        </Button>
+        />
+        <div className="hidden sm:contents">
+          <ProjectSelect
+            label="Status"
+            value={search.status ?? "all"}
+            options={[
+              { value: "all", label: "All statuses" },
+              ...taskStatuses.map((value) => ({ value, label: statusLabels[value] })),
+            ]}
+            onChange={(value) => update({ status: taskStatuses.find((s) => s === value) })}
+          />
+          <ProjectSelect
+            label="Assignee"
+            value={search.assigneeId ?? "all"}
+            options={[
+              { value: "all", label: "All members" },
+              { value: "unassigned", label: "Unassigned" },
+              ...(project?.members ?? []).map((m) => ({ value: m.id, label: m.name })),
+            ]}
+            onChange={(value) => update({ assigneeId: value === "all" ? undefined : value })}
+          />
+          <ProjectSelect
+            label="Priority"
+            value={search.priority ?? "all"}
+            options={[
+              { value: "all", label: "All priorities" },
+              ...priorities.map((value) => ({ value, label: titlePriority[value] })),
+            ]}
+            onChange={(value) => update({ priority: priorities.find((p) => p === value) })}
+          />
+          <label htmlFor="project-task-label" className="flex w-36 flex-col gap-1 text-xs">
+            Label
+            <Input
+              id="project-task-label"
+              value={label}
+              onChange={(event) => setLabel(event.target.value)}
+              placeholder="Exact label"
+              maxLength={80}
+            />
+          </label>
+          <ProjectSelect
+            label="Sort"
+            value={search.sort}
+            options={[
+              { value: "position", label: "Original order" },
+              { value: "title", label: "Title A–Z" },
+              { value: "dueDate", label: "Due date" },
+            ]}
+            onChange={(value) => update({ sort: value as ProjectSearch["sort"] })}
+          />
+          <Button
+            type="button"
+            variant="ghost"
+            onClick={() => {
+              setQuery("");
+              setLabel("");
+              onSearch({
+                query: "",
+                status: undefined,
+                priority: undefined,
+                assigneeId: undefined,
+                label: undefined,
+                sort: "position",
+                offset: 0,
+                limit: view === "board" ? 100 : 10,
+              });
+            }}
+          >
+            Reset filters
+          </Button>
+        </div>
       </div>
       {view === "board" ? (
         <section
