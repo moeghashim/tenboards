@@ -21,6 +21,8 @@ Dashboard metrics now support sparklines, comparisons and goals. Switch Customer
 
 On phones, use the bottom bar for Home, Projects, Search, Assistant and Menu. Filter sheets stage changes until Apply. Remove an active chip to clear one filter.
 
+The kit includes loading, empty and retry examples. Dashboard navigation respects reduced motion, and demo-only actions report their limits in a toast.
+
 ## Build with an agent
 
 Start a fresh Codex or Claude Code session in your clone and ask, for example, “add a Sales dashboard with revenue KPIs and a top-products table” or “add a Vendors page listing vendors”.

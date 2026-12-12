@@ -34,6 +34,7 @@ import {
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/components/ui/input-group";
 import { Separator } from "@/components/ui/separator";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { demoFeedback } from "@/lib/demo-feedback";
 
 import { attachmentIcons, type Mail } from "./data";
 import { useMail } from "./use-mail";
@@ -66,13 +67,31 @@ export function MailView({ mail, onClose }: MailDisplayProps) {
           <Separator className="h-4 data-vertical:self-center" orientation="vertical" />
           <div className="flex items-center gap-0">
             <Tooltip>
-              <TooltipTrigger render={<Button variant="ghost" size="icon-sm" aria-label="Previous message" />}>
+              <TooltipTrigger
+                render={
+                  <Button
+                    onClick={() => demoFeedback("Previous message")}
+                    variant="ghost"
+                    size="icon-sm"
+                    aria-label="Previous message"
+                  />
+                }
+              >
                 <ChevronLeft />
               </TooltipTrigger>
               <TooltipContent>Previous message</TooltipContent>
             </Tooltip>
             <Tooltip>
-              <TooltipTrigger render={<Button variant="ghost" size="icon-sm" aria-label="Next message" />}>
+              <TooltipTrigger
+                render={
+                  <Button
+                    onClick={() => demoFeedback("Next message")}
+                    variant="ghost"
+                    size="icon-sm"
+                    aria-label="Next message"
+                  />
+                }
+              >
                 <ChevronRight />
               </TooltipTrigger>
               <TooltipContent>Next message</TooltipContent>
@@ -82,19 +101,36 @@ export function MailView({ mail, onClose }: MailDisplayProps) {
 
         <div className="ml-auto flex items-center gap-2">
           <Tooltip>
-            <TooltipTrigger render={<Button variant="ghost" size="icon-sm" aria-label="Pin thread" />}>
+            <TooltipTrigger
+              render={
+                <Button
+                  onClick={() => demoFeedback("Pin thread")}
+                  variant="ghost"
+                  size="icon-sm"
+                  aria-label="Pin thread"
+                />
+              }
+            >
               <Pin />
             </TooltipTrigger>
             <TooltipContent>Pin thread</TooltipContent>
           </Tooltip>
           <Tooltip>
-            <TooltipTrigger render={<Button variant="ghost" size="icon-sm" aria-label="Archive" />}>
+            <TooltipTrigger
+              render={
+                <Button onClick={() => demoFeedback("Archive")} variant="ghost" size="icon-sm" aria-label="Archive" />
+              }
+            >
               <Archive />
             </TooltipTrigger>
             <TooltipContent>Archive</TooltipContent>
           </Tooltip>
           <Tooltip>
-            <TooltipTrigger render={<Button variant="ghost" size="icon-sm" aria-label="Reply" />}>
+            <TooltipTrigger
+              render={
+                <Button onClick={() => demoFeedback("Reply")} variant="ghost" size="icon-sm" aria-label="Reply" />
+              }
+            >
               <Reply />
             </TooltipTrigger>
             <TooltipContent>Reply</TooltipContent>
@@ -110,22 +146,22 @@ export function MailView({ mail, onClose }: MailDisplayProps) {
               </TooltipTrigger>
               <DropdownMenuContent align="end" className="w-48">
                 <DropdownMenuGroup>
-                  <DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => demoFeedback("Reply all")}>
                     <ReplyAll />
                     Reply all
                   </DropdownMenuItem>
-                  <DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => demoFeedback("Forward")}>
                     <Forward />
                     Forward
                   </DropdownMenuItem>
                 </DropdownMenuGroup>
                 <DropdownMenuSeparator />
                 <DropdownMenuGroup>
-                  <DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => demoFeedback("Mark as unread")}>
                     <MailOpen />
                     Mark as unread
                   </DropdownMenuItem>
-                  <DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => demoFeedback("Add label")}>
                     <Tag />
                     Add label
                   </DropdownMenuItem>
@@ -136,7 +172,16 @@ export function MailView({ mail, onClose }: MailDisplayProps) {
           </Tooltip>
           <Separator className="h-4 data-vertical:self-center" orientation="vertical" />
           <Tooltip>
-            <TooltipTrigger render={<Button variant="ghost" size="icon-sm" aria-label="Move to trash" />}>
+            <TooltipTrigger
+              render={
+                <Button
+                  onClick={() => demoFeedback("Move to trash")}
+                  variant="ghost"
+                  size="icon-sm"
+                  aria-label="Move to trash"
+                />
+              }
+            >
               <Trash2 className="text-destructive" />
             </TooltipTrigger>
             <TooltipContent>Move to trash</TooltipContent>
@@ -245,13 +290,17 @@ export function MailView({ mail, onClose }: MailDisplayProps) {
                   placeholder={`Reply ${mail.from.name}...`}
                 />
                 <InputGroupAddon className="gap-1" align="inline-end">
-                  <InputGroupButton variant="ghost" aria-label="Add emoji">
+                  <InputGroupButton onClick={() => demoFeedback("Add emoji")} variant="ghost" aria-label="Add emoji">
                     <Smile />
                   </InputGroupButton>
-                  <InputGroupButton variant="ghost" aria-label="Attach file">
+                  <InputGroupButton
+                    onClick={() => demoFeedback("Attach file")}
+                    variant="ghost"
+                    aria-label="Attach file"
+                  >
                     <Paperclip />
                   </InputGroupButton>
-                  <InputGroupButton variant="ghost" aria-label="Send reply">
+                  <InputGroupButton onClick={() => demoFeedback("Send reply")} variant="ghost" aria-label="Send reply">
                     <Send />
                   </InputGroupButton>
                 </InputGroupAddon>

@@ -3,6 +3,7 @@ import { createServerFn } from "@tanstack/react-start";
 
 import { BookOpenCheck, Megaphone, Plus } from "lucide-react";
 
+import { DashboardPending } from "@/components/blocks";
 import { Button } from "@/components/ui/button";
 
 import { AssignmentStatus } from "./-components/assignment-status";
@@ -23,6 +24,9 @@ const loadData = createServerFn({ method: "GET" }).handler(async () => {
   return { ...data, renderedAt, history: metricHistory(renderedAt, [0, 2, 3, 4]) };
 });
 export const Route = createFileRoute("/(main)/dashboard/academy")({
+  pendingComponent: DashboardPending,
+  pendingMs: 180,
+  pendingMinMs: 150,
   loader: () => loadData(),
   component: Page,
 });

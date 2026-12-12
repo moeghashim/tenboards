@@ -3,6 +3,7 @@ import { createServerFn } from "@tanstack/react-start";
 
 import { Settings2 } from "lucide-react";
 
+import { DashboardPending } from "@/components/blocks";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Separator } from "@/components/ui/separator";
@@ -27,6 +28,9 @@ const loadEcommerce = createServerFn({ method: "GET" }).handler(async () => {
   return { ...data, renderedAt, history: metricHistory(renderedAt, [0, 2, 3, -4, 2, 3]) };
 });
 export const Route = createFileRoute("/(main)/dashboard/ecommerce")({
+  pendingComponent: DashboardPending,
+  pendingMs: 180,
+  pendingMinMs: 150,
   loader: () => loadEcommerce(),
   component: Page,
 });

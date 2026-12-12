@@ -5,6 +5,7 @@ import { createServerFn } from "@tanstack/react-start";
 
 import { LockKeyhole } from "lucide-react";
 
+import { TablePending } from "@/components/blocks";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -40,6 +41,9 @@ export const Route = createFileRoute("/(main)/dashboard/profile")({
   validateSearch: (search: Record<string, unknown>): { tab?: ProfileTab } => ({
     tab: profileTabs.includes(search.tab as ProfileTab) ? (search.tab as ProfileTab) : undefined,
   }),
+  pendingComponent: TablePending,
+  pendingMs: 180,
+  pendingMinMs: 150,
   loader: () => loadProfile(),
   component: Page,
 });

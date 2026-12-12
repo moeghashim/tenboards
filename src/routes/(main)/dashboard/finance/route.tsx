@@ -3,8 +3,10 @@ import { createServerFn } from "@tanstack/react-start";
 
 import { Download, RotateCw, Settings2 } from "lucide-react";
 
+import { DashboardPending } from "@/components/blocks";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { demoFeedback } from "@/lib/demo-feedback";
 import { formatDemoDate } from "@/routes/(main)/dashboard/-components/finance-demo-dates";
 
 import { BalanceDistributionCard } from "./-components/balance-distribution-card";
@@ -29,6 +31,9 @@ const loadData = createServerFn({ method: "GET" }).handler(async () => {
 });
 
 export const Route = createFileRoute("/(main)/dashboard/finance")({
+  pendingComponent: DashboardPending,
+  pendingMs: 180,
+  pendingMinMs: 150,
   loader: () => loadData(),
   component: Page,
 });
@@ -64,11 +69,11 @@ function PageContent() {
               <RotateCw className="size-4" />
               <span>{summary.value1}</span>
             </div>
-            <Button size="sm" variant="ghost">
+            <Button onClick={() => demoFeedback("Settings")} size="sm" variant="ghost">
               <Settings2 />
               Settings
             </Button>
-            <Button size="sm" variant="ghost">
+            <Button onClick={() => demoFeedback("Export")} size="sm" variant="ghost">
               <Download data-icon="inline-start" />
               Export
             </Button>

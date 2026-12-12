@@ -3,6 +3,7 @@
 import { getRouteApi } from "@tanstack/react-router";
 import { type ColumnDef, useTable } from "@tanstack/react-table";
 
+import { EmptyState } from "@/components/blocks";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -72,6 +73,20 @@ export function ProjectTasks({
   const update = (patch: Partial<ProjectSearch>) => onSearch({ ...search, offset: 0, ...patch });
   const [query, setQuery] = useSearchDraft(search.query, (query) => update({ query }));
   const [label, setLabel] = useSearchDraft(search.label ?? "", (label) => update({ label: label || undefined }));
+  const resetFilters = () => {
+    setQuery("");
+    setLabel("");
+    onSearch({
+      query: "",
+      status: undefined,
+      priority: undefined,
+      assigneeId: undefined,
+      label: undefined,
+      sort: "position",
+      offset: 0,
+      limit: view === "board" ? 100 : 10,
+    });
+  };
   const table = useTable({
     features: dataTableFeatures,
     data: data.items,
@@ -208,24 +223,7 @@ export function ProjectTasks({
             ]}
             onChange={(value) => update({ sort: value as ProjectSearch["sort"] })}
           />
-          <Button
-            type="button"
-            variant="ghost"
-            onClick={() => {
-              setQuery("");
-              setLabel("");
-              onSearch({
-                query: "",
-                status: undefined,
-                priority: undefined,
-                assigneeId: undefined,
-                label: undefined,
-                sort: "position",
-                offset: 0,
-                limit: view === "board" ? 100 : 10,
-              });
-            }}
-          >
+          <Button type="button" variant="ghost" onClick={resetFilters}>
             Reset filters
           </Button>
         </div>
@@ -312,18 +310,13 @@ export function ProjectTasks({
             caption="Project tasks"
             empty={
               <div className="sticky left-0 w-[calc(100vw-4rem)] p-6 text-center sm:w-auto">
-                <p className="font-medium">No matching tasks</p>
-                <p className="text-muted-foreground mt-1">Reset the filters or choose another project.</p>
+                <EmptyState title="No matching tasks" onClear={resetFilters} />
               </div>
             }
           />
         </div>
       )}
-      {!data.total && view === "board" && (
-        <p className="text-muted-foreground">
-          No matching tasks in {project?.name}. Reset filters or choose another project.
-        </p>
-      )}
+      {!data.total && view === "board" && <EmptyState title="No matching tasks" onClear={resetFilters} />}
       {view === "list" && (
         <div className="flex flex-wrap items-center justify-between gap-3 border-t pt-4">
           <p className="text-muted-foreground text-sm">

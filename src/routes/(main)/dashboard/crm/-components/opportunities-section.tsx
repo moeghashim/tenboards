@@ -9,7 +9,7 @@ import {
 
 import { ChevronDownIcon, ListFilter } from "lucide-react";
 
-import { DashboardCard as Card, SectionHeader } from "@/components/blocks";
+import { DashboardCard as Card, EmptyState, SectionHeader } from "@/components/blocks";
 import { Button } from "@/components/ui/button";
 import { CardContent } from "@/components/ui/card";
 import {
@@ -211,7 +211,18 @@ export function OpportunitiesSection() {
                 ) : (
                   <TableRow>
                     <TableCell colSpan={table.getVisibleLeafColumns().length} className="h-24 text-center">
-                      No results.
+                      <EmptyState
+                        title="No matching opportunities"
+                        description={
+                          table.state.columnFilters.map((f) => `${f.id}: ${String(f.value)}`).join(" · ") ||
+                          "Try a different search."
+                        }
+                        onClear={() => {
+                          table.setGlobalFilter("");
+                          table.resetColumnFilters();
+                          table.setPageIndex(0);
+                        }}
+                      />
                     </TableCell>
                   </TableRow>
                 )}

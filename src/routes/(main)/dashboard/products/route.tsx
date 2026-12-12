@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
 
-import { PageHeader } from "@/components/blocks";
+import { PageHeader, TablePending } from "@/components/blocks";
 
 import { AddProductDrawer } from "./-components/add-product-drawer";
 import { CatalogContext } from "./-components/catalog-context";
@@ -24,6 +24,9 @@ export const Route = createFileRoute("/(main)/dashboard/products")({
     ],
     links: [{ rel: "canonical", href: "/dashboard/products" }],
   }),
+  pendingComponent: TablePending,
+  pendingMs: 180,
+  pendingMinMs: 150,
   loader: () => loadCatalog(),
   component: Page,
 });

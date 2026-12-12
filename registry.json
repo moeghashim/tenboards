@@ -219,6 +219,39 @@
         "themeSource": "src/styles/styles.css",
         "kitSection": "data-table"
       }
+    },
+    {
+      "name": "states",
+      "type": "registry:style",
+      "title": "States",
+      "description": "Accessible empty and retry blocks with shape-matched pending companions.",
+      "dependencies": ["cn", "lucide-react", "@base-ui/react", "class-variance-authority"],
+      "files": [
+        {
+          "path": "src/components/blocks/states.tsx",
+          "type": "registry:component",
+          "target": "@components/tenboards/states.tsx"
+        },
+        {
+          "path": "src/components/ui/empty.tsx",
+          "type": "registry:component",
+          "target": "@components/tenboards/ui/empty.tsx"
+        },
+        {
+          "path": "src/components/ui/skeleton.tsx",
+          "type": "registry:component",
+          "target": "@components/tenboards/ui/skeleton.tsx"
+        },
+        {
+          "path": "src/components/ui/button.tsx",
+          "type": "registry:component",
+          "target": "@components/tenboards/ui/button.tsx"
+        }
+      ],
+      "meta": {
+        "themeSource": "src/styles/styles.css",
+        "kitSection": "states"
+      }
     }
   ]
 }

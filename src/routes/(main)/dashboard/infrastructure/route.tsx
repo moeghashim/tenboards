@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
 
+import { TablePending } from "@/components/blocks";
+
 import { DataProvider, useDashboardData } from "./-components/data-context";
 import { presentGroups } from "./-components/infrastructure-data";
 import { InfrastructureHeader } from "./-components/infrastructure-header";
@@ -16,6 +18,9 @@ const loadData = createServerFn({ method: "GET" }).handler(async () => {
   return readInfrastructure();
 });
 export const Route = createFileRoute("/(main)/dashboard/infrastructure")({
+  pendingComponent: TablePending,
+  pendingMs: 180,
+  pendingMinMs: 150,
   loader: () => loadData(),
   component: Page,
 });

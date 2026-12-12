@@ -3,6 +3,7 @@ import { createServerFn } from "@tanstack/react-start";
 
 import { Network, Printer, Volume2 } from "lucide-react";
 
+import { TablePending } from "@/components/blocks";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
@@ -19,6 +20,9 @@ const loadData = createServerFn({ method: "GET" }).handler(async () => {
   return readPatients();
 });
 export const Route = createFileRoute("/(main)/dashboard/patient-monitoring")({
+  pendingComponent: TablePending,
+  pendingMs: 180,
+  pendingMinMs: 150,
   loader: () => loadData(),
   component: Page,
 });

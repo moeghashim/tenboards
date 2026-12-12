@@ -3,7 +3,7 @@ import { createServerFn } from "@tanstack/react-start";
 
 import { Save, Send } from "lucide-react";
 
-import { PageHeader } from "@/components/blocks";
+import { PageHeader, TablePending } from "@/components/blocks";
 import { Button } from "@/components/ui/button";
 
 import { Invoice } from "./-components/invoice";
@@ -19,6 +19,9 @@ const loadInvoice = createServerFn({ method: "GET" }).handler(async () => {
   return { ...data, defaultValues: data.defaultValues };
 });
 export const Route = createFileRoute("/(main)/dashboard/invoice")({
+  pendingComponent: TablePending,
+  pendingMs: 180,
+  pendingMinMs: 150,
   loader: () => loadInvoice(),
   component: Page,
 });

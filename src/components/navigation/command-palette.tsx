@@ -17,6 +17,7 @@ import {
   UserRound,
 } from "lucide-react";
 
+import { EmptyState } from "@/components/blocks";
 import {
   Command,
   CommandEmpty,
@@ -390,7 +391,24 @@ export function CommandPalette() {
               }}
             />
             <CommandList className="max-h-[50dvh]">
-              <CommandEmpty>No matches. Try “Users”, “Projects” or “theme”.</CommandEmpty>
+              <CommandEmpty>
+                <EmptyState
+                  title="No matches"
+                  description="Try Users, Projects or theme."
+                  action={
+                    <button
+                      type="button"
+                      className="min-h-8 underline"
+                      onClick={() => {
+                        setQuery("");
+                        input.current?.focus();
+                      }}
+                    >
+                      Clear search
+                    </button>
+                  }
+                />
+              </CommandEmpty>
               {filtered.map(
                 ({ heading, rows }) =>
                   rows.length > 0 && (

@@ -1,6 +1,6 @@
 # 004 — States, feedback and motion
 
-Status: planned. Branch: `feat/v0.12/004-states-motion`. Base: `feat/v0.12/003-mobile`.
+Status: in review. Branch: `feat/v0.12/004-states-motion`. Base: `feat/v0.12/003-mobile`.
 
 Read first: README in this folder, DESIGN.md motion tokens and reduced-motion rules, `useChartMotion()`, route loaders/pending components, and existing empty/error components.
 

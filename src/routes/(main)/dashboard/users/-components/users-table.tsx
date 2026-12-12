@@ -2,6 +2,7 @@ import type { MouseEvent } from "react";
 
 import type { ReactTable } from "@tanstack/react-table";
 
+import { EmptyState } from "@/components/blocks";
 import {
   Pagination,
   PaginationContent,
@@ -73,7 +74,17 @@ export function UsersTable({ table }: { table: ReactTable<DataTableFeatures, Use
             ) : (
               <TableRow>
                 <TableCell colSpan={table.getVisibleLeafColumns().length} className="h-24 text-center">
-                  No users found. Try another search or adjust your filters.
+                  <EmptyState
+                    title="No matching users"
+                    description={
+                      table.state.columnFilters.map((f) => `${f.id}: ${String(f.value)}`).join(" · ") ||
+                      "Try a different search."
+                    }
+                    onClear={() => {
+                      table.resetColumnFilters();
+                      table.setPageIndex(0);
+                    }}
+                  />
                 </TableCell>
               </TableRow>
             )}

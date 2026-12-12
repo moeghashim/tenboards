@@ -16,6 +16,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import type { DataTableFeatures } from "@/lib/data-table-features";
+import { demoFeedback } from "@/lib/demo-feedback";
 
 import type { OrderRow } from "./schema";
 
@@ -181,9 +182,9 @@ export const recentOrdersColumns: ColumnDef<DataTableFeatures, OrderRow>[] = [
           <DropdownMenuContent align="end" className="w-40">
             <DropdownMenuGroup>
               <DropdownMenuLabel>Order Actions</DropdownMenuLabel>
-              <DropdownMenuItem>View order</DropdownMenuItem>
-              <DropdownMenuItem>Contact customer</DropdownMenuItem>
-              <DropdownMenuItem>Copy order ID</DropdownMenuItem>
+              <DropdownMenuItem onClick={() => demoFeedback("View order")}>View order</DropdownMenuItem>
+              <DropdownMenuItem onClick={() => demoFeedback("Contact customer")}>Contact customer</DropdownMenuItem>
+              <DropdownMenuItem onClick={() => demoFeedback("Copy order ID")}>Copy order ID</DropdownMenuItem>
             </DropdownMenuGroup>
           </DropdownMenuContent>
         </DropdownMenu>

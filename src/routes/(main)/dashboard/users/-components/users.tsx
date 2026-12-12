@@ -18,6 +18,7 @@ import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle }
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { dataTableFeatures } from "@/lib/data-table-features";
+import { demoFeedback } from "@/lib/demo-feedback";
 
 import { MobileFilters } from "../../-components/mobile-controls";
 import { filters, type UserRow } from "./data";
@@ -112,16 +113,16 @@ export function Users({ users }: { users: UserRow[] }) {
               }}
             />
           </InputGroup>
-          <Button variant="ghost" size="sm">
+          <Button onClick={() => demoFeedback("Hide")} variant="ghost" size="sm">
             <SlidersHorizontal /> Hide
           </Button>
-          <Button variant="ghost" size="sm">
+          <Button onClick={() => demoFeedback("Customize")} variant="ghost" size="sm">
             <Cog /> Customize
           </Button>
-          <Button variant="ghost" size="sm">
+          <Button onClick={() => demoFeedback("Export")} variant="ghost" size="sm">
             <Download /> Export
           </Button>
-          <Button size="sm">
+          <Button onClick={() => demoFeedback("Add User")} size="sm">
             <Plus /> Add User
           </Button>
         </CardAction>

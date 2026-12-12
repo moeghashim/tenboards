@@ -2,6 +2,7 @@
 
 ## v0.12.0 — Experience upgrade (unreleased)
 
+- The kit includes loading, empty and retry examples. Dashboard navigation respects reduced motion, and demo-only actions report their limits in a toast.
 - On phones, use the bottom bar for Home, Projects, Search, Assistant and Menu. Filter sheets stage changes until Apply. Remove an active chip to clear one filter.
 - Dashboard metrics now support sparklines, comparisons and goals. Switch Customer Activity between day, week and month, or open its report for original values.
 - Open quick search with ⌘K or Ctrl+K to find pages, workspace records and actions. Press ? for keyboard shortcuts or [ to toggle navigation.

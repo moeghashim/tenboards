@@ -1,6 +1,6 @@
 import { type ErrorComponentProps, Link } from "@tanstack/react-router";
 
-import { Button } from "@/components/ui/button";
+import { ErrorState, TablePending } from "@/components/blocks";
 export function ProjectMissing() {
   return (
     <section className="space-y-4 py-10">
@@ -14,21 +14,11 @@ export function ProjectMissing() {
 }
 export function ProjectError({ reset }: ErrorComponentProps) {
   return (
-    <section role="alert" className="space-y-4 py-10">
-      <h2 className="text-lg font-medium">Unable to load this project</h2>
-      <p className="text-muted-foreground">The project data could not be loaded. Try again.</p>
-      <Button variant="outline" onClick={reset}>
-        Try again
-      </Button>
-    </section>
+    <ErrorState
+      message="Unable to load this project"
+      details="Check the project address and your connection."
+      retry={reset}
+    />
   );
 }
-export function ProjectPending() {
-  return (
-    <div role="status" className="space-y-4 py-6">
-      <p>Loading project…</p>
-      <div className="bg-muted h-12 rounded-lg" />
-      <div className="bg-muted h-40 rounded-lg" />
-    </div>
-  );
-}
+export const ProjectPending = TablePending;

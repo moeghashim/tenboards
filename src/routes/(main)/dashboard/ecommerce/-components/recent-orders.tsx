@@ -5,7 +5,7 @@ import { type ColumnFiltersState, type PaginationState, type SortingState, useTa
 
 import { ArrowUpDown, ArrowUpRight, Download, MoreHorizontal } from "lucide-react";
 
-import { DashboardCard as Card } from "@/components/blocks";
+import { DashboardCard as Card, EmptyState } from "@/components/blocks";
 import { Button } from "@/components/ui/button";
 import { CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import {
@@ -20,6 +20,7 @@ import {
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { dataTableFeatures } from "@/lib/data-table-features";
+import { demoFeedback } from "@/lib/demo-feedback";
 
 import { useEcommerce } from "./ecommerce-context";
 import { recentOrdersColumns } from "./recent-orders-table/columns";
@@ -99,13 +100,23 @@ export function RecentOrders() {
           {orderCountDescription}
         </CardDescription>
         <CardAction className="flex items-center gap-1">
-          <Button aria-label="Open orders" size="icon-sm" variant="outline">
+          <Button onClick={() => demoFeedback("Open orders")} aria-label="Open orders" size="icon-sm" variant="outline">
             <ArrowUpRight />
           </Button>
-          <Button aria-label="Download orders" size="icon-sm" variant="outline">
+          <Button
+            onClick={() => demoFeedback("Download orders")}
+            aria-label="Download orders"
+            size="icon-sm"
+            variant="outline"
+          >
             <Download />
           </Button>
-          <Button aria-label="More order options" size="icon-sm" variant="outline">
+          <Button
+            onClick={() => demoFeedback("More order options")}
+            aria-label="More order options"
+            size="icon-sm"
+            variant="outline"
+          >
             <MoreHorizontal />
           </Button>
         </CardAction>
@@ -169,7 +180,17 @@ export function RecentOrders() {
               ) : (
                 <TableRow>
                   <TableCell className="h-24 text-center" colSpan={table.getVisibleLeafColumns().length}>
-                    No orders found.
+                    <EmptyState
+                      title="No matching orders"
+                      description={
+                        table.state.columnFilters.map((f) => `${f.id}: ${String(f.value)}`).join(" · ") ||
+                        "Try a different search."
+                      }
+                      onClear={() => {
+                        table.resetColumnFilters();
+                        table.setPageIndex(0);
+                      }}
+                    />
                   </TableCell>
                 </TableRow>
               )}

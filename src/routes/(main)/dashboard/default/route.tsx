@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
 
+import { DashboardPending } from "@/components/blocks";
 import { Button } from "@/components/ui/button";
 
 import { PageActions } from "../-components/header/page-actions";
@@ -23,6 +24,9 @@ const loadData = createServerFn({ method: "GET" }).handler(async () => {
 });
 
 export const Route = createFileRoute("/(main)/dashboard/default")({
+  pendingComponent: DashboardPending,
+  pendingMs: 180,
+  pendingMinMs: 150,
   loader: () => loadData(),
   component: Page,
 });
