@@ -19,8 +19,12 @@ import { TrafficSources } from "./-components/traffic-sources";
 const loadEcommerce = createServerFn({ method: "GET" }).handler(async () => {
   const { requireSession } = await import("@/lib/auth/session.server");
   await requireSession();
+  const { requestReference } = await import("@/server/request-reference.server");
   const { readEcommerce } = await import("@/server/data/ecommerce");
-  return readEcommerce();
+  const { metricHistory } = await import("@/server/db/fixtures/metric-history.server");
+  const renderedAt = requestReference();
+  const data = await readEcommerce();
+  return { ...data, renderedAt, history: metricHistory(renderedAt, [0, 2, 3, -4, 2, 3]) };
 });
 export const Route = createFileRoute("/(main)/dashboard/ecommerce")({
   loader: () => loadEcommerce(),

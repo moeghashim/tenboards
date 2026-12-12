@@ -32,6 +32,8 @@ export {
   formatCurrency,
   formatNumber,
   formatPercent,
+  type Granularity,
+  GranularityControl,
   Label,
   LabelList,
   Legend,

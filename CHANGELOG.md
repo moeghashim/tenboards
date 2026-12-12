@@ -2,6 +2,7 @@
 
 ## v0.12.0 — Experience upgrade (unreleased)
 
+- Dashboard metrics now support sparklines, comparisons and goals. Switch Customer Activity between day, week and month, or open its report for original values.
 - Open quick search with ⌘K or Ctrl+K to find pages, workspace records and actions. Press ? for keyboard shortcuts or [ to toggle navigation.
 
 ## v0.11.0 — Brand colour (2026-11-11)

@@ -96,3 +96,13 @@ chart-1. It hides the preset picker and sanitizes old preset cookies before
 hydration. Semantic colours, neutral surfaces, fonts, radii, logos and favicons
 remain separate. Keep chart dash/marker encodings and labels, especially when
 a brand overlaps success or warning hues. Never hand-edit primary tokens.
+
+## Metrics and chart comparisons
+
+Use one StatCard with emphasis="hero" per KPI row. Supply ordered, server-owned
+sparkline observations, visible comparison text and an optional target with
+value, max and label. The sparkline is decorative. Use GranularityControl with
+route-owned aggregation. Explain indexing, preserve units and distinct line
+patterns, and reserve right margin for endLabels. DashboardChart supports
+annotations with value and label. Keep DashboardLegend and DashboardTooltip
+inside the chart for keyboard toggles and previous-point comparisons.

@@ -15,8 +15,12 @@ import { WeeklySummaryCard } from "./-components/weekly-summary-card";
 const loadData = createServerFn({ method: "GET" }).handler(async () => {
   const { requireSession } = await import("@/lib/auth/session.server");
   await requireSession();
+  const { requestReference } = await import("@/server/request-reference.server");
   const { readProductivity } = await import("@/server/data/productivity");
-  return readProductivity();
+  const { metricHistory } = await import("@/server/db/fixtures/metric-history.server");
+  const renderedAt = requestReference();
+  const data = await readProductivity();
+  return { ...data, renderedAt, history: metricHistory(renderedAt, [0, 2, 3]) };
 });
 export const Route = createFileRoute("/(main)/dashboard/productivity")({
   loader: () => loadData(),

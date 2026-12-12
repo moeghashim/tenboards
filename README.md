@@ -17,6 +17,8 @@ v0.10.1 refines controls with one accessible field/outline recipe, clearable fil
 
 Open quick search with ⌘K or Ctrl+K to find pages, workspace records and actions. Press ? for keyboard shortcuts or [ to toggle navigation.
 
+Dashboard metrics now support sparklines, comparisons and goals. Switch Customer Activity between day, week and month, or open its report for original values.
+
 ## Build with an agent
 
 Start a fresh Codex or Claude Code session in your clone and ask, for example, “add a Sales dashboard with revenue KPIs and a top-products table” or “add a Vendors page listing vendors”.

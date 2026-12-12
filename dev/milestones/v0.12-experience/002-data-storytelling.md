@@ -1,6 +1,6 @@
 # 002 — Data storytelling blocks
 
-Status: planned. Branch: `feat/v0.12/002-data-storytelling`. Base: `feat/v0.12/001-shell-command`.
+Status: in review. Branch: `feat/v0.12/002-data-storytelling`. Base: `feat/v0.12/001-shell-command`.
 
 Read first: README in this folder, DESIGN.md "Dashboard presentation foundation", `src/components/blocks/cards.tsx` and `charts.tsx`, `/dashboard/kit`, the generator templates, and every dashboard route plus workspace Home.
 

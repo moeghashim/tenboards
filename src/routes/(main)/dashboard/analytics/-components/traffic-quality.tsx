@@ -38,7 +38,11 @@ export function TrafficQuality() {
       <SectionHeader title="Traffic Quality" />
 
       <CardContent>
-        <DashboardChart config={chartConfig} className="h-72 w-full sm:h-80">
+        <DashboardChart
+          annotations={[{ value: 0, label: "Baseline · 0%" }]}
+          config={chartConfig}
+          className="h-72 w-full sm:h-80"
+        >
           <ComposedChart data={chartData} margin={{ bottom: 0, left: 0, right: 0, top: 0 }}>
             <CartesianGrid {...chartGrid} />
             <XAxis

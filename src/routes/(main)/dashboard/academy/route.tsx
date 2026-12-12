@@ -15,8 +15,12 @@ import { UpcomingEvents } from "./-components/upcoming-events";
 const loadData = createServerFn({ method: "GET" }).handler(async () => {
   const { requireSession } = await import("@/lib/auth/session.server");
   await requireSession();
+  const { requestReference } = await import("@/server/request-reference.server");
   const { readAcademy } = await import("@/server/data/academy");
-  return readAcademy();
+  const { metricHistory } = await import("@/server/db/fixtures/metric-history.server");
+  const renderedAt = requestReference();
+  const data = await readAcademy();
+  return { ...data, renderedAt, history: metricHistory(renderedAt, [0, 2, 3, 4]) };
 });
 export const Route = createFileRoute("/(main)/dashboard/academy")({
   loader: () => loadData(),

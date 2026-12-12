@@ -14,7 +14,12 @@ const loadData = createServerFn({ method: "GET" }).handler(async () => {
   await requireSession();
   const { requestReference } = await import("@/server/request-reference.server");
   const { readDefault } = await import("@/server/data/default");
-  return readDefault({ renderedAt: requestReference() });
+  const { metricHistory } = await import("@/server/db/fixtures/metric-history.server");
+  const renderedAt = requestReference();
+  const data = await readDefault({ renderedAt: renderedAt });
+  const history = metricHistory(renderedAt, [0, 1, 2, 3]);
+  const shares = history.length ? data.projection.performance.map((_, i) => 0.4 + 0.08 * Math.sin(i / 7)) : [];
+  return { ...data, renderedAt, history, shares };
 });
 
 export const Route = createFileRoute("/(main)/dashboard/default")({
