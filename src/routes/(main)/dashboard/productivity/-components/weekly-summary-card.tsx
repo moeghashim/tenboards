@@ -2,6 +2,7 @@ import { DashboardCard as Card, SectionHeader } from "@/components/blocks";
 import { Button } from "@/components/ui/button";
 import { CardContent } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
+import { demoFeedback } from "@/lib/demo-feedback";
 
 import { useDashboardData } from "./data-context";
 
@@ -12,7 +13,12 @@ export function WeeklySummaryCard() {
       <SectionHeader
         title="This Week"
         actions={
-          <Button variant="ghost" size="sm" className="text-muted-foreground">
+          <Button
+            onClick={() => demoFeedback("View weekly summary")}
+            variant="ghost"
+            size="sm"
+            className="text-muted-foreground"
+          >
             View all
           </Button>
         }

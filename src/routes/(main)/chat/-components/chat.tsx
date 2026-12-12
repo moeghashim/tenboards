@@ -12,10 +12,12 @@ import type { Conversation } from "./data";
 import { useChat } from "./use-chat";
 
 interface ChatProps {
+  query: string;
+  onClear: () => void;
   conversations: Conversation[];
 }
 
-export function Chat({ conversations }: ChatProps) {
+export function Chat({ conversations, query, onClear }: ChatProps) {
   const [chat] = useChat();
   const [showContact, setShowContact] = useState(false);
   const [showThread, setShowThread] = useState(false);
@@ -72,6 +74,10 @@ export function Chat({ conversations }: ChatProps) {
     return () => node?.removeEventListener("keydown", onKeyDown);
   }, [isWide, isMobile, showContact, showThread]);
 
+  useEffect(() => {
+    if (query) setShowThread(false);
+  }, [query]);
+  const term = query.trim().toLowerCase();
   const activeConversation = conversations.find((c) => c.id === chat.selected) ?? conversations[0];
 
   return (
@@ -86,7 +92,10 @@ export function Chat({ conversations }: ChatProps) {
         }
       >
         <ChatConversationList
-          conversations={conversations}
+          onClear={onClear}
+          conversations={conversations.filter((c) =>
+            [c.name, c.subject, c.preview].some((value) => value.toLowerCase().includes(term)),
+          )}
           inert={isMobile && showThread}
           className={cn(
             "transition-transform duration-200 ease-out will-change-transform max-md:col-start-1 max-md:row-start-1",

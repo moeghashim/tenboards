@@ -2,6 +2,7 @@ import { TrendingUp } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Item, ItemActions, ItemContent, ItemDescription, ItemMedia, ItemTitle } from "@/components/ui/item";
+import { demoFeedback } from "@/lib/demo-feedback";
 
 import { useDashboardData } from "./data-context";
 
@@ -20,7 +21,7 @@ export function FinanceNotification() {
         <ItemDescription>{summary.value1}</ItemDescription>
       </ItemContent>
       <ItemActions>
-        <Button size="sm" variant="outline">
+        <Button onClick={() => demoFeedback("View details")} size="sm" variant="outline">
           View details
         </Button>
       </ItemActions>

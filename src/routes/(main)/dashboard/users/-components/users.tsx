@@ -192,7 +192,7 @@ export function Users({ users }: { users: UserRow[] }) {
             {selectedCount} selected
           </div>
 
-          <Tabs defaultValue="list">
+          <Tabs defaultValue="list" onValueChange={(value) => demoFeedback(`${value} view`)}>
             <TabsList>
               <TabsTrigger value="list" aria-label="List view">
                 <Rows3 />

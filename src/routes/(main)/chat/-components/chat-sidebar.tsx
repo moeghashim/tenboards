@@ -24,6 +24,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
+import { demoFeedback } from "@/lib/demo-feedback";
 import { getInitials } from "@/lib/utils";
 
 import { channelItems as channels, type NavItem, navItems as nav, viewItems as views } from "./data";
@@ -52,7 +53,13 @@ export function ChatSidebar() {
           <SidebarMenu className="gap-1">
             {navItems.map((item) => (
               <SidebarMenuItem key={item.id}>
-                <SidebarMenuButton className="[&_svg]:size-3.5" size="sm" isActive={item.isActive} tooltip={item.title}>
+                <SidebarMenuButton
+                  onClick={() => demoFeedback(item.title)}
+                  className="[&_svg]:size-3.5"
+                  size="sm"
+                  isActive={item.isActive}
+                  tooltip={item.title}
+                >
                   <item.icon />
                   <span className="font-medium">{item.title}</span>
                 </SidebarMenuButton>
@@ -67,7 +74,13 @@ export function ChatSidebar() {
           <SidebarMenu className="gap-1">
             {channelItems.map((item) => (
               <SidebarMenuItem key={item.id}>
-                <SidebarMenuButton className="[&_svg]:size-3.5" size="sm" isActive={item.isActive} tooltip={item.title}>
+                <SidebarMenuButton
+                  onClick={() => demoFeedback(item.title)}
+                  className="[&_svg]:size-3.5"
+                  size="sm"
+                  isActive={item.isActive}
+                  tooltip={item.title}
+                >
                   {item.id in channelBrandIcons ? (
                     <SimpleIcon icon={channelBrandIcons[item.id as keyof typeof channelBrandIcons]} />
                   ) : (
@@ -86,7 +99,13 @@ export function ChatSidebar() {
           <SidebarMenu className="gap-1">
             {viewItems.map((item) => (
               <SidebarMenuItem key={item.id}>
-                <SidebarMenuButton className="[&_svg]:size-3.5" size="sm" isActive={item.isActive} tooltip={item.title}>
+                <SidebarMenuButton
+                  onClick={() => demoFeedback(item.title)}
+                  className="[&_svg]:size-3.5"
+                  size="sm"
+                  isActive={item.isActive}
+                  tooltip={item.title}
+                >
                   <item.icon />
                   <span className="font-medium">{item.title}</span>
                 </SidebarMenuButton>
@@ -135,17 +154,17 @@ export function ChatSidebar() {
                 </DropdownMenuGroup>
                 <DropdownMenuSeparator />
                 <DropdownMenuGroup>
-                  <DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => demoFeedback("Account")}>
                     <UserRound />
                     Account
                   </DropdownMenuItem>
-                  <DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => demoFeedback("Settings")}>
                     <Settings />
                     Settings
                   </DropdownMenuItem>
                 </DropdownMenuGroup>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem>
+                <DropdownMenuItem onClick={() => demoFeedback("Log out")}>
                   <LogOut />
                   Log out
                 </DropdownMenuItem>

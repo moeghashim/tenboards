@@ -100,7 +100,15 @@ export function ProjectTimeline({
   );
   const resetFilters = () => {
     setQuery("");
-    update({ query: "", status: undefined, assigneeId: undefined, priority: undefined, label: undefined });
+    update({
+      query: "",
+      status: undefined,
+      assigneeId: undefined,
+      priority: undefined,
+      label: undefined,
+      start: undefined,
+      periods: undefined,
+    });
   };
   const shift = (n: number) =>
     update({
@@ -145,13 +153,7 @@ export function ProjectTimeline({
           ]}
           onChange={(value) => update({ status: taskStatuses.find((s) => s === value) })}
         />
-        <Button
-          variant="ghost"
-          onClick={() => {
-            setQuery("");
-            update({ query: "", status: undefined, assigneeId: undefined, priority: undefined, label: undefined });
-          }}
-        >
+        <Button variant="ghost" onClick={resetFilters}>
           Reset filters
         </Button>
       </div>
@@ -328,10 +330,12 @@ export function ProjectTimeline({
               </div>
             </section>
           )}
-          {!visible.length && (
-            <p className="text-muted-foreground py-3">
-              No scheduled tasks in this range. Choose Today or adjust the dates.
-            </p>
+          {rows.length > 0 && !visible.length && (
+            <EmptyState
+              title="No scheduled tasks in this range"
+              description="Choose Today or adjust the dates."
+              onClear={resetFilters}
+            />
           )}
         </>
       )}

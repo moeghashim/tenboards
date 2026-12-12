@@ -4,6 +4,7 @@ import { Download, Printer } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { ButtonGroup } from "@/components/ui/button-group";
+import { demoFeedback } from "@/lib/demo-feedback";
 import { formatCurrency } from "@/lib/utils";
 
 import {
@@ -62,7 +63,7 @@ export function InvoicePreview({ invoice }: { invoice: InvoiceFormValues }) {
               <Printer data-icon="inline-start" />
               Print
             </Button>
-            <Button type="button" variant="outline">
+            <Button onClick={() => demoFeedback("Download PDF")} type="button" variant="outline">
               <Download data-icon="inline-start" />
               Download PDF
             </Button>

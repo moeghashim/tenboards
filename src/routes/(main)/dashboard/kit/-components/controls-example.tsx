@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { demoFeedback } from "@/lib/demo-feedback";
 
 import { MobileFilters } from "../../-components/mobile-controls";
 
@@ -48,7 +49,7 @@ export function ControlsExample() {
             <label htmlFor="kit-end">End date</label>
             <Input id="kit-end" type="date" />
           </div>
-          <Button>Apply</Button>
+          <Button onClick={() => demoFeedback("Apply filters")}>Apply</Button>
         </div>
       </div>
       <MobileFilters

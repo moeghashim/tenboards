@@ -23,7 +23,11 @@ const analyticsRangeItems = [
 export function AnalyticsToolbar() {
   return (
     <div className="flex items-center gap-2">
-      <Select defaultValue="last-4-weeks" items={analyticsRangeItems}>
+      <Select
+        onValueChange={() => demoFeedback("Analytics period")}
+        defaultValue="last-4-weeks"
+        items={analyticsRangeItems}
+      >
         <SelectTrigger aria-label="Analytics period" className="w-34">
           <SelectValue placeholder="Select range" />
         </SelectTrigger>

@@ -317,4 +317,4 @@ The approved task mentions 14 dashboards. The catalog and generated routes conta
 
 ## v0.12 / 004 — Reviewer checks
 
-Browser automation covers reduced motion, navigation, filter recovery and axe. A manual assistive-technology pass, the reviewer-machine 60 fps target and an exhaustive inert-control audit remain unverified. The 003 desktop image comparison found small differences on eight captures across Mail, Assistant, project files and Patient Monitoring. Review those alongside the evidence before release. The release draft stays unreleased until the stack merges.
+Browser automation covers reduced motion, navigation, filter recovery and axe. The catalog action audit is recorded in PR #94. A manual assistive-technology pass and the reviewer-machine 60 fps target remain unverified. The 003 desktop image comparison found small differences on eight captures across Mail, Assistant, project files and Patient Monitoring. Review those alongside the evidence before release. The release draft stays unreleased until the stack merges.

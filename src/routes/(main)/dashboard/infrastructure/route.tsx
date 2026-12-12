@@ -1,7 +1,9 @@
+import { useState } from "react";
+
 import { createFileRoute } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
 
-import { TablePending } from "@/components/blocks";
+import { EmptyState, TablePending } from "@/components/blocks";
 
 import { DataProvider, useDashboardData } from "./-components/data-context";
 import { presentGroups } from "./-components/infrastructure-data";
@@ -34,10 +36,17 @@ function Page() {
 }
 function PageContent() {
   const data = useDashboardData();
-  const infrastructureGroups = presentGroups(data.groups);
+  const [query, setQuery] = useState("");
+  const term = query.trim().toLowerCase();
+  const infrastructureGroups = presentGroups(data.groups).flatMap((group) => {
+    if ([group.name, group.organization].some((name) => name.toLowerCase().includes(term))) return [group];
+    const rows = group.rows.filter((row) => row.domain.toLowerCase().includes(term));
+    return rows.length ? [{ ...group, rows }] : [];
+  });
   return (
     <div className="flex flex-col gap-4">
-      <InfrastructureHeader />
+      <InfrastructureHeader query={query} onQuery={setQuery} />
+      {!infrastructureGroups.length && <EmptyState title="No matching environments" onClear={() => setQuery("")} />}
 
       <div className="flex flex-col gap-4">
         {infrastructureGroups.map((group) => (

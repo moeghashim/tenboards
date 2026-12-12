@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import type { DataTableFeatures } from "@/lib/data-table-features";
+import { demoFeedback } from "@/lib/demo-feedback";
 
 import type { OpportunityRow } from "./schema";
 
@@ -92,6 +93,7 @@ export const opportunitiesColumns: ColumnDef<DataTableFeatures, OpportunityRow>[
     cell: () => (
       <div className="text-right">
         <Button
+          onClick={() => demoFeedback("Edit opportunity")}
           variant="ghost"
           size="icon"
           className="text-muted-foreground size-8 rounded-full hover:bg-transparent focus-visible:bg-transparent"

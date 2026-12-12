@@ -7,6 +7,7 @@ import { DashboardPending } from "@/components/blocks";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Separator } from "@/components/ui/separator";
+import { demoFeedback } from "@/lib/demo-feedback";
 
 import { CustomerReviews } from "./-components/customer-reviews";
 import { EcommerceContext } from "./-components/ecommerce-context";
@@ -68,7 +69,11 @@ function Page() {
           </div>
 
           <div className="flex flex-wrap items-end justify-start gap-2 lg:w-fit">
-            <Select defaultValue="this-month" items={ecommercePeriodItems}>
+            <Select
+              onValueChange={() => demoFeedback("Store filters")}
+              defaultValue="this-month"
+              items={ecommercePeriodItems}
+            >
               <SelectTrigger className="w-34" aria-label="Store period" id="ecommerce-period" size="sm">
                 <SelectValue placeholder="This Month" />
               </SelectTrigger>
@@ -83,7 +88,11 @@ function Page() {
               </SelectContent>
             </Select>
 
-            <Select defaultValue="all-channels" items={ecommerceChannelItems}>
+            <Select
+              onValueChange={() => demoFeedback("Store filters")}
+              defaultValue="all-channels"
+              items={ecommerceChannelItems}
+            >
               <SelectTrigger className="w-40" aria-label="Sales channel" id="ecommerce-channel" size="sm">
                 <SelectValue placeholder="All Channels" />
               </SelectTrigger>
@@ -100,7 +109,12 @@ function Page() {
 
             <Separator orientation="vertical" />
 
-            <Button aria-label="Store settings" size="icon-sm" variant="ghost">
+            <Button
+              onClick={() => demoFeedback("Store settings")}
+              aria-label="Store settings"
+              size="icon-sm"
+              variant="ghost"
+            >
               <Settings2 />
             </Button>
           </div>

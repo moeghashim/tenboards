@@ -3,10 +3,11 @@ import { Box, Container, Filter, PlusCircle, RefreshCw, Search, Server, Settings
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
+import { demoFeedback } from "@/lib/demo-feedback";
 
 import { useDashboardData } from "./data-context";
 
-export function InfrastructureHeader() {
+export function InfrastructureHeader({ query, onQuery }: { query: string; onQuery: (value: string) => void }) {
   const header = useDashboardData().header;
   return (
     <div className="flex flex-col gap-4">
@@ -22,10 +23,20 @@ export function InfrastructureHeader() {
           <div className="flex w-full items-center justify-between gap-2 sm:w-auto sm:justify-end">
             <span className="text-muted-foreground text-sm whitespace-nowrap">Demo snapshot</span>
             <div className="flex items-center gap-2">
-              <Button aria-label="Refresh infrastructure" variant="outline" size="icon-sm">
+              <Button
+                onClick={() => demoFeedback("Refresh infrastructure")}
+                aria-label="Refresh infrastructure"
+                variant="outline"
+                size="icon-sm"
+              >
                 <RefreshCw />
               </Button>
-              <Button aria-label="Infrastructure settings" variant="outline" size="icon-sm">
+              <Button
+                onClick={() => demoFeedback("Infrastructure settings")}
+                aria-label="Infrastructure settings"
+                variant="outline"
+                size="icon-sm"
+              >
                 <Settings data-icon="inline-start" />
               </Button>
             </div>
@@ -56,31 +67,36 @@ export function InfrastructureHeader() {
           <InputGroupAddon>
             <Search />
           </InputGroupAddon>
-          <InputGroupInput aria-label="Search environments" placeholder="Search by name or domain..." />
+          <InputGroupInput
+            value={query}
+            onChange={(event) => onQuery(event.target.value)}
+            aria-label="Search environments"
+            placeholder="Search by name or domain..."
+          />
         </InputGroup>
 
         <div className="flex flex-wrap gap-2">
-          <Button variant="outline">
+          <Button onClick={() => demoFeedback("Organization")} variant="outline">
             <PlusCircle data-icon="inline-start" />
             Organization
           </Button>
-          <Button variant="outline">
+          <Button onClick={() => demoFeedback("Stack")} variant="outline">
             <PlusCircle data-icon="inline-start" />
             Stack
           </Button>
-          <Button variant="outline">
+          <Button onClick={() => demoFeedback("Cloud provider")} variant="outline">
             <PlusCircle data-icon="inline-start" />
             Cloud provider
           </Button>
-          <Button variant="outline">
+          <Button onClick={() => demoFeedback("Project type")} variant="outline">
             <PlusCircle data-icon="inline-start" />
             Project type
           </Button>
-          <Button variant="outline">
+          <Button onClick={() => demoFeedback("Environment")} variant="outline">
             <PlusCircle data-icon="inline-start" />
             Environment
           </Button>
-          <Button variant="outline">
+          <Button onClick={() => demoFeedback("Filters")} variant="outline">
             <Filter data-icon="inline-start" />
             Filters
           </Button>

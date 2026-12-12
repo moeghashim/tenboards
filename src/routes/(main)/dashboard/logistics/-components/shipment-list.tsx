@@ -1,12 +1,16 @@
+import { useState } from "react";
+
 import { cn } from "cn";
 import { Plane, Search, Ship, SlidersHorizontal, Truck } from "lucide-react";
 
+import { EmptyState } from "@/components/blocks";
 import { Button } from "@/components/ui/button";
 // biome-ignore lint/style/noRestrictedImports: Existing specialized card layout preserves its density/size semantics; DashboardCard migration needs separate visual review.
 import { Card, CardAction, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { demoFeedback } from "@/lib/demo-feedback";
 
 import { useDashboardData } from "./data-context";
 import type { Shipment } from "./shipment-data";
@@ -110,18 +114,33 @@ function ShipmentCard({ shipment, active, onSelectShipment }: ShipmentCardProps)
 
 export function ShipmentList({ shipments, selectedShipmentId, onSelectShipment }: ShipmentListProps) {
   const counts = useDashboardData().counts;
+  const [query, setQuery] = useState("");
+  const [status, setStatus] = useState("all");
+  const term = query.trim().toLowerCase();
+  const results = shipments.filter(
+    (s) =>
+      (status === "all" || s.status.toLowerCase().replaceAll(" ", "-") === status) &&
+      [s.id, s.cargo, s.origin.country, s.origin.display, s.destination.country, s.destination.display, s.status].some(
+        (value) => String(value).toLowerCase().includes(term),
+      ),
+  );
   return (
     <Card className="h-full rounded-none ring-0">
       <CardHeader>
         <CardTitle className="text-xl font-medium">Shipments</CardTitle>
         <CardAction>
-          <Button aria-label="Shipment filters" size="icon-sm" variant="ghost">
+          <Button
+            onClick={() => demoFeedback("Shipment filters")}
+            aria-label="Shipment filters"
+            size="icon-sm"
+            variant="ghost"
+          >
             <SlidersHorizontal />
           </Button>
         </CardAction>
       </CardHeader>
       <CardContent className="flex flex-1 flex-col gap-4 overflow-hidden px-0">
-        <Tabs defaultValue="all">
+        <Tabs value={status} onValueChange={(value) => setStatus(String(value))}>
           <TabsList className="h-auto w-full flex-wrap border-b px-3" variant="line">
             <TabsTrigger className="text-muted-foreground text-xs" value="all">
               {`All (${counts.all})`}
@@ -140,7 +159,13 @@ export function ShipmentList({ shipments, selectedShipmentId, onSelectShipment }
 
         <div className="px-4">
           <InputGroup className="h-8">
-            <InputGroupInput className="h-8" aria-label="Search shipments" placeholder="Search shipments..." />
+            <InputGroupInput
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              className="h-8"
+              aria-label="Search shipments"
+              placeholder="Search shipments..."
+            />
             <InputGroupAddon>
               <Search />
             </InputGroupAddon>
@@ -149,7 +174,16 @@ export function ShipmentList({ shipments, selectedShipmentId, onSelectShipment }
 
         <ScrollArea className="h-0 flex-1">
           <div className="flex flex-col gap-3 px-4 pb-4">
-            {shipments.map((shipment) => (
+            {!results.length && (
+              <EmptyState
+                title="No matching shipments"
+                onClear={() => {
+                  setQuery("");
+                  setStatus("all");
+                }}
+              />
+            )}
+            {results.map((shipment) => (
               <ShipmentCard
                 active={shipment.id === selectedShipmentId}
                 key={shipment.id}

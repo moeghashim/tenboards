@@ -20,7 +20,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { copyLink } from "@/lib/demo-feedback";
+import { copyLink, demoFeedback } from "@/lib/demo-feedback";
 import { getInitials } from "@/lib/utils";
 
 import type { Contact } from "./data";
@@ -49,19 +49,19 @@ export function ChatProfileDetails({ contact, onClose }: ChatProfileDetailsProps
       </div>
 
       <div className="flex gap-2">
-        <Button size="icon-sm" variant="ghost" aria-label="Email">
+        <Button onClick={() => demoFeedback("Email")} size="icon-sm" variant="ghost" aria-label="Email">
           <Mail className="size-3.5" />
         </Button>
-        <Button size="icon-sm" variant="ghost" aria-label="Call">
+        <Button onClick={() => demoFeedback("Call")} size="icon-sm" variant="ghost" aria-label="Call">
           <PhoneCall className="size-3.5" />
         </Button>
-        <Button size="icon-sm" variant="ghost" aria-label="Schedule">
+        <Button onClick={() => demoFeedback("Schedule")} size="icon-sm" variant="ghost" aria-label="Schedule">
           <Calendar className="size-3.5" />
         </Button>
         <Button size="icon-sm" variant="ghost" aria-label="Copy link" onClick={copyLink}>
           <Link className="size-3.5" />
         </Button>
-        <Button size="icon-sm" variant="ghost" aria-label="More">
+        <Button onClick={() => demoFeedback("More")} size="icon-sm" variant="ghost" aria-label="More">
           <MoreHorizontal className="size-3.5" />
         </Button>
       </div>

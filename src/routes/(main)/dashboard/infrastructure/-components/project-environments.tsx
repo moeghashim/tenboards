@@ -29,6 +29,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { demoFeedback } from "@/lib/demo-feedback";
 
 import type { InfrastructureEnvironment, InfrastructureGroup } from "./infrastructure-data";
 
@@ -54,7 +55,7 @@ export function ProjectEnvironments({ group }: { group: InfrastructureGroup }) {
           </div>
         </CollapsibleTrigger>
         <div className="flex w-full items-center justify-between gap-2 sm:ml-auto sm:w-auto sm:justify-end">
-          <Button variant="ghost" size="sm" className="-ml-1.5 sm:ml-0">
+          <Button onClick={() => demoFeedback("Add Environment")} variant="ghost" size="sm" className="-ml-1.5 sm:ml-0">
             <Plus data-icon="inline-start" />
             Add Environment
           </Button>
@@ -67,31 +68,31 @@ export function ProjectEnvironments({ group }: { group: InfrastructureGroup }) {
             <DropdownMenuContent className="w-28" align="end">
               <DropdownMenuGroup>
                 {group.rows.length > 0 ? (
-                  <DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => demoFeedback("Activity Logs")}>
                     <FileText />
                     Activity Logs
                   </DropdownMenuItem>
                 ) : null}
-                <DropdownMenuItem>
+                <DropdownMenuItem onClick={() => demoFeedback("Open Console")}>
                   <Terminal />
                   Open Console
                 </DropdownMenuItem>
-                <DropdownMenuItem>
+                <DropdownMenuItem onClick={() => demoFeedback("Project Settings")}>
                   <Settings />
                   Project Settings
                 </DropdownMenuItem>
-                <DropdownMenuItem>
+                <DropdownMenuItem onClick={() => demoFeedback("Sync Status")}>
                   <RefreshCw />
                   Sync Status
                 </DropdownMenuItem>
-                <DropdownMenuItem>
+                <DropdownMenuItem onClick={() => demoFeedback("Manage Alerts")}>
                   <Bell />
                   Manage Alerts
                 </DropdownMenuItem>
               </DropdownMenuGroup>
               <DropdownMenuSeparator />
               <DropdownMenuGroup>
-                <DropdownMenuItem>
+                <DropdownMenuItem onClick={() => demoFeedback("Copy Project ID")}>
                   <Copy />
                   Copy Project ID
                 </DropdownMenuItem>
@@ -234,22 +235,22 @@ function EnvironmentTable({ rows }: { rows: InfrastructureEnvironment[] }) {
                   </DropdownMenuTrigger>
                   <DropdownMenuContent className="w-28" align="end">
                     <DropdownMenuGroup>
-                      <DropdownMenuItem>
+                      <DropdownMenuItem onClick={() => demoFeedback("View Logs")}>
                         <FileText />
                         View Logs
                       </DropdownMenuItem>
-                      <DropdownMenuItem>
+                      <DropdownMenuItem onClick={() => demoFeedback("Open Console")}>
                         <Terminal />
                         Open Console
                       </DropdownMenuItem>
-                      <DropdownMenuItem>
+                      <DropdownMenuItem onClick={() => demoFeedback("Restart")}>
                         <RefreshCw />
                         Restart
                       </DropdownMenuItem>
                     </DropdownMenuGroup>
                     <DropdownMenuSeparator />
                     <DropdownMenuGroup>
-                      <DropdownMenuItem>
+                      <DropdownMenuItem onClick={() => demoFeedback("Copy URL")}>
                         <Copy />
                         Copy URL
                       </DropdownMenuItem>

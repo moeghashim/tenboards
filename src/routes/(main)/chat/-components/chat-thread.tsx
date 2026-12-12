@@ -41,6 +41,7 @@ import {
 import { Separator } from "@/components/ui/separator";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { demoFeedback } from "@/lib/demo-feedback";
 import { getInitials } from "@/lib/utils";
 
 import type { Message as ChatMessage, Contact } from "./data";
@@ -96,19 +97,29 @@ export function ChatThread({
 
           <div className="flex items-center gap-1">
             <Tooltip>
-              <TooltipTrigger render={<Button variant="ghost" size="icon-sm" aria-label="Call" />}>
+              <TooltipTrigger
+                render={
+                  <Button onClick={() => demoFeedback("Call")} variant="ghost" size="icon-sm" aria-label="Call" />
+                }
+              >
                 <PhoneCall />
               </TooltipTrigger>
               <TooltipContent>Call</TooltipContent>
             </Tooltip>
             <Tooltip>
-              <TooltipTrigger render={<Button variant="ghost" size="icon-sm" aria-label="Tag" />}>
+              <TooltipTrigger
+                render={<Button onClick={() => demoFeedback("Tag")} variant="ghost" size="icon-sm" aria-label="Tag" />}
+              >
                 <Tag />
               </TooltipTrigger>
               <TooltipContent>Tag</TooltipContent>
             </Tooltip>
             <Tooltip>
-              <TooltipTrigger render={<Button variant="ghost" size="icon-sm" aria-label="Snooze" />}>
+              <TooltipTrigger
+                render={
+                  <Button onClick={() => demoFeedback("Snooze")} variant="ghost" size="icon-sm" aria-label="Snooze" />
+                }
+              >
                 <AlarmClock />
               </TooltipTrigger>
               <TooltipContent>Snooze</TooltipContent>
@@ -125,18 +136,20 @@ export function ChatThread({
                     <UserRound />
                     View profile
                   </DropdownMenuItem>
-                  <DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => demoFeedback("Copy email")}>
                     <Copy />
                     Copy email
                   </DropdownMenuItem>
-                  <DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => demoFeedback("Mark priority")}>
                     <Flag />
                     Mark priority
                   </DropdownMenuItem>
                 </DropdownMenuGroup>
                 <DropdownMenuSeparator />
                 <DropdownMenuGroup>
-                  <DropdownMenuItem variant="destructive">Block contact</DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => demoFeedback("Block contact")} variant="destructive">
+                    Block contact
+                  </DropdownMenuItem>
                 </DropdownMenuGroup>
               </DropdownMenuContent>
             </DropdownMenu>
@@ -236,6 +249,7 @@ function MessageComposer({ placeholder }: { placeholder: string }) {
       className="w-full"
       onSubmit={(event) => {
         event.preventDefault();
+        demoFeedback("Send");
       }}
     >
       <InputGroup className="border-0 bg-transparent shadow-none has-[[data-slot=input-group-control]:focus-visible]:border-0 has-[[data-slot=input-group-control]:focus-visible]:ring-0 has-[[data-slot][aria-invalid=true]]:border-0 has-[[data-slot][aria-invalid=true]]:ring-0 dark:bg-transparent dark:has-[[data-slot][aria-invalid=true]]:ring-0">
@@ -245,19 +259,35 @@ function MessageComposer({ placeholder }: { placeholder: string }) {
           className="min-h-14 px-3 py-2.5 text-sm ring-0 focus-visible:ring-0 aria-invalid:ring-0 dark:aria-invalid:ring-0"
         />
         <InputGroupAddon align="block-end">
-          <InputGroupButton aria-label="Format" type="button" size="icon-sm">
+          <InputGroupButton onClick={() => demoFeedback("Format")} aria-label="Format" type="button" size="icon-sm">
             <Type />
           </InputGroupButton>
-          <InputGroupButton aria-label="Emoji" type="button" size="icon-sm">
+          <InputGroupButton onClick={() => demoFeedback("Emoji")} aria-label="Emoji" type="button" size="icon-sm">
             <Smile />
           </InputGroupButton>
-          <InputGroupButton aria-label="Attach file" type="button" size="icon-sm">
+          <InputGroupButton
+            onClick={() => demoFeedback("Attach file")}
+            aria-label="Attach file"
+            type="button"
+            size="icon-sm"
+          >
             <Paperclip />
           </InputGroupButton>
-          <InputGroupButton aria-label="Insert link" type="button" size="icon-sm">
+          <InputGroupButton
+            onClick={() => demoFeedback("Insert link")}
+            aria-label="Insert link"
+            type="button"
+            size="icon-sm"
+          >
             <Link />
           </InputGroupButton>
-          <InputGroupButton aria-label="AI assist" type="button" size="icon-sm" variant="outline">
+          <InputGroupButton
+            onClick={() => demoFeedback("AI assist")}
+            aria-label="AI assist"
+            type="button"
+            size="icon-sm"
+            variant="outline"
+          >
             <Sparkles />
           </InputGroupButton>
           <InputGroupButton type="submit" variant="default" size="icon-sm" className="ml-auto">

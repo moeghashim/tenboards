@@ -256,6 +256,7 @@ export function MailView({ mail, onClose }: MailDisplayProps) {
                     <div className="flex flex-wrap gap-2">
                       {mail.attachments.map((attachment) => (
                         <Button
+                          onClick={() => demoFeedback(`Open ${attachment.name}`)}
                           size="sm"
                           variant="secondary"
                           className="h-auto max-w-full py-1 whitespace-normal"

@@ -1,6 +1,7 @@
 import { cn } from "cn";
 import { ChevronDown, Filter, PanelRightClose, PanelRightOpen, Pin } from "lucide-react";
 
+import { EmptyState } from "@/components/blocks";
 import { Avatar, AvatarBadge, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
@@ -8,12 +9,14 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { Separator } from "@/components/ui/separator";
 import { useSidebar } from "@/components/ui/sidebar";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { demoFeedback } from "@/lib/demo-feedback";
 import { getInitials } from "@/lib/utils";
 
 import type { Conversation } from "./data";
 import { useChat, useChatData } from "./use-chat";
 
 interface ChatConversationListProps {
+  onClear: () => void;
   conversations: Conversation[];
   onSelectConversation?: (conversation: Conversation) => void;
   className?: string;
@@ -22,6 +25,7 @@ interface ChatConversationListProps {
 
 export function ChatConversationList({
   conversations,
+  onClear,
   onSelectConversation,
   className,
   inert,
@@ -60,7 +64,12 @@ export function ChatConversationList({
           <h2 className="text-xl leading-none font-medium">Inbox</h2>
         </div>
         <div className="flex items-center gap-2">
-          <Button variant="ghost" size="icon-sm" aria-label="Filter conversations">
+          <Button
+            onClick={() => demoFeedback("Filter conversations")}
+            variant="ghost"
+            size="icon-sm"
+            aria-label="Filter conversations"
+          >
             <Filter />
           </Button>
         </div>
@@ -68,7 +77,7 @@ export function ChatConversationList({
 
       <Separator />
 
-      <Tabs defaultValue="all">
+      <Tabs defaultValue="all" onValueChange={(value) => demoFeedback(`Conversation status · ${value}`)}>
         <TabsList variant="line" className="w-full border-b px-0 **:data-[slot=tabs-trigger]:border-x-0">
           <TabsTrigger className="text-muted-foreground" value="all">
             All
@@ -91,6 +100,7 @@ export function ChatConversationList({
       <div className="flex min-h-0 flex-1 flex-col">
         <ScrollArea className="**:data-[slot=scroll-area-viewport]:scroll-fade h-full min-h-0 flex-1 overflow-hidden [&_[data-orientation=vertical][data-slot=scroll-area-scrollbar]]:w-1.5">
           <div className="flex flex-col gap-3 pt-0">
+            {!conversationGroups.length && <EmptyState title="No matching conversations" onClear={onClear} />}
             {conversationGroups.map(({ group, conversations }) => (
               <Collapsible key={group} defaultOpen>
                 <CollapsibleTrigger className="text-muted-foreground hover:text-foreground flex w-full items-center justify-between gap-1 px-3 py-2 text-xs font-medium [&[data-panel-open]>svg]:rotate-180">

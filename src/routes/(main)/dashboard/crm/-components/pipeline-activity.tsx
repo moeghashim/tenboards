@@ -13,6 +13,7 @@ import { CardContent } from "@/components/ui/card";
 import { type ChartConfig, ChartTooltip } from "@/components/ui/chart";
 import { Progress } from "@/components/ui/progress";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { demoFeedback } from "@/lib/demo-feedback";
 
 import { useDashboardData } from "./data-context";
 
@@ -47,7 +48,11 @@ export function PipelineActivity() {
         <SectionHeader
           title="Qualified Lead Flow"
           actions={
-            <Select defaultValue="last-12-months" items={pipelineRangeItems}>
+            <Select
+              onValueChange={() => demoFeedback("Pipeline period")}
+              defaultValue="last-12-months"
+              items={pipelineRangeItems}
+            >
               <SelectTrigger aria-label="Pipeline period" size="sm" className="min-w-40">
                 <SelectValue placeholder="Select range" />
               </SelectTrigger>
