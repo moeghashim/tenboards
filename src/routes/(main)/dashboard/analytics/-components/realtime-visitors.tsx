@@ -79,12 +79,12 @@ export function RealtimeVisitors() {
           </div>
           <div className="text-muted-foreground flex items-center gap-2 text-sm">
             <span className="relative flex size-2">
-              <span className="relative inline-flex size-2 rounded-full bg-success" />
+              <span className="bg-success relative inline-flex size-2 rounded-full" />
             </span>
             <span>Live</span>
           </div>
         </div>
-        <DashboardChart config={chartConfig} className="h-36 w-full sm:h-36">
+        <DashboardChart config={chartConfig} className="h-36 w-full max-sm:min-h-52 sm:h-36">
           <BarChart data={realtimeData} margin={{ bottom: 0, left: 0, right: 0, top: 0 }} barCategoryGap={3}>
             <XAxis {...chartAxis} dataKey="minute" hide />
             <YAxis {...chartAxis} hide domain={[0, 22]} />
@@ -93,7 +93,7 @@ export function RealtimeVisitors() {
           </BarChart>
         </DashboardChart>
         <div className="grid grid-cols-1 sm:grid-cols-2">
-          <div className="border-border/50 flex items-center gap-3 sm:border-r border-b pt-1 pr-5 pb-4">
+          <div className="border-border/50 flex items-center gap-3 border-b pt-1 pr-5 pb-4 sm:border-r">
             <span
               aria-hidden="true"
               className="bg-muted text-muted-foreground rounded border px-1.5 py-0.5 text-xs font-medium"
@@ -113,7 +113,7 @@ export function RealtimeVisitors() {
             <span className="min-w-0 flex-1 truncate text-sm">United Kingdom</span>
             <span className="text-sm tabular-nums">{summary.value3}</span>
           </div>
-          <div className="border-border/50 flex items-center gap-3 sm:border-r pt-4 pr-5 pb-1">
+          <div className="border-border/50 flex items-center gap-3 pt-4 pr-5 pb-1 sm:border-r">
             <span
               aria-hidden="true"
               className="bg-muted text-muted-foreground rounded border px-1.5 py-0.5 text-xs font-medium"

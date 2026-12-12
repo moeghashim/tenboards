@@ -106,3 +106,7 @@ route-owned aggregation. Explain indexing, preserve units and distinct line
 patterns, and reserve right margin for endLabels. DashboardChart supports
 annotations with value and label. Keep DashboardLegend and DashboardTooltip
 inside the chart for keyboard toggles and previous-point comparisons.
+
+Below 640px DataTable defaults to labeled cards. Provide rowActions for
+record-specific menu commands. Use mobile="scroll" for comparison tables.
+Check narrow layouts with node --experimental-strip-types scripts/mobile-width.ts.

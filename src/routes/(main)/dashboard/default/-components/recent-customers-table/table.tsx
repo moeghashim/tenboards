@@ -34,6 +34,7 @@ import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectVa
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { dataTableFeatures } from "@/lib/data-table-features";
 
+import { MobileFilters } from "../../../-components/mobile-controls";
 import { recentCustomersColumns } from "./columns";
 import type { RecentCustomerRow } from "./schema";
 
@@ -141,50 +142,72 @@ export function RecentCustomersTable({ data }: { data: RecentCustomerRow[] }) {
               }}
             />
           </div>
-          <DropdownMenu>
-            <DropdownMenuTrigger render={<Button variant="outline" size="sm" />}>
-              <UsersRound />
-              Status
-            </DropdownMenuTrigger>
-            <DropdownMenuContent className="w-35" align="start">
-              <DropdownMenuRadioGroup
-                value={statusFilter}
-                onValueChange={(value) => {
-                  table.getColumn("status")?.setFilterValue(value === "all" ? undefined : value);
-                  table.setPageIndex(0);
-                }}
-              >
-                {statusOptions.map((status) => (
-                  <DropdownMenuRadioItem key={status.value} value={status.value}>
-                    {status.label}
-                  </DropdownMenuRadioItem>
-                ))}
-              </DropdownMenuRadioGroup>
-            </DropdownMenuContent>
-          </DropdownMenu>
-          <DropdownMenu>
-            <DropdownMenuTrigger render={<Button variant="outline" size="sm" />}>
-              <CalendarDays />
-              Joined date
-            </DropdownMenuTrigger>
-            <DropdownMenuContent className="w-40" align="start">
-              <DropdownMenuRadioGroup
-                value={joinedDateFilter}
-                onValueChange={(value) => {
-                  table.getColumn("joinedWindow")?.setFilterValue(value === "all" ? undefined : value);
-                  table.setPageIndex(0);
-                }}
-              >
-                {joinedDateOptions.map((option) => (
-                  <DropdownMenuRadioItem key={option.value} value={option.value}>
-                    {option.label}
-                  </DropdownMenuRadioItem>
-                ))}
-              </DropdownMenuRadioGroup>
-            </DropdownMenuContent>
-          </DropdownMenu>
+          <MobileFilters
+            fields={[
+              { id: "status", label: "Status", value: statusFilter, options: statusOptions, allValue: "all" },
+              {
+                id: "joinedWindow",
+                label: "Joined date",
+                value: joinedDateFilter,
+                options: joinedDateOptions,
+                allValue: "all",
+              },
+              { id: "billing", label: "Billing", value: billingFilter, options: billingOptions, allValue: "all" },
+              { id: "sort", label: "Sort", value: sortValue, options: sortOptions, allValue: "newest" },
+            ]}
+            apply={({ sort, ...values }) => {
+              table.setSorting(sortOptionState[sort as keyof typeof sortOptionState]);
+              for (const [key, value] of Object.entries(values))
+                table.getColumn(key)?.setFilterValue(value === "all" ? undefined : value);
+              table.setPageIndex(0);
+            }}
+          />
+          <div className="hidden sm:contents">
+            <DropdownMenu>
+              <DropdownMenuTrigger render={<Button variant="outline" size="sm" />}>
+                <UsersRound />
+                Status
+              </DropdownMenuTrigger>
+              <DropdownMenuContent className="w-35" align="start">
+                <DropdownMenuRadioGroup
+                  value={statusFilter}
+                  onValueChange={(value) => {
+                    table.getColumn("status")?.setFilterValue(value === "all" ? undefined : value);
+                    table.setPageIndex(0);
+                  }}
+                >
+                  {statusOptions.map((status) => (
+                    <DropdownMenuRadioItem key={status.value} value={status.value}>
+                      {status.label}
+                    </DropdownMenuRadioItem>
+                  ))}
+                </DropdownMenuRadioGroup>
+              </DropdownMenuContent>
+            </DropdownMenu>
+            <DropdownMenu>
+              <DropdownMenuTrigger render={<Button variant="outline" size="sm" />}>
+                <CalendarDays />
+                Joined date
+              </DropdownMenuTrigger>
+              <DropdownMenuContent className="w-40" align="start">
+                <DropdownMenuRadioGroup
+                  value={joinedDateFilter}
+                  onValueChange={(value) => {
+                    table.getColumn("joinedWindow")?.setFilterValue(value === "all" ? undefined : value);
+                    table.setPageIndex(0);
+                  }}
+                >
+                  {joinedDateOptions.map((option) => (
+                    <DropdownMenuRadioItem key={option.value} value={option.value}>
+                      {option.label}
+                    </DropdownMenuRadioItem>
+                  ))}
+                </DropdownMenuRadioGroup>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </div>
         </div>
-        <div className="flex flex-col gap-2 sm:flex-row sm:items-center xl:w-auto">
+        <div className="hidden flex-col gap-2 sm:flex sm:flex-row sm:items-center xl:w-auto">
           <DropdownMenu>
             <DropdownMenuTrigger render={<Button variant="outline" size="sm" />}>
               <CreditCard />

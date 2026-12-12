@@ -221,3 +221,7 @@ The catalog owns section and title. Pages without a heading opt into the shell P
 ## Data storytelling blocks (v0.12)
 
 Use a single hero metric with larger tabular type, a decorative trend and a quieter comparison. Sample histories use the serialized request date and are omitted for connected databases. Weekly activity uses Monday buckets and mean daily counts indexed to 100. Report rows keep original units. Dashes, legend buttons, reference lines and data tables preserve series identity. Home separates overdue and unscheduled work from calendar groups.
+
+## Mobile-first responsive pass (v0.12)
+
+Below 640px a lead stat spans two columns and the remaining metrics pair up. Full-height views reserve the safe-area navigation footprint. Chart options and multi-field filters use the existing drawer. DataTable supports optional rowActions and a sticky first column in scroll mode. Run node --experimental-strip-types scripts/mobile-width.ts against a local origin to check all catalog destinations at 360px.

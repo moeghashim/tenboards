@@ -19,6 +19,7 @@ import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/in
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { dataTableFeatures } from "@/lib/data-table-features";
 
+import { MobileFilters } from "../../-components/mobile-controls";
 import { filters, type UserRow } from "./data";
 import { usersColumns } from "./users-columns";
 import { UsersTable } from "./users-table";
@@ -126,7 +127,29 @@ export function Users({ users }: { users: UserRow[] }) {
         </CardAction>
       </CardHeader>
       <CardContent className="flex flex-col gap-4 px-0">
-        <div className="flex flex-wrap items-center justify-between gap-3 px-4">
+        <div className="px-4 sm:hidden">
+          <MobileFilters
+            fields={[
+              {
+                id: "role",
+                label: "Role",
+                value: roleFilter,
+                options: userFilterItems.role.map((o) => ({
+                  ...o,
+                  count: o.value === "All" ? users.length : users.filter((u) => u.role === o.value).length,
+                })),
+                searchable: true,
+              },
+              { id: "team", label: "Team", value: teamFilter, options: userFilterItems.team },
+              { id: "status", label: "Status", value: statusFilter, options: userFilterItems.status },
+              { id: "workspace", label: "Workspace", value: workspaceFilter, options: userFilterItems.workspace },
+            ]}
+            apply={(values) => {
+              for (const [key, value] of Object.entries(values)) setColumnSelectFilter(key, value);
+            }}
+          />
+        </div>
+        <div className="hidden flex-wrap items-center justify-between gap-3 px-4 sm:flex">
           <div className="flex flex-wrap items-center gap-3">
             <FilterSelect
               label="Role"

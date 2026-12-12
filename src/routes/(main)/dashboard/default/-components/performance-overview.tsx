@@ -24,6 +24,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { ChartLegend, ChartTooltip } from "@/components/ui/chart";
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
 
+import { ChartControls } from "../../-components/mobile-controls";
 import { useDashboardData } from "./data-context";
 
 const chartConfig = seriesConfig({
@@ -73,7 +74,7 @@ export function PerformanceOverview() {
         title="Customer Activity"
         description="Daily averages · last 3 months. Each series is indexed to its first period (100)."
         actions={
-          <>
+          <ChartControls label={`${unit} · ${segment === "all" ? "All segments" : segment}`}>
             {shares.length > 0 && (
               <NativeSelect aria-label="Segment" value={segment} onChange={(e) => setSegment(e.target.value)}>
                 <NativeSelectOption value="all">All segments</NativeSelectOption>
@@ -85,7 +86,7 @@ export function PerformanceOverview() {
             <Button variant="outline" size="sm" aria-expanded={showReport} onClick={() => setShowReport(!showReport)}>
               {showReport ? "Hide report" : "View report"}
             </Button>
-          </>
+          </ChartControls>
         }
       />
       <CardContent>

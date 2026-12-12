@@ -1,3 +1,4 @@
+import { MobileNavigation } from "./-components/mobile-navigation";
 import "./-components/sidebar/shell-sidebar.css";
 
 import type { CSSProperties } from "react";
@@ -80,6 +81,7 @@ function DashboardLayout() {
           <Outlet />
         </div>
       </SidebarInset>
+      <MobileNavigation />
     </SidebarProvider>
   );
 }

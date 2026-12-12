@@ -313,4 +313,4 @@ A hands-on VoiceOver/NVDA interaction pass was not performed. The screen-reader 
 
 ## v0.12 / 002 — Dashboard inventory
 
-The approved task mentions 14 dashboards. The catalog and generated routes contain ten dashboard destinations plus Home. No legacy v1 routes are present at 42a27157. This stack covers all ten and Home and follows the no-new-routes decision. Can the reviewer reconcile the historical count for release?
+The approved task mentions 14 dashboards. The catalog and generated routes contain ten dashboard destinations plus Home. The four legacy v1 handlers at 42a27157 issue permanent redirects to current dashboards and have no separate UI. This stack covers all ten and Home and follows the no-new-routes decision. Can the reviewer reconcile the historical count for release?
