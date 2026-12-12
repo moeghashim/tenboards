@@ -1,6 +1,8 @@
 # Changelog
 
-## v0.12.0 — Experience upgrade (unreleased)
+## v0.12.0 — Experience upgrade (2026-12-12)
+
+Release: [v0.12.0](https://github.com/moeghashim/tenboards/releases/tag/v0.12.0). Merged as #91–#94.
 
 - The kit includes loading, empty and retry examples. Dashboard navigation respects reduced motion, and demo-only actions report their limits in a toast.
 - On phones, use the bottom bar for Home, Projects, Search, Assistant and Menu. Filter sheets stage changes until Apply. Remove an active chip to clear one filter.

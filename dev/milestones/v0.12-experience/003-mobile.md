@@ -1,6 +1,6 @@
 # 003 — Mobile-first responsive pass
 
-Status: in review. Branch: `feat/v0.12/003-mobile`. Base: `feat/v0.12/002-data-storytelling`.
+Status: merged (#93). Branch: `feat/v0.12/003-mobile`. Base: `feat/v0.12/002-data-storytelling`.
 
 Read first: README in this folder, DESIGN.md compact density contract (mobile clauses), the blocks, `DataTable` mobile modes, filter rows, and the mobile sidebar sheet.
 
