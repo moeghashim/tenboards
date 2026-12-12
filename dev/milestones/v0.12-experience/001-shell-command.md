@@ -1,6 +1,6 @@
 # 001 — Shell and command layer
 
-Status: planned. Branch: `feat/v0.12/001-shell-command`. Base: main.
+Status: in review. Branch: `feat/v0.12/001-shell-command`. Base: main.
 
 Read first: README in this folder, PLAN §7 (sidebar reference stays locked), DESIGN.md Layout/Components/Control recipe, `src/navigation/`, the app header and sidebar under `src/components/` and `src/routes/(main)/dashboard/route.tsx`, the existing command palette, and the preferences registry.
 

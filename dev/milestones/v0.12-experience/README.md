@@ -1,6 +1,6 @@
 # v0.12 — Experience upgrade
 
-Status: **planned**. Contract: PLAN.md Decisions log, "v0.12 experience upgrade" (2026-12-12).
+Status: **in progress**. Contract: PLAN.md Decisions log, "v0.12 experience upgrade" (2026-12-12).
 
 Goal: tenboards stops looking like a well-made shadcn template and starts feeling like a product. Today every card carries the same weight, KPIs are bare numbers, dense charts read as noise, the header is only a breadcrumb, and mobile turns the first screen into four stacked tiles. v0.12 adds hierarchy, data that tells a story, a shell you can drive from the keyboard, a real mobile layout and considered motion. It stays in the PLAN §7 "Refined product UI" register: Operate mode, compact density, one accent.
 

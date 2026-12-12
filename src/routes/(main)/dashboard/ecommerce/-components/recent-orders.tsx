@@ -1,5 +1,6 @@
 import * as React from "react";
 
+import { useRouterState } from "@tanstack/react-router";
 import { type ColumnFiltersState, type PaginationState, type SortingState, useTable } from "@tanstack/react-table";
 
 import { ArrowUpDown, ArrowUpRight, Download, MoreHorizontal } from "lucide-react";
@@ -39,6 +40,15 @@ export function RecentOrders() {
     pageSize: 10,
   });
 
+  const hash = useRouterState({ select: (s) => s.location.hash });
+  const target = React.useRef<HTMLDivElement>(null);
+  React.useEffect(() => {
+    if (hash && recentOrders.some((order) => order.customer === hash)) {
+      setColumnFilters([{ id: "customer", value: hash }]);
+      setPagination((p) => ({ ...p, pageIndex: 0 }));
+      target.current?.scrollIntoView({ block: "center" });
+    }
+  }, [hash, recentOrders]);
   const table = useTable({
     features: dataTableFeatures,
     data: recentOrders,
@@ -78,7 +88,12 @@ export function RecentOrders() {
 
   return (
     <Card className="h-full">
-      <CardHeader>
+      <CardHeader ref={target}>
+        {table.getColumn("customer")?.getFilterValue() ? (
+          <Button variant="ghost" onClick={() => table.getColumn("customer")?.setFilterValue(undefined)}>
+            Clear customer · {String(table.getColumn("customer")?.getFilterValue())}
+          </Button>
+        ) : null}
         <CardTitle className="text-foreground text-sm font-medium">Recent Orders</CardTitle>
         <CardDescription className="text-foreground text-xl leading-none tracking-tight tabular-nums">
           {orderCountDescription}

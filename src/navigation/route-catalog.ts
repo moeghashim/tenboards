@@ -176,6 +176,7 @@ export const routeCatalog = captureRoutes
     const nav = navRoutes.find((item) => item.url === entry.route.replace(/\/$/, ""));
     return {
       ...entry,
+      shellTitle: ["/dashboard/default", "/dashboard/crm"].includes(entry.path),
       label: extraLabels[entry.route] ?? nav?.title ?? entry.route,
       group: nav?.group ?? "Other screens",
       icon: nav?.icon,
