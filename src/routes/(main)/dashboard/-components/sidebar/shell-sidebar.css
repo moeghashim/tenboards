@@ -145,10 +145,7 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: calc(var(--spacing) * 2);
   }
-  .tenboards-shell .grid:has(> [data-stat="hero"]) > [data-stat]:last-child:nth-child(even) {
-    grid-column: span 2;
-  }
-  .tenboards-shell [data-stat="hero"] {
+  .tenboards-shell .grid > [data-stat]:nth-child(odd of [data-stat]):nth-last-child(1 of [data-stat]) {
     grid-column: span 2;
   }
   .tenboards-shell [data-stat] {
@@ -158,13 +155,13 @@
   .tenboards-shell [data-stat] :is([data-slot="card-header"], [data-slot="card-content"]) {
     padding-inline: calc(var(--spacing) * 3);
   }
-  .tenboards-shell [data-stat="standard"] [data-slot="card-header"] svg {
+  .tenboards-shell [data-stat] [data-slot="card-header"] svg {
     display: none;
   }
-  .tenboards-shell [data-stat="standard"] [data-slot="card-content"] > div:first-child {
+  .tenboards-shell [data-stat] [data-slot="card-content"] > div:first-child {
     gap: var(--spacing);
   }
-  .tenboards-shell [data-stat="standard"] [data-slot="card-content"] > div:first-child > div:first-child {
+  .tenboards-shell [data-stat] [data-slot="card-content"] > div:first-child > div:first-child {
     font-size: var(--text-xl);
   }
   .tenboards-shell
@@ -175,14 +172,17 @@
   }
 }
 @media (width < 40rem) {
-  .tenboards-shell [data-stat="standard"] [data-slot="card-content"] > div:nth-child(3) {
+  .tenboards-shell [data-stat] [data-slot="card-content"] > div:nth-child(3) {
     position: absolute;
     clip-path: inset(50%);
     width: var(--spacing);
     height: var(--spacing);
     overflow: hidden;
   }
-  .tenboards-shell [data-stat="standard"]:last-child:nth-child(even) [data-slot="card-header"] svg {
+  .tenboards-shell
+    [data-stat]:nth-child(odd of [data-stat]):nth-last-child(1 of [data-stat])
+    [data-slot="card-header"]
+    svg {
     display: block;
   }
   .mobile-nav {
