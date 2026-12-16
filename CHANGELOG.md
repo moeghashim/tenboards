@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Changed (v0.13 — Task 002: switch to UI SDK)
+
+- Switch `components.json` to `ui-sdk-nova` (`rtl: false`), regenerate all 62 `src/components/ui/` primitives with `npm run ui:sync` against pinned `@ui-sdk/react@0.1.0-beta.25` and `@ui-sdk/core@0.1.0-beta.25`, and remove `@base-ui/react`, `react-day-picker`, `embla-carousel-react`, `input-otp`, `cmdk` and `react-resizable-panels`.
+- Migrate all consumer call sites (blocks, command palette, FilterSelect, date pickers, table checkboxes, toasts, resizable mail layout, dialogs/sheets/drawers) and re-target overlay CSS to UI SDK runtime `data-slot` names (`menu-*`, `tabs-tab`, `toast-region`).
+- Add `src/components/ui-ext/calendar.tsx` composing wrapper so `<CalendarHeading>` renders outside `<table role="grid">` for WCAG 2.2 AA `aria-required-children` compliance without modifying `src/components/ui/calendar.tsx`.
+
 ### Added (v0.13 — Task 001: overlay and sync tooling)
 
 - Add `ui-sdk.lock.json`, `npm run ui:sync`, and offline `npm run check:ui-upstream` (wired into `npm run check` with `node:test` coverage) so `src/components/ui/` stays byte-identical to stock shadcn CLI output.

@@ -141,7 +141,7 @@ export function Chat({ conversations, query, onClear }: ChatProps) {
       {!isWide && (
         <Sheet open={showContact} onOpenChange={setShowContact}>
           <SheetContent
-            finalFocus={() => container.current?.querySelector<HTMLButtonElement>("[data-contact-trigger]") ?? false}
+            finalFocus={() => container.current?.querySelector<HTMLButtonElement>("[data-contact-trigger]") ?? null}
             side="right"
             className="w-80 p-0"
             showCloseButton={false}

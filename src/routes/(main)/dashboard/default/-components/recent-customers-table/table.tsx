@@ -317,7 +317,7 @@ export function RecentCustomersTable({ data }: { data: RecentCustomerRow[] }) {
               items={pageSizeItems}
             >
               <SelectTrigger size="sm" className="w-20" id="recent-customers-rows-per-page">
-                <SelectValue placeholder={table.state.pagination.pageSize} />
+                <SelectValue placeholder={String(table.state.pagination.pageSize)} />
               </SelectTrigger>
               <SelectContent side="top">
                 <SelectGroup>

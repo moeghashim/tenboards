@@ -285,7 +285,7 @@
       "tasks": ["001-overlay-sync", "002-ui-sdk-switch", "003-parity-docs"],
       "taskStatuses": {
         "001-overlay-sync": "in_review",
-        "002-ui-sdk-switch": "planned",
+        "002-ui-sdk-switch": "in_review",
         "003-parity-docs": "planned"
       }
     }

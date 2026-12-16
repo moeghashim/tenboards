@@ -57,7 +57,7 @@ export function InvoiceAdjustments() {
             render={({ field }) => (
               <Field className="gap-1">
                 <FieldLabel className="text-xs">Discount</FieldLabel>
-                <Select items={discountTypeItems} value={field.value} onValueChange={field.onChange}>
+                <Select items={[...discountTypeItems]} value={field.value} onValueChange={field.onChange}>
                   <SelectTrigger aria-label="Discount type" className="w-full">
                     <SelectValue placeholder="Discount type" />
                   </SelectTrigger>

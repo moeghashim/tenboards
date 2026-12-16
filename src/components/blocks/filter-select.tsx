@@ -5,7 +5,6 @@ import { Search, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Combobox,
-  ComboboxCollection,
   ComboboxContent,
   ComboboxEmpty,
   ComboboxGroup,
@@ -53,12 +52,11 @@ export function FilterSelect({
     <div className="filter-select control-recipe flex h-8 items-center rounded-lg" data-filter-active={active}>
       {searchable ? (
         <Combobox
-          inputValue={query}
-          onInputValueChange={setQuery}
-          items={options}
-          value={options.find((option) => option.value === value) ?? null}
-          onValueChange={(option) => onValueChange(option?.value ?? allValue)}
-          itemToStringLabel={(option) => option.label}
+          query={query}
+          onQueryChange={setQuery}
+          items={options.map((option) => ({ value: option.value, label: option.label }))}
+          value={options.some((option) => option.value === value) ? value : null}
+          onValueChange={(next) => onValueChange(next ?? allValue)}
         >
           <ComboboxTrigger ref={trigger} render={<Button variant="outline" />} aria-label={title}>
             {title}
@@ -80,13 +78,11 @@ export function FilterSelect({
             <ComboboxList>
               <ComboboxGroup>
                 <ComboboxLabel>{label}</ComboboxLabel>
-                <ComboboxCollection>
-                  {(option: FilterSelectProps["options"][number]) => (
-                    <ComboboxItem key={option.value} value={option}>
-                      {rows(option)}
-                    </ComboboxItem>
-                  )}
-                </ComboboxCollection>
+                {options.map((option) => (
+                  <ComboboxItem key={option.value} value={option.value}>
+                    {rows(option)}
+                  </ComboboxItem>
+                ))}
               </ComboboxGroup>
             </ComboboxList>
           </ComboboxContent>

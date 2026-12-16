@@ -20,7 +20,6 @@ function Page() {
         </div>
         <Button
           render={<Link to="/mail" target="_blank" rel="noreferrer" aria-label="Open mail in new tab" />}
-          nativeButton={false}
           variant="ghost"
           size="icon-sm"
         >

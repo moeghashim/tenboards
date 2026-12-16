@@ -21,7 +21,6 @@ function Page() {
         <Button
           variant="ghost"
           size="icon-sm"
-          nativeButton={false}
           render={<Link to="/chat" target="_blank" rel="noreferrer" aria-label="Open chat in new tab" />}
         >
           <ExternalLink />

@@ -64,7 +64,7 @@ export function TransactionsOverviewCard() {
                   demoFeedback("Spending period");
                 }
               }}
-              items={transactionPeriodItems}
+              items={[...transactionPeriodItems]}
             >
               <SelectTrigger aria-label="Spending period" className="w-28" size="sm">
                 <SelectValue />

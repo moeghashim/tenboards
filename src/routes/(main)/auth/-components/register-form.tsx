@@ -34,7 +34,7 @@ export function RegisterForm() {
   const real = auth.mode === "auth";
   const onSubmit = async (data: z.infer<ReturnType<typeof formSchema>>) => {
     if (!real) {
-      toast.add({ title: "Demo only", description: "This demonstration creates no account or session." });
+      toast({ title: "Demo only", description: "This demonstration creates no account or session." });
       return;
     }
     await submit(() =>

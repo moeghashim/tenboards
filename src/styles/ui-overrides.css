@@ -81,27 +81,24 @@
   outline-offset: 0;
 }
 
-/* Left-side check column in select, combobox, dropdown-menu and context-menu items. */
+/* Left-side check column in select, combobox and menu (dropdown-menu / context-menu) items. */
 :is(
   [data-slot="select-item"],
   [data-slot="combobox-item"],
-  [data-slot="dropdown-menu-checkbox-item"],
-  [data-slot="dropdown-menu-radio-item"],
-  [data-slot="context-menu-checkbox-item"],
-  [data-slot="context-menu-radio-item"]
+  [data-slot="menu-checkbox-item"],
+  [data-slot="menu-radio-item"]
 ) {
   padding-left: calc(var(--spacing) * 8);
   padding-right: calc(var(--spacing) * 1.5);
 }
 
-:is([data-slot="dropdown-menu-checkbox-item-indicator"], [data-slot="dropdown-menu-radio-item-indicator"]),
 :is(
     [data-slot="select-item"],
     [data-slot="combobox-item"],
-    [data-slot="context-menu-checkbox-item"],
-    [data-slot="context-menu-radio-item"]
+    [data-slot="menu-checkbox-item"],
+    [data-slot="menu-radio-item"]
   )
-  > span.right-2 {
+  > .right-2 {
   right: auto;
   left: calc(var(--spacing) * 2);
 }

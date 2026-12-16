@@ -68,17 +68,18 @@ function MailDesktopLayout({ mails, defaultLayout = [...DEFAULT_MAIL_LAYOUT] }: 
   return (
     <ResizablePanelGroup
       orientation="horizontal"
-      onLayoutChanged={(layout) => {
-        const sizes = [layout[MAIL_LIST_PANEL_ID], layout[MAIL_DETAIL_PANEL_ID]];
-        setClientCookie(MAIL_LAYOUT_COOKIE, JSON.stringify(sizes));
+      onLayoutChange={(layout) => {
+        if (layout.length >= 2) {
+          setClientCookie(MAIL_LAYOUT_COOKIE, JSON.stringify([layout[0], layout[1]]));
+        }
       }}
       className="h-full"
     >
-      <ResizablePanel id={MAIL_LIST_PANEL_ID} defaultSize={`${defaultLayout[0]}%`} minSize="30%" className="min-h-0">
+      <ResizablePanel id={MAIL_LIST_PANEL_ID} defaultSize={defaultLayout[0]} minSize={30} className="min-h-0">
         <MailInbox mails={mails} />
       </ResizablePanel>
       <ResizableHandle withHandle />
-      <ResizablePanel id={MAIL_DETAIL_PANEL_ID} defaultSize={`${defaultLayout[1]}%`} minSize="30%" className="min-h-0">
+      <ResizablePanel id={MAIL_DETAIL_PANEL_ID} defaultSize={defaultLayout[1]} minSize={30} className="min-h-0">
         <MailView mail={mails.find((item) => item.id === mail.selected) || null} />
       </ResizablePanel>
     </ResizablePanelGroup>

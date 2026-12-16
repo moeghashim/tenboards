@@ -1,30 +1,16 @@
 import * as React from "react";
 
-import { enGB } from "date-fns/locale";
-
 import { DashboardCard as Card, SectionHeader } from "@/components/blocks";
-import { Calendar, CalendarDayButton } from "@/components/ui/calendar";
 import { CardContent } from "@/components/ui/card";
+import { Calendar } from "@/components/ui-ext/calendar";
 
 import { useDashboardData } from "./data-context";
-import { createDemoDay, createDemoMonth } from "./demo-date";
-
-// Keep the shared day styling while wiring DayPicker's keyboard focus at this usage site.
-function ProductivityDayButton(props: React.ComponentProps<typeof CalendarDayButton>) {
-  const ref = React.useRef<HTMLButtonElement>(null);
-  React.useEffect(() => {
-    if (props.modifiers.focused) ref.current?.focus();
-  }, [props.modifiers.focused]);
-  // The wrapper forwards remaining props to Button; its DayPicker prop type omits React 19's ref.
-  const buttonProps = { ...props, locale: enGB, ref };
-  return <CalendarDayButton {...buttonProps} />;
-}
 
 export function CalendarPanel() {
   const day = useDashboardData().day;
-  const today = createDemoDay(day.date);
-  const [date, setDate] = React.useState<Date | undefined>(today);
-  const [currentMonth, setCurrentMonth] = React.useState<Date>(() => createDemoMonth(day.date));
+  const today = day.date;
+  const [date, setDate] = React.useState<string | null>(today);
+  const [currentMonth, setCurrentMonth] = React.useState<string>(() => today.slice(0, 7));
 
   return (
     <Card className="w-full" density="compact">
@@ -33,13 +19,14 @@ export function CalendarPanel() {
         <Calendar
           today={today}
           mode="single"
-          selected={date}
-          onSelect={setDate}
+          value={date}
+          onValueChange={(next) => {
+            if (typeof next === "string" || next === null) setDate(next);
+          }}
           month={currentMonth}
           onMonthChange={setCurrentMonth}
           fixedWeeks
-          locale={enGB}
-          components={{ DayButton: ProductivityDayButton }}
+          locale="en-GB"
           className="w-full p-0 [--cell-size:--spacing(9)]"
         />
       </CardContent>

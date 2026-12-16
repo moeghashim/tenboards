@@ -51,7 +51,7 @@ export function PipelineActivity() {
             <Select
               onValueChange={() => demoFeedback("Pipeline period")}
               defaultValue="last-12-months"
-              items={pipelineRangeItems}
+              items={[...pipelineRangeItems]}
             >
               <SelectTrigger aria-label="Pipeline period" size="sm" className="min-w-40">
                 <SelectValue placeholder="Select range" />

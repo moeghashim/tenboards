@@ -35,7 +35,7 @@ export function ProjectsSection() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="text-base font-medium tracking-tight">Projects</h2>
         <div className="flex items-center gap-2">
-          <Select value={status} onValueChange={(value) => setStatus(value ?? "all")} items={projectFilterItems}>
+          <Select value={status} onValueChange={(value) => setStatus(value ?? "all")} items={[...projectFilterItems]}>
             <SelectTrigger aria-label="Project status" className="w-28">
               <SelectValue placeholder="Active" />
             </SelectTrigger>

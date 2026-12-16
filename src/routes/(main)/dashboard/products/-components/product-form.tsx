@@ -39,7 +39,7 @@ export function ProductForm({ product, products, onClose, onSave, returnFocus }:
         if (!open) onClose();
       }}
     >
-      <DialogContent finalFocus={returnFocus} className="max-h-[90dvh] overflow-y-auto sm:max-w-lg">
+      <DialogContent finalFocus={() => returnFocus.current} className="max-h-[90dvh] overflow-y-auto sm:max-w-lg">
         <DialogHeader>
           <DialogTitle>{product ? "Edit product" : "Add product"}</DialogTitle>
           <DialogDescription>Update your demo catalog. Changes last until you reload this page.</DialogDescription>
@@ -138,7 +138,7 @@ export function ProductForm({ product, products, onClose, onSave, returnFocus }:
                   min="0"
                   max="1000000"
                   step="0.01"
-                  defaultValue={product?.price}
+                  defaultValue={product?.price !== undefined ? String(product.price) : undefined}
                   required
                 />
               </Field>
@@ -151,7 +151,7 @@ export function ProductForm({ product, products, onClose, onSave, returnFocus }:
                   min="0"
                   max="1000000"
                   step="1"
-                  defaultValue={product?.stock ?? 0}
+                  defaultValue={String(product?.stock ?? 0)}
                   required
                 />
               </Field>

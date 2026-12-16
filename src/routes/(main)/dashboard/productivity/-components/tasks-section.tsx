@@ -34,7 +34,7 @@ export function TasksSection() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="text-base font-medium tracking-tight">Tasks</h2>
         <div className="flex items-center gap-2">
-          <Select value={range} onValueChange={(value) => setRange(value ?? "today")} items={taskRangeItems}>
+          <Select value={range} onValueChange={(value) => setRange(value ?? "today")} items={[...taskRangeItems]}>
             <SelectTrigger aria-label="Task period" className="w-30">
               <SelectValue placeholder="Today" />
             </SelectTrigger>
