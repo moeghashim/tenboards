@@ -32,7 +32,7 @@ for (const input of matrix) {
     const fg = toRgb(parseColor(roles["primary-foreground"]));
     for (const role of ["primary", "primary-hover", "primary-top"])
       assert(contrast(toRgb(parseColor(roles[role])), fg) >= 4.5, `${input} ${mode} ${role}`);
-    for (const surface of mode === "dark" ? ["#111318", "#191d25", "#252b36"] : ["#f8f9fb", "#ffffff", "#f0f2f5"])
+    for (const surface of mode === "dark" ? ["#111318", "#191d25", "#252b36"] : ["#f7f8fa", "#ffffff", "#f0f2f5"])
       for (const role of ["action-accent", "ring", "filter-edge"])
         assert(contrast(toRgb(parseColor(roles[role])), toRgb(parseColor(surface))) >= 4.5);
     for (const role of ["primary", "action-accent", "ring", "chart-1", "primary-hover", "primary-top"]) {

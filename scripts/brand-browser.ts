@@ -18,7 +18,7 @@ try {
         reducedMotion: "reduce",
       });
       await context.addCookies([
-        { name: "theme_preset", value: "graphite", url: "http://127.0.0.1:3000" },
+        { name: "theme_preset", value: "violet", url: "http://127.0.0.1:3000" },
         { name: "theme_mode", value: mode, url: "http://127.0.0.1:3000" },
       ]);
       const page = await context.newPage();

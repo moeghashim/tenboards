@@ -4,9 +4,8 @@
 @import "@fontsource-variable/geist-mono";
 
 /* Theme preset styles: these override CSS variables based on the selected data-theme-preset */
-@import "./presets/graphite.css";
-@import "./presets/iris.css";
-@import "./presets/pine.css";
+@import "./presets/violet.css";
+@import "./presets/emerald.css";
 @import "./brand.css";
 @import "./ui-overrides.css";
 
@@ -17,12 +16,12 @@
   --app-font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
   --app-font-mono: "Geist Mono Variable", ui-monospace, monospace;
   --app-font-variation-settings: normal;
-  --bg: #f8f9fb;
+  --bg: #f7f8fa;
   --surface: #ffffff;
   --surface-raised: #f0f2f5;
-  --text: #181c25;
+  --text: #0e1420;
   --text-muted: #515b6b;
-  --border: #dbe0e8;
+  --border: #e3e6ec;
   --border-strong: #788397;
   --success: #166534;
   --success-surface: #edf8f0;
@@ -33,12 +32,10 @@
   --info: #1e40af;
   --info-surface: #eff4ff;
   /* Preset primitives: all modes are explicit so swatches resolve without switching themes. */
-  --accent-pine-light: #115e59;
-  --accent-pine-dark: #5eead4;
-  --accent-iris-light: #5b21b6;
-  --accent-iris-dark: #c4b5fd;
-  --accent-graphite-light: #303948;
-  --accent-graphite-dark: #d1d8e4;
+  --accent-violet-light: #6435e9;
+  --accent-violet-dark: #a993ff;
+  --accent-emerald-light: #007a52;
+  --accent-emerald-dark: #34d399;
   --background: var(--bg);
   --foreground: var(--text);
   --card: var(--surface);
@@ -49,9 +46,9 @@
   --secondary-foreground: var(--text);
   --muted: var(--surface-raised);
   --muted-foreground: var(--text-muted);
-  /* shadcn accent is a quiet hover surface; primary is the action accent. */
-  --accent: var(--surface-raised);
-  --accent-foreground: var(--text);
+  /* shadcn accent is a brand-tinted hover/active surface; primary is the action accent. */
+  --accent: color-mix(in srgb, var(--primary) 9%, var(--surface));
+  --accent-foreground: var(--action-accent);
   --action-accent: var(--primary);
   --control-edge: var(--border-strong);
   --control-overlay: 0 12px 28px -6px color-mix(in srgb, var(--text) 18%, transparent), 0 4px 8px -4px color-mix(in srgb, var(--text) 8%, transparent);
@@ -62,17 +59,17 @@
   --input: var(--border-strong);
   --ring: var(--primary);
   --chart-1: var(--primary);
-  --chart-2: var(--text-muted);
-  --chart-3: var(--info);
-  --chart-4: var(--success);
-  --chart-5: var(--warning);
+  --chart-2: #0d9488;
+  --chart-3: #e0610a;
+  --chart-4: #d6336c;
+  --chart-5: #7c4dff;
   --radius: 0.5rem;
   --sidebar: var(--surface);
   --sidebar-foreground: var(--text);
   --sidebar-primary: var(--primary);
   --sidebar-primary-foreground: var(--primary-foreground);
-  --sidebar-accent: var(--surface-raised);
-  --sidebar-accent-foreground: var(--text);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--accent-foreground);
   --sidebar-border: var(--border);
   --sidebar-ring: var(--ring);
   --space-1: 0.25rem;
@@ -191,6 +188,10 @@
   --danger-surface: #361d27;
   --info: #a9c2ff;
   --info-surface: #1b2944;
+  --chart-2: #2dd4bf;
+  --chart-3: #ff9a4d;
+  --chart-4: #f472b6;
+  --chart-5: #a78bfa;
   --elevation-low: 0 1px 2px rgb(0 0 0 / 20%), 0 2px 4px rgb(0 0 0 / 12%);
   --elevation-overlay: 0 4px 12px rgb(0 0 0 / 28%), 0 12px 32px rgb(0 0 0 / 20%);
 }
@@ -361,11 +362,10 @@
 /* FilterSelect owns one frame around two sibling buttons. */
 :root {
   --filter-fill: color-mix(in srgb, var(--primary) 7%, var(--surface));
-  --filter-accent: var(--primary);
-  --filter-edge: color-mix(in srgb, var(--filter-accent) 67%, var(--surface));
+  --filter-accent: var(--action-accent);
+  --filter-edge: color-mix(in srgb, var(--filter-accent) 78%, var(--surface));
 }
-.dark { --filter-edge: color-mix(in srgb, var(--filter-accent) 60%, var(--surface)); }
-.dark:root:not([data-theme-preset]), .dark:root[data-theme-preset="default"] { --filter-accent: var(--info); }
+.dark { --filter-edge: color-mix(in srgb, var(--filter-accent) 70%, var(--surface)); }
 .filter-select.control-recipe[data-filter-active="true"] {
   background: var(--filter-fill);
   border-color: var(--filter-edge);

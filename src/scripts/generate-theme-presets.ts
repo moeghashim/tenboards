@@ -33,7 +33,18 @@ if (!fs.existsSync(presetDir)) {
 
 const outputPath = path.resolve(__dirname, "../lib/preferences/theme.ts");
 
-const files = fs.readdirSync(presetDir).filter((file) => file.endsWith(".css"));
+const presetOrder = ["violet.css", "emerald.css"];
+const files = fs
+  .readdirSync(presetDir)
+  .filter((file) => file.endsWith(".css"))
+  .sort((a, b) => {
+    const ai = presetOrder.indexOf(a);
+    const bi = presetOrder.indexOf(b);
+    if (ai !== -1 && bi !== -1) return ai - bi;
+    if (ai !== -1) return -1;
+    if (bi !== -1) return 1;
+    return a.localeCompare(b);
+  });
 
 if (files.length === 0) {
   console.warn("⚠️ No preset CSS files found. Only default preset will be included.");
@@ -110,7 +121,7 @@ const defaultPrimary = {
   dark: defaultDarkPrimaryMatch?.[1].trim() ?? "",
 };
 
-presets.unshift({ label: "Default", value: "default", primary: defaultPrimary });
+presets.unshift({ label: "Cobalt", value: "default", primary: defaultPrimary });
 
 const generatedBlock = `// --- generated:themePresets:start ---
 

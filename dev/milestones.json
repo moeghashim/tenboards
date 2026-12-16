@@ -300,10 +300,10 @@
     },
     {
       "id": "v0.14-colour-presets",
-      "status": "planned",
+      "status": "in-progress",
       "tasks": ["001-colour-presets"],
       "taskStatuses": {
-        "001-colour-presets": "planned"
+        "001-colour-presets": "in-review"
       }
     }
   ]
