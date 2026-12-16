@@ -33,16 +33,16 @@
   height: calc(100dvh - 16px);
   max-width: calc(100vw - 16px);
 }
-.tenboards-shell [data-slot="sidebar-menu-button"],
-[data-mobile="true"] [data-slot="sidebar-menu-button"] {
+.tenboards-shell [data-sidebar="menu-button"]:not([data-slot="collapsible-trigger"]),
+[data-mobile="true"] [data-sidebar="menu-button"]:not([data-slot="collapsible-trigger"]) {
   height: 40px;
   border-radius: var(--radius-xl);
   gap: 12px;
   padding-inline: 12px;
   font-weight: 400;
 }
-.tenboards-shell [data-slot="sidebar-menu-button"] svg,
-[data-mobile="true"] [data-slot="sidebar-menu-button"] svg {
+.tenboards-shell [data-sidebar="menu-button"]:not([data-slot="collapsible-trigger"]) svg,
+[data-mobile="true"] [data-sidebar="menu-button"]:not([data-slot="collapsible-trigger"]) svg {
   width: 18px;
   height: 18px;
 }
@@ -56,12 +56,12 @@
   border-color: var(--border);
 }
 @media (min-width: 48rem) {
-  .tenboards-shell [data-slot="sidebar-menu-button"] {
+  .tenboards-shell [data-sidebar="menu-button"]:not([data-slot="collapsible-trigger"]) {
     height: 36px;
     gap: 10px;
     padding-inline: 10px;
   }
-  .tenboards-shell [data-slot="sidebar-menu-button"] svg {
+  .tenboards-shell [data-sidebar="menu-button"]:not([data-slot="collapsible-trigger"]) svg {
     width: 16px;
     height: 16px;
   }

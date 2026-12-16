@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 
 import { Search, X } from "lucide-react";
 
@@ -36,8 +36,15 @@ export function FilterSelect({
   allValue = "All",
   searchable = false,
 }: FilterSelectProps) {
+  const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const trigger = useRef<HTMLButtonElement>(null);
+  const searchInput = useRef<HTMLInputElement>(null);
+  const [triggerEl, setTriggerEl] = useState<HTMLButtonElement | null>(null);
+  const setTriggerRef = useCallback((node: HTMLButtonElement | null) => {
+    trigger.current = node;
+    setTriggerEl(node);
+  }, []);
   const active = value !== allValue;
   const title = active ? `${label}: ${options.find((option) => option.value === value)?.label ?? value}` : label;
   const rows = (option: FilterSelectProps["options"][number]) => (
@@ -52,17 +59,36 @@ export function FilterSelect({
     <div className="filter-select control-recipe flex h-8 items-center rounded-lg" data-filter-active={active}>
       {searchable ? (
         <Combobox
+          open={open}
+          onOpenChange={(nextOpen, details) => {
+            setOpen(nextOpen);
+            setQuery("");
+            if (nextOpen) {
+              requestAnimationFrame(() => searchInput.current?.focus({ preventScroll: true }));
+            } else if (
+              details.reason === "escape-key" ||
+              details.reason === "item-press" ||
+              details.reason === "trigger-press"
+            ) {
+              requestAnimationFrame(() => trigger.current?.focus({ preventScroll: true }));
+            }
+          }}
           query={query}
-          onQueryChange={setQuery}
+          onQueryChange={(next, details) => {
+            setQuery(details.reason === "input-change" ? next : "");
+          }}
+          autoHighlight="always"
           items={options.map((option) => ({ value: option.value, label: option.label }))}
           value={options.some((option) => option.value === value) ? value : null}
           onValueChange={(next) => onValueChange(next ?? allValue)}
         >
-          <ComboboxTrigger ref={trigger} render={<Button variant="outline" />} aria-label={title}>
+          <ComboboxTrigger ref={setTriggerRef} render={<Button variant="outline" />} aria-label={title}>
             {title}
           </ComboboxTrigger>
-          <ComboboxContent className="filter-select-menu min-w-64" aria-label={`${label} options`}>
+          <ComboboxContent anchor={triggerEl} className="filter-select-menu min-w-64" aria-label={`${label} options`}>
             <ComboboxInput
+              ref={searchInput}
+              autoFocus
               className="filter-select-search"
               aria-label={`Search ${label} options`}
               placeholder={`Search ${label.toLowerCase()}…`}

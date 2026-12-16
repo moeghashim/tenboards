@@ -249,7 +249,12 @@
    Do not match generic role=button: draggable cards need their intrinsic flex
    minimum, otherwise bounded Kanban columns shrink cards over their content. */
 @layer base {
-  :is(button, [data-slot="button"], [data-slot="select-trigger"], [data-slot="input"]) {
+  :is(
+    button:not([role="checkbox"], [role="radio"], [role="switch"]),
+    [data-slot="button"],
+    [data-slot="select-trigger"],
+    [data-slot="input"]
+  ) {
     min-height: 1.5rem;
     min-width: 1.5rem;
   }
@@ -430,8 +435,8 @@
 [data-slot="menubar-item"], [data-slot="menubar-checkbox-item"], [data-slot="menubar-radio-item"], [data-slot="menubar-sub-trigger"] { min-height: 32px; border-radius: 6px; }
 @media (min-width: 48rem) { [data-slot="menubar-item"], [data-slot="menubar-checkbox-item"], [data-slot="menubar-radio-item"], [data-slot="menubar-sub-trigger"] { min-height: 30px; } }
 
-.filter-select [data-slot="combobox-trigger"] { position: relative; padding-inline: 10px 36px; }
-.filter-select [data-slot="combobox-trigger"] > svg { position: absolute; right: 10px; width: 16px; height: 16px; }
+.filter-select :is([data-slot="combobox-trigger"], [data-slot="button"]:not(.filter-select-clear)) { position: relative; padding-inline: 10px 36px; }
+.filter-select :is([data-slot="combobox-trigger"], [data-slot="button"]:not(.filter-select-clear)) > svg { position: absolute; right: 10px; width: 16px; height: 16px; }
 
 /* Portaled drawers and sheets sit above the normal toast region. */
 body:has([data-slot="drawer-content"], [data-slot="dialog-content"][data-side]) [data-slot="toast-region"] {

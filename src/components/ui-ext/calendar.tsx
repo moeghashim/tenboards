@@ -64,7 +64,7 @@ function Calendar({
                       {(index) => (
                         <CalendarPrimitive.CalendarWeekday
                           index={index}
-                          className="text-muted-foreground flex-1 rounded-(--cell-radius) text-xs font-normal select-none"
+                          className="text-muted-foreground flex-1 rounded-(--cell-radius) text-xs leading-normal font-normal select-none"
                         >
                           {weekdayFormat === undefined ? (state) => state.label.slice(0, 2) : undefined}
                         </CalendarPrimitive.CalendarWeekday>

@@ -302,22 +302,22 @@
     "@layer components": {
       "[data-slot=\"button\"].hover\\:bg-muted:not(.border-border)": { "color": "var(--text-muted)" }
     },
-    ":is(\n  [data-slot=\"input\"],\n  [data-slot=\"textarea\"],\n  [data-slot=\"input-group\"],\n  [data-slot=\"select-trigger\"],\n  [data-slot=\"native-select\"],\n  [data-slot=\"button\"].border-border\n):not([data-slot=\"input-group-control\"])": {
+    ":is(\n  [data-slot=\"input\"],\n  [data-slot=\"textarea\"],\n  [data-slot=\"input-group\"],\n  [data-slot=\"select-trigger\"],\n  [data-slot=\"native-select\"],\n  [data-slot=\"button\"].border-border\n):not([data-slot=\"input-group-control\"]):not(.filter-select > *)": {
       "border": "1px solid var(--control-edge)",
       "background": "var(--surface)",
       "box-shadow": "var(--control-depth)"
     },
-    ":is(\n  [data-slot=\"input\"],\n  [data-slot=\"textarea\"],\n  [data-slot=\"input-group\"],\n  [data-slot=\"select-trigger\"],\n  [data-slot=\"native-select\"],\n  [data-slot=\"button\"].border-border\n):not([data-slot=\"input-group-control\"]):hover:not(:disabled):not([data-disabled])": {
+    ":is(\n  [data-slot=\"input\"],\n  [data-slot=\"textarea\"],\n  [data-slot=\"input-group\"],\n  [data-slot=\"select-trigger\"],\n  [data-slot=\"native-select\"],\n  [data-slot=\"button\"].border-border\n):not([data-slot=\"input-group-control\"]):not(.filter-select > *):hover:not(:disabled):not([data-disabled])": {
       "border-color": "var(--text-muted)",
       "background": "var(--surface)"
     },
-    ":is(\n  [data-slot=\"input\"],\n  [data-slot=\"textarea\"],\n  [data-slot=\"input-group\"],\n  [data-slot=\"select-trigger\"],\n  [data-slot=\"native-select\"],\n  [data-slot=\"button\"].border-border\n):not([data-slot=\"input-group-control\"]):focus-visible,\n:is([data-slot=\"input-group\"]):has([data-slot=\"input-group-control\"]:focus-visible)": {
+    ":is(\n  [data-slot=\"input\"],\n  [data-slot=\"textarea\"],\n  [data-slot=\"input-group\"],\n  [data-slot=\"select-trigger\"],\n  [data-slot=\"native-select\"],\n  [data-slot=\"button\"].border-border\n):not([data-slot=\"input-group-control\"]):not(.filter-select > *):focus-visible,\n:is([data-slot=\"input-group\"]):not(.filter-select > *):has([data-slot=\"input-group-control\"]:focus-visible)": {
       "border-color": "var(--ring)",
       "outline": "1px solid var(--ring)",
       "outline-offset": "0",
       "box-shadow": "0 0 0 3px color-mix(in srgb, var(--ring) 20%, transparent)"
     },
-    ":is(\n  [data-slot=\"input\"],\n  [data-slot=\"textarea\"],\n  [data-slot=\"input-group\"],\n  [data-slot=\"select-trigger\"],\n  [data-slot=\"native-select\"],\n  [data-slot=\"button\"].border-border\n):not([data-slot=\"input-group-control\"])[aria-invalid=\"true\"],\n:is([data-slot=\"input-group\"]):has([aria-invalid=\"true\"])": {
+    ":is(\n  [data-slot=\"input\"],\n  [data-slot=\"textarea\"],\n  [data-slot=\"input-group\"],\n  [data-slot=\"select-trigger\"],\n  [data-slot=\"native-select\"],\n  [data-slot=\"button\"].border-border\n):not([data-slot=\"input-group-control\"]):not(.filter-select > *)[aria-invalid=\"true\"],\n:is([data-slot=\"input-group\"]):not(.filter-select > *):has([aria-invalid=\"true\"])": {
       "border-color": "var(--destructive)",
       "box-shadow": "0 0 0 3px color-mix(in srgb, var(--destructive) 20%, transparent)"
     },
@@ -343,6 +343,10 @@
       "left": "calc(var(--spacing) * 2)"
     },
     "[data-slot=\"input-group\"]:not(:has(> [data-slot=\"input-group-control\"]:disabled))": { "opacity": "1" },
+    ".filter-select-menu[data-slot=\"combobox-content\"]": {
+      "width": "auto",
+      "min-width": "calc(var(--spacing) * 64)"
+    },
     "@custom-variant dark (&:is(.dark *))": {},
     "@layer base": {
       "*": { "@apply border-border outline-ring/50": {} },
@@ -353,7 +357,7 @@
       },
       "html": { "@apply font-sans": {}, "color-scheme": "light" },
       "html.dark": { "color-scheme": "dark" },
-      ":is(button, [data-slot=\"button\"], [data-slot=\"select-trigger\"], [data-slot=\"input\"])": {
+      ":is(\n    button:not([role=\"checkbox\"], [role=\"radio\"], [role=\"switch\"]),\n    [data-slot=\"button\"],\n    [data-slot=\"select-trigger\"],\n    [data-slot=\"input\"]\n  )": {
         "min-height": "1.5rem",
         "min-width": "1.5rem"
       },
@@ -565,8 +569,11 @@
       "min-height": "32px",
       "border-radius": "6px"
     },
-    ".filter-select [data-slot=\"combobox-trigger\"]": { "position": "relative", "padding-inline": "10px 36px" },
-    ".filter-select [data-slot=\"combobox-trigger\"] > svg": {
+    ".filter-select :is([data-slot=\"combobox-trigger\"], [data-slot=\"button\"]:not(.filter-select-clear))": {
+      "position": "relative",
+      "padding-inline": "10px 36px"
+    },
+    ".filter-select :is([data-slot=\"combobox-trigger\"], [data-slot=\"button\"]:not(.filter-select-clear)) > svg": {
       "position": "absolute",
       "right": "10px",
       "width": "16px",

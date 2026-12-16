@@ -8,7 +8,8 @@
   }
 }
 
-/* Unified hairline control recipe across inputs, textareas, input groups, selects, native selects and outline buttons. */
+/* Unified hairline control recipe across inputs, textareas, input groups, selects, native selects and outline buttons.
+   Exclude inner triggers of .filter-select, which supplies the single outer .control-recipe border and focus ring. */
 :is(
   [data-slot="input"],
   [data-slot="textarea"],
@@ -16,7 +17,7 @@
   [data-slot="select-trigger"],
   [data-slot="native-select"],
   [data-slot="button"].border-border
-):not([data-slot="input-group-control"]) {
+):not([data-slot="input-group-control"]):not(.filter-select > *) {
   border: 1px solid var(--control-edge);
   background: var(--surface);
   box-shadow: var(--control-depth);
@@ -29,7 +30,7 @@
   [data-slot="select-trigger"],
   [data-slot="native-select"],
   [data-slot="button"].border-border
-):not([data-slot="input-group-control"]):hover:not(:disabled):not([data-disabled]) {
+):not([data-slot="input-group-control"]):not(.filter-select > *):hover:not(:disabled):not([data-disabled]) {
   border-color: var(--text-muted);
   background: var(--surface);
 }
@@ -41,8 +42,8 @@
   [data-slot="select-trigger"],
   [data-slot="native-select"],
   [data-slot="button"].border-border
-):not([data-slot="input-group-control"]):focus-visible,
-:is([data-slot="input-group"]):has([data-slot="input-group-control"]:focus-visible) {
+):not([data-slot="input-group-control"]):not(.filter-select > *):focus-visible,
+:is([data-slot="input-group"]):not(.filter-select > *):has([data-slot="input-group-control"]:focus-visible) {
   border-color: var(--ring);
   outline: 1px solid var(--ring);
   outline-offset: 0;
@@ -56,8 +57,8 @@
   [data-slot="select-trigger"],
   [data-slot="native-select"],
   [data-slot="button"].border-border
-):not([data-slot="input-group-control"])[aria-invalid="true"],
-:is([data-slot="input-group"]):has([aria-invalid="true"]) {
+):not([data-slot="input-group-control"]):not(.filter-select > *)[aria-invalid="true"],
+:is([data-slot="input-group"]):not(.filter-select > *):has([aria-invalid="true"]) {
   border-color: var(--destructive);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--destructive) 20%, transparent);
 }
@@ -108,4 +109,11 @@
    unless the actual input-group control itself is disabled. */
 [data-slot="input-group"]:not(:has(> [data-slot="input-group-control"]:disabled)) {
   opacity: 1;
+}
+
+/* FilterSelect combobox passes an explicit anchor so the popup anchors under its trigger instead of
+   the search input inside the popup; preserve the menu's min-w-64 width over data-[chips=true]. */
+.filter-select-menu[data-slot="combobox-content"] {
+  width: auto;
+  min-width: calc(var(--spacing) * 64);
 }
