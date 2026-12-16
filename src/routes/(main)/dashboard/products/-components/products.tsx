@@ -180,27 +180,31 @@ export function Products({
     }
   }, []);
 
+  // Read the latest rows synchronously: React may defer state updaters, so snapshots taken
+  // inside them can still be undefined when the request starts.
+  const productsRef = useRef(products);
+  productsRef.current = products;
+
   const saveField = useCallback(
     async (id: string, field: EditableProductField, rawValue: string) => {
       const key = `${id}:${field}`;
-      let previousRow: Product | undefined;
       let optimisticValue: string | number = rawValue;
-
       if (field === "price" || field === "stock") {
         const cleaned = rawValue.replace(/[\s,$]/g, "");
         optimisticValue = cleaned === "" ? Number.NaN : Number(cleaned);
       }
-
-      setProducts((current) => {
-        previousRow = current.find((p) => p.id === id);
-        if (!previousRow) return current;
-        if (field === "price" || field === "stock") {
-          if (Number.isNaN(optimisticValue as number)) return current;
-        }
-        return current.map((row) => (row.id === id ? { ...row, [field]: optimisticValue } : row));
-      });
-      if (!previousRow) return;
-      const snapshot = previousRow;
+      // Unparseable numbers skip the optimistic update; the server rejects them with a visible error.
+      const optimistic = !(typeof optimisticValue === "number" && Number.isNaN(optimisticValue));
+      const before = productsRef.current.find((p) => p.id === id);
+      if (!before) return;
+      const previous = before[field];
+      const setField = (next: string | number, onlyIf?: string | number) =>
+        setProducts((current) =>
+          current.map((row) =>
+            row.id === id && (onlyIf === undefined || row[field] === onlyIf) ? { ...row, [field]: next } : row,
+          ),
+        );
+      if (optimistic) setField(optimisticValue);
       setStatusBriefly(key, "saving");
 
       try {
@@ -211,22 +215,16 @@ export function Products({
           payload = { id, field, value: rawValue as (typeof PRODUCT_CATEGORIES)[number] };
         } else if (field === "status") {
           payload = { id, field, value: rawValue as (typeof PRODUCT_STATUSES)[number] };
-        } else if (field === "price") {
-          payload = { id, field, value: optimisticValue as number };
         } else {
           payload = { id, field, value: optimisticValue as number };
         }
         const result = await updateProduct({ data: payload });
-        setProducts((current) =>
-          current.map((row) => {
-            if (row.id !== id) return row;
-            if (result.product) return result.product;
-            return { ...row, [result.field]: result.value };
-          }),
-        );
+        // Merge only the saved field: demo responses are built from the fixture and would drop other edits.
+        setField(result.value, optimisticValue);
         setStatusBriefly(key, "saved", 1200);
       } catch (error) {
-        setProducts((current) => current.map((row) => (row.id === id ? snapshot : row)));
+        // Roll back only this field, and only if no newer edit has replaced the optimistic value.
+        setField(previous, optimisticValue);
         setStatusBriefly(key, "error", 2500);
         toast({
           title: "Could not save change",
