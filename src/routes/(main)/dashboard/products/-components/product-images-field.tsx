@@ -13,7 +13,8 @@ import {
   AttachmentTitle,
 } from "@/components/ui/attachment";
 import { Button } from "@/components/ui/button";
-import { Field, FieldDescription, FieldError, FieldLabel } from "@/components/ui/field";
+import { Field, FieldDescription, FieldLabel } from "@/components/ui/field";
+import { FieldError } from "@/components/ui-ext/field";
 
 export const productImageTypes = ["image/jpeg", "image/png", "image/webp"];
 export const maxProductImageSize = 5 * 1024 * 1024;

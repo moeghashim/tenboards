@@ -1,6 +1,6 @@
 # 001 — Overlay and sync tooling (still on Base UI)
 
-Status: planned. Branch: `feat/v0.13/001-overlay-sync`. Base: main.
+Status: in review. Branch: `feat/v0.13/001-overlay-sync`. Base: main.
 
 Read first:
 - the README in this folder;
@@ -48,8 +48,8 @@ In a scratch project outside the repo, generate the `ui-sdk-nova` style. Then re
 
 ## Acceptance criteria
 
-- [ ] `ui/` is byte-identical to the generated `base-nova` output and `check:ui-upstream` passes. Hand-editing any `ui/` file makes `npm run check` fail with a message that points to the overlay/wrapper rule.
-- [ ] `ui:sync` regenerates idempotently: a second run produces no diff.
-- [ ] Screenshots of every catalog route and the kit at light/dark × desktop/mobile match the v0.12.1 baseline.
-- [ ] `spike.md` covers slots, API differences, SSR, bundle and RTL, with a go/no-go list for 002.
-- [ ] build, check, typecheck, `verify:page --all` and the assistant suites pass. Docs are updated.
+- [x] `ui/` is byte-identical to the generated `base-nova` output and `check:ui-upstream` passes. Hand-editing any `ui/` file makes `npm run check` fail with a message that points to the overlay/wrapper rule.
+- [x] `ui:sync` regenerates idempotently: a second run produces no diff.
+- [x] Screenshots of every catalog route and the kit at light/dark × desktop/mobile match the v0.12.1 baseline.
+- [x] `spike.md` covers slots, API differences, SSR, bundle and RTL, with a go/no-go list for 002.
+- [x] build, check, typecheck, `verify:page --all` and the assistant suites pass. Docs are updated.

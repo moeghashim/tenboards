@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+### Added (v0.13 — Task 001: overlay and sync tooling)
+
+- Add `ui-sdk.lock.json`, `npm run ui:sync`, and offline `npm run check:ui-upstream` (wired into `npm run check` with `node:test` coverage) so `src/components/ui/` stays byte-identical to stock shadcn CLI output.
+- Move tenboards primitive styling customisations into `src/styles/ui-overrides.css` and the `FieldError` alert icon into `src/components/ui-ext/field.tsx`, regenerating `src/components/ui/` to stock `base-nova` (exact `@base-ui/react@1.9.0` pin) and removing unused `direction.tsx`.
+- Document the UI SDK spike (`dev/milestones/v0.13-ui-sdk/spike.md`) covering runtime `data-slot` inventory, API diffs, SSR, bundle estimate and `rtl` recommendation.
+
 ## v0.12.1 — Control fixes (2026-12-15)
 
 Release: [v0.12.1](https://github.com/moeghashim/tenboards/releases/tag/v0.12.1). Merged as #95.

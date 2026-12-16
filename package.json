@@ -12,7 +12,7 @@
     "preview": "vite preview",
     "format": "biome format",
     "lint": "biome lint",
-    "check": "biome check && npm run check:design && npm run check:skills && npm run check:registry && npm run check:llms && npm run brand -- --check",
+    "check": "biome check && npm run check:design && npm run check:skills && npm run check:registry && npm run check:llms && npm run brand -- --check && npm run check:ui-upstream",
     "check:fix": "biome check --write",
     "prepare": "husky",
     "generate:presets": "ts-node -P tsconfig.scripts.json src/scripts/generate-theme-presets.ts",
@@ -56,7 +56,10 @@
     "assistant:canvas": "node --experimental-strip-types scripts/assistant-canvas-check.ts",
     "assistant:canvas-browser": "node --experimental-strip-types scripts/assistant-canvas-browser-check.ts",
     "brand": "node --experimental-strip-types scripts/brand.ts",
-    "brand:test": "node --experimental-strip-types scripts/brand-test.ts"
+    "brand:test": "node --experimental-strip-types scripts/brand-test.ts",
+    "ui:sync": "node --experimental-strip-types scripts/ui-sync.ts",
+    "check:ui-upstream": "node --experimental-strip-types scripts/check-ui-upstream.ts",
+    "check:ui-upstream:test": "node --test --experimental-strip-types scripts/check-ui-upstream-test.ts"
   },
   "lint-staged": {
     "*.{js,ts,jsx,tsx}": ["biome check --write --no-errors-on-unmatched"]
@@ -67,7 +70,7 @@
     "@ai-sdk/openai": "4.0.101",
     "@ai-sdk/openai-compatible": "3.0.77",
     "@ai-sdk/xai": "5.0.29",
-    "@base-ui/react": "^1.9.0",
+    "@base-ui/react": "1.9.0",
     "@dnd-kit/abstract": "^0.5.1",
     "@dnd-kit/helpers": "^0.5.1",
     "@dnd-kit/react": "^0.5.1",

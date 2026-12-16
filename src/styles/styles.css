@@ -8,6 +8,7 @@
 @import "./presets/iris.css";
 @import "./presets/pine.css";
 @import "./brand.css";
+@import "./ui-overrides.css";
 
 @custom-variant dark (&:is(.dark *));
 
