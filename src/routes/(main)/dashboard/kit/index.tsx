@@ -9,6 +9,8 @@ import controlsSource from "./-components/controls-example?raw";
 import { ExampleSource } from "./-components/example-source";
 import { HeaderExample } from "./-components/header-example";
 import headerSource from "./-components/header-example?raw";
+import { RecordTableExample } from "./-components/record-table-example";
+import recordTableSource from "./-components/record-table-example?raw";
 import { RegistryInstall } from "./-components/registry-install";
 import { StatesExample } from "./-components/states-example";
 import statesSource from "./-components/states-example?raw";
@@ -30,6 +32,7 @@ function KitPage() {
           ["cards", "Cards and sections"],
           ["charts", "Charts"],
           ["data-table", "DataTable"],
+          ["record-table", "RecordTable"],
           ["states", "States"],
         ].map(([id, title]) => (
           <a key={id} href={`#${id}`} className="text-primary rounded-sm underline underline-offset-4">
@@ -90,6 +93,19 @@ function KitPage() {
         <TableExample />
         <ExampleSource name="DataTable" source={tableSource} />
         <RegistryInstall section="data-table" />
+      </section>
+      <section id="record-table" aria-labelledby="record-table-title" className="scroll-mt-20 space-y-4 border-t pt-6">
+        <h2 id="record-table-title" className="text-lg font-medium">
+          RecordTable
+        </h2>
+        <p className="text-muted-foreground max-w-prose">
+          Use RecordTable for dense, spreadsheet-style record management with inline editing, per-column filters,
+          reordering, totals and a right-click row menu (Shift+F10 on keyboard). Use DataTable when a page needs simple
+          read-only sorting, pagination and mobile card reflow.
+        </p>
+        <RecordTableExample />
+        <ExampleSource name="RecordTable" source={recordTableSource} />
+        <RegistryInstall section="record-table" />
       </section>
     </div>
   );
