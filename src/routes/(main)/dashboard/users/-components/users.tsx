@@ -202,17 +202,24 @@ export function Users({ users: initialUsers }: { users: UserRow[] }) {
     }
   }, []);
 
+  // Read the latest rows synchronously: React may defer state updaters, so snapshots taken
+  // inside them can still be undefined when the request starts (e.g. bulk deactivation).
+  const rowsRef = React.useRef(rows);
+  rowsRef.current = rows;
+
   const saveField = React.useCallback(
     async (email: string, field: "name" | "role" | "status", value: string) => {
       const key = `${email}:${field}`;
-      let previousRow: UserRow | undefined;
-      setRows((current) => {
-        previousRow = current.find((r) => r.email === email);
-        if (!previousRow) return current;
-        return current.map((row) => (row.email === email ? { ...row, [field]: value } : row));
-      });
-      if (!previousRow) return;
-      const snapshot = previousRow;
+      const before = rowsRef.current.find((r) => r.email === email);
+      if (!before) return;
+      const previous = before[field];
+      const setField = (next: string, onlyIf?: string) =>
+        setRows((current) =>
+          current.map((row) =>
+            row.email === email && (onlyIf === undefined || row[field] === onlyIf) ? { ...row, [field]: next } : row,
+          ),
+        );
+      setField(value);
       setStatusBriefly(key, "saving");
       try {
         let payload:
@@ -223,10 +230,12 @@ export function Users({ users: initialUsers }: { users: UserRow[] }) {
         else if (field === "role") payload = { email, field, value: value as (typeof USER_ROLES)[number] };
         else payload = { email, field, value: value as (typeof USER_STATUSES)[number] };
         const updated = await updateUser({ data: payload });
-        setRows((current) => current.map((row) => (row.email === email ? updated : row)));
+        // Merge only the saved field: demo responses are built from the fixture and would drop other edits.
+        setField(updated[field], value);
         setStatusBriefly(key, "saved", 1200);
       } catch (error) {
-        setRows((current) => current.map((row) => (row.email === email ? snapshot : row)));
+        // Roll back only this field, and only if no newer edit has replaced the optimistic value.
+        setField(previous, value);
         setStatusBriefly(key, "error", 2500);
         toast({
           title: "Could not save change",
