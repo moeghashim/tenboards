@@ -1,12 +1,19 @@
 # Changelog
 
-## Unreleased
+## v0.15.0 — RecordTable (2026-12-16)
+
+Release: [v0.15.0](https://github.com/moeghashim/tenboards/releases/tag/v0.15.0). Merged as #108, #109 and #111. Users and Products become spreadsheet-style tables with inline editing; every other page is unchanged (production pixel diff ≤0.01% per route).
 
 ### Added (v0.15 — RecordTable on Users and Products)
 
 - Add `RecordTable` block (`src/components/record-table/`, exported from `@/components/blocks` and `public/r/record-table.json`) adapted from the MIT-licensed Signalt record table (`Codehagen/Table` commit `12a5846`), re-themed onto tenboards semantic tokens, `--app-font-sans`, and `lucide-react` icons with `UPSTREAM.md` provenance, code-split to routes that render it, and a live example on `/dashboard/kit`.
 - Migrate `/dashboard/users` to `RecordTable` with inline editing (`name`, `role`, `status`), totals/status counts, side sheet (`UserSheet`), and the guarded `updateUser` POST server function (`zod` validation, `requireSession()`, immutable demo fixtures, Drizzle `directory_users` update, visible revert + error toast on failure).
 - Migrate `/dashboard/products` to `RecordTable` with inline editing (`name`, `category`, `status`, `price`, `stock`), totals (stock/sold sums, average price, status counts), side sheet (`ProductSheet`), live Add product drawer integration, and the guarded `updateProduct` POST server function (`zod` validation, `requireSession()`, immutable demo fixtures, Drizzle `catalog_products` update, visible revert + error toast on failure).
+
+### Fixed (v0.15 — review)
+
+- RecordTable keeps a keyboard tab stop when the active cell's row or column disappears, no longer throws when editing `email` inputs, keeps the user's focus target after a blur commit, and sorts `date` columns chronologically.
+- Users and Products take the pre-edit snapshot synchronously and merge only the saved field, so bulk deactivate/archive saves every row and earlier demo edits are not lost; failed saves roll back only the failed field.
 
 ## v0.14.0 — Bold colour presets (2026-12-16)
 

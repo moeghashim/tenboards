@@ -1,6 +1,6 @@
 # v0.15 — RecordTable: spreadsheet-style editing on Users and Products
 
-Status: **in review**. Contract: PLAN.md Decisions log, "v0.15 RecordTable" (2026-12-16).
+Status: **done — merged as #108, #109 and #111 and released as [v0.15.0](https://github.com/moeghashim/tenboards/releases/tag/v0.15.0)**. Contract: PLAN.md Decisions log, "v0.15 RecordTable" (2026-12-16).
 
 Goal: add a second table block, `RecordTable`, adapted from the MIT-licensed Signalt record table ([Codehagen/Table](https://github.com/Codehagen/Table), commit `12a5846`), and use it on **Users** and **Products**. The existing `DataTable` block and the other pages that use it stay unchanged.
 

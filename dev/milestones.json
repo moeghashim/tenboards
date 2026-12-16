@@ -308,12 +308,12 @@
     },
     {
       "id": "v0.15-record-table",
-      "status": "in_review",
+      "status": "done",
       "tasks": ["001-record-table-block", "002-users", "003-products"],
       "taskStatuses": {
-        "001-record-table-block": "in_review",
-        "002-users": "in_review",
-        "003-products": "in_review"
+        "001-record-table-block": "merged",
+        "002-users": "merged",
+        "003-products": "merged"
       }
     }
   ]
