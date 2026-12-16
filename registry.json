@@ -187,7 +187,14 @@
       "type": "registry:style",
       "title": "DataTable",
       "description": "Caller-owned TanStack Table v9 with sorting, pagination, mobile reflow and empty state.",
-      "dependencies": ["cn", "@tanstack/react-table", "lucide-react", "@base-ui/react", "class-variance-authority"],
+      "dependencies": [
+        "cn",
+        "@tanstack/react-table",
+        "lucide-react",
+        "@ui-sdk/react",
+        "@ui-sdk/core",
+        "class-variance-authority"
+      ],
       "files": [
         {
           "path": "src/components/ui/dropdown-menu.tsx",
@@ -225,7 +232,7 @@
       "type": "registry:style",
       "title": "States",
       "description": "Accessible empty and retry blocks with shape-matched pending companions.",
-      "dependencies": ["cn", "lucide-react", "@base-ui/react", "class-variance-authority"],
+      "dependencies": ["cn", "lucide-react", "@ui-sdk/react", "@ui-sdk/core", "class-variance-authority"],
       "files": [
         {
           "path": "src/components/blocks/states.tsx",

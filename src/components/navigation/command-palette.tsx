@@ -2,7 +2,6 @@ import { useCallback, useContext, useEffect, useRef, useState } from "react";
 
 import { useNavigate, useRouterState } from "@tanstack/react-router";
 
-import { defaultFilter } from "cmdk";
 import {
   File,
   Keyboard,
@@ -155,26 +154,7 @@ export function CommandPalette() {
 
   const connectInput = useCallback((field: HTMLInputElement | null) => {
     input.current = field;
-    const command = field?.closest("[cmdk-root]");
-    if (!field || !command) return;
-    // cmdk can omit the active descendant when filtering leaves one already-selected
-    // item. Keep the combobox's accessible target aligned with the rendered selection.
-    const syncSelection = () => {
-      const selected = command.querySelector('[cmdk-item][aria-selected="true"]');
-      const id = selected?.id;
-      if (id && field.getAttribute("aria-activedescendant") !== id) field.setAttribute("aria-activedescendant", id);
-      else if (!id && field.hasAttribute("aria-activedescendant")) field.removeAttribute("aria-activedescendant");
-    };
-    const observer = new MutationObserver(syncSelection);
-    observer.observe(command, {
-      childList: true,
-      subtree: true,
-      attributes: true,
-      attributeFilter: ["aria-selected", "aria-activedescendant"],
-    });
-    syncSelection();
     return () => {
-      observer.disconnect();
       input.current = null;
     };
   }, []);
@@ -219,7 +199,7 @@ export function CommandPalette() {
       icon: Link,
       run: async () => {
         await navigator.clipboard.writeText(location.href);
-        toast.add({ title: "Page link copied" });
+        toast({ title: "Page link copied" });
       },
     },
     { label: "Keyboard shortcuts", context: "Help", icon: Keyboard, hint: controls.help, run: () => setHelp(true) },
@@ -284,7 +264,7 @@ export function CommandPalette() {
           try {
             await a.run();
           } catch {
-            toast.add({ title: `${a.label} failed`, type: "error" });
+            toast({ title: `${a.label} failed`, type: "error" });
           }
         },
       })),
@@ -309,7 +289,10 @@ export function CommandPalette() {
     const label = r.label.toLowerCase();
     if (label === term) return 3;
     if (label.startsWith(term)) return 2;
-    return defaultFilter(r.label, term, [r.context, r.path ?? ""]);
+    const haystack = `${label} ${r.context.toLowerCase()} ${(r.path ?? "").toLowerCase()}`;
+    if (haystack.includes(term)) return 1;
+    const tokens = term.split(/\s+/).filter(Boolean);
+    return tokens.length > 1 && tokens.every((token) => haystack.includes(token)) ? 0.5 : 0;
   };
   const filtered = groups
     .map(([heading, rows]) => {
@@ -364,8 +347,8 @@ export function CommandPalette() {
         <DialogContent
           data-command-palette
           className="top-[12dvh] max-h-[76dvh] translate-y-0 gap-0 overflow-hidden p-0 sm:max-w-lg"
-          initialFocus={input}
-          finalFocus={() => (returnFocus.current?.isConnected ? returnFocus.current : false)}
+          initialFocus={() => input.current}
+          finalFocus={() => (returnFocus.current?.isConnected ? returnFocus.current : null)}
           showCloseButton
         >
           <DialogHeader className="border-b px-4 py-3 pr-12">
@@ -373,10 +356,15 @@ export function CommandPalette() {
             <DialogDescription>Find pages, actions and workspace records.</DialogDescription>
           </DialogHeader>
           <Command
-            shouldFilter={false}
+            filter={false}
+            query={query}
+            onQueryChange={(value) => {
+              setSelected("");
+              setQuery(value);
+            }}
             value={ids.includes(selected) ? selected : (ids[0] ?? "")}
-            onValueChange={setSelected}
-            label="Search pages"
+            onValueChange={(value) => setSelected(value ?? "")}
+            aria-label="Search pages"
             className="[&_[data-slot=input-group]:focus-within]:outline-ring min-h-0 rounded-none! p-2 [&_[data-slot=input-group]:focus-within]:[outline:2px_solid_var(--ring)] [&_[data-slot=input-group]:focus-within]:outline-offset-2"
           >
             <CommandInput
@@ -384,10 +372,12 @@ export function CommandPalette() {
               className="focus-visible:outline-none!"
               aria-label="Search pages"
               placeholder="Search pages, actions, people…"
-              value={query}
-              onValueChange={(value) => {
-                setSelected("");
-                setQuery(value);
+              onKeyDown={(event) => {
+                if (event.key === "Escape") {
+                  event.preventDefault();
+                  setOpen(false);
+                  setQuery("");
+                }
               }}
             />
             <CommandList className="max-h-[50dvh]">

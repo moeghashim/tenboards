@@ -26,7 +26,7 @@ export function AnalyticsToolbar() {
       <Select
         onValueChange={() => demoFeedback("Analytics period")}
         defaultValue="last-4-weeks"
-        items={analyticsRangeItems}
+        items={[...analyticsRangeItems]}
       >
         <SelectTrigger aria-label="Analytics period" className="w-34">
           <SelectValue placeholder="Select range" />

@@ -219,7 +219,7 @@ function AccountMenuContent({
               }}
             >
               {accounts.map((account) => (
-                <DropdownMenuRadioItem key={account.id} value={String(account.id)} closeOnClick>
+                <DropdownMenuRadioItem key={account.id} value={String(account.id)}>
                   <div className="flex min-w-0 flex-col">
                     <span>{account.label}</span>
                     <span className="text-muted-foreground truncate text-xs">{account.email}</span>

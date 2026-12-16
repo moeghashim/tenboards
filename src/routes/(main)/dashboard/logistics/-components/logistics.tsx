@@ -45,7 +45,7 @@ export function Logistics() {
       <Sheet open={detailsOpen} onOpenChange={setDetailsOpen}>
         <SheetContent
           side="right"
-          finalFocus={selectedTrigger}
+          finalFocus={() => selectedTrigger.current}
           className="gap-0 p-0 data-[side=right]:w-full data-[side=right]:sm:max-w-none data-[side=right]:md:w-3/4"
         >
           <SheetHeader className="sr-only">

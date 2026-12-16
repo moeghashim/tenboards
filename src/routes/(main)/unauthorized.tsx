@@ -21,7 +21,7 @@ function Page() {
           This is a demo permission state. No access control is connected.
         </p>
       </div>
-      <Button nativeButton={false} variant="outline" render={<Link to={APP_LANDING_ROUTE} />}>
+      <Button variant="outline" render={<Link to={APP_LANDING_ROUTE} />}>
         Go to dashboard
       </Button>
     </main>

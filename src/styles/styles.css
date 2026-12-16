@@ -249,7 +249,12 @@
    Do not match generic role=button: draggable cards need their intrinsic flex
    minimum, otherwise bounded Kanban columns shrink cards over their content. */
 @layer base {
-  :is(button, [data-slot="button"], [data-slot="select-trigger"], [data-slot="input"]) {
+  :is(
+    button:not([role="checkbox"], [role="radio"], [role="switch"]),
+    [data-slot="button"],
+    [data-slot="select-trigger"],
+    [data-slot="input"]
+  ) {
     min-height: 1.5rem;
     min-width: 1.5rem;
   }
@@ -259,7 +264,7 @@
    Full-width form selects retain their wrapping layout; toolbar selects grow
    to their selected value, including wider font choices. */
 [data-slot="select-trigger"]:not(.w-full),
-[data-slot="tabs-trigger"] {
+[data-slot="tabs-tab"] {
   min-width: max-content;
 }
 
@@ -415,30 +420,25 @@
 [data-slot="select-item"], [data-slot="select-checkbox-item"], [data-slot="select-radio-item"], [data-slot="select-sub-trigger"] { min-height: 32px; border-radius: 6px; }
 @media (min-width: 48rem) { [data-slot="select-item"], [data-slot="select-checkbox-item"], [data-slot="select-radio-item"], [data-slot="select-sub-trigger"] { min-height: 30px; } }
 
-[data-slot="dropdown-menu-content"], [data-slot="dropdown-menu-sub-content"] { border: 1px solid var(--border); border-radius: 10px; padding: 5px; box-shadow: var(--control-overlay); }
-[data-slot="dropdown-menu-group"], [data-slot="dropdown-menu-list"] { padding: 0; }
-[data-slot="dropdown-menu-item"], [data-slot="dropdown-menu-checkbox-item"], [data-slot="dropdown-menu-radio-item"], [data-slot="dropdown-menu-sub-trigger"] { min-height: 32px; border-radius: 6px; }
-@media (min-width: 48rem) { [data-slot="dropdown-menu-item"], [data-slot="dropdown-menu-checkbox-item"], [data-slot="dropdown-menu-radio-item"], [data-slot="dropdown-menu-sub-trigger"] { min-height: 30px; } }
+[data-slot="menu-content"], [data-slot="menu-sub-content"] { border: 1px solid var(--border); border-radius: 10px; padding: 5px; box-shadow: var(--control-overlay); }
+[data-slot="menu-group"], [data-slot="menu-list"] { padding: 0; }
+[data-slot="menu-item"], [data-slot="menu-checkbox-item"], [data-slot="menu-radio-item"], [data-slot="menu-sub-trigger"] { min-height: 32px; border-radius: 6px; }
+@media (min-width: 48rem) { [data-slot="menu-item"], [data-slot="menu-checkbox-item"], [data-slot="menu-radio-item"], [data-slot="menu-sub-trigger"] { min-height: 30px; } }
 
 [data-slot="combobox-content"], [data-slot="combobox-sub-content"] { border: 1px solid var(--border); border-radius: 10px; padding: 5px; box-shadow: var(--control-overlay); }
 [data-slot="combobox-group"], [data-slot="combobox-list"] { padding: 0; }
 [data-slot="combobox-item"], [data-slot="combobox-checkbox-item"], [data-slot="combobox-radio-item"], [data-slot="combobox-sub-trigger"] { min-height: 32px; border-radius: 6px; }
 @media (min-width: 48rem) { [data-slot="combobox-item"], [data-slot="combobox-checkbox-item"], [data-slot="combobox-radio-item"], [data-slot="combobox-sub-trigger"] { min-height: 30px; } }
 
-[data-slot="context-menu-content"], [data-slot="context-menu-sub-content"] { border: 1px solid var(--border); border-radius: 10px; padding: 5px; box-shadow: var(--control-overlay); }
-[data-slot="context-menu-group"], [data-slot="context-menu-list"] { padding: 0; }
-[data-slot="context-menu-item"], [data-slot="context-menu-checkbox-item"], [data-slot="context-menu-radio-item"], [data-slot="context-menu-sub-trigger"] { min-height: 32px; border-radius: 6px; }
-@media (min-width: 48rem) { [data-slot="context-menu-item"], [data-slot="context-menu-checkbox-item"], [data-slot="context-menu-radio-item"], [data-slot="context-menu-sub-trigger"] { min-height: 30px; } }
-
 [data-slot="menubar-content"], [data-slot="menubar-sub-content"] { border: 1px solid var(--border); border-radius: 10px; padding: 5px; box-shadow: var(--control-overlay); }
 [data-slot="menubar-group"], [data-slot="menubar-list"] { padding: 0; }
 [data-slot="menubar-item"], [data-slot="menubar-checkbox-item"], [data-slot="menubar-radio-item"], [data-slot="menubar-sub-trigger"] { min-height: 32px; border-radius: 6px; }
 @media (min-width: 48rem) { [data-slot="menubar-item"], [data-slot="menubar-checkbox-item"], [data-slot="menubar-radio-item"], [data-slot="menubar-sub-trigger"] { min-height: 30px; } }
 
-.filter-select [data-slot="combobox-trigger"] { position: relative; padding-inline: 10px 36px; }
-.filter-select [data-slot="combobox-trigger"] > svg { position: absolute; right: 10px; width: 16px; height: 16px; }
+.filter-select :is([data-slot="combobox-trigger"], [data-slot="button"]:not(.filter-select-clear)) { position: relative; padding-inline: 10px 36px; }
+.filter-select :is([data-slot="combobox-trigger"], [data-slot="button"]:not(.filter-select-clear)) > svg { position: absolute; right: 10px; width: 16px; height: 16px; }
 
-/* Portaled drawers and sheets sit above the normal toast viewport. */
-body:has([data-slot="drawer-content"], [data-slot="sheet-content"]) [data-slot="toast-viewport"] {
+/* Portaled drawers and sheets sit above the normal toast region. */
+body:has([data-slot="drawer-content"], [data-slot="dialog-content"][data-side]) [data-slot="toast-region"] {
   @apply bottom-20 z-60;
 }

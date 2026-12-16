@@ -101,9 +101,8 @@ export const usersColumns: ColumnDef<DataTableFeatures, UserRow>[] = [
           {() => (
             <Checkbox
               aria-label="Select all users"
-              checked={table.getIsAllPageRowsSelected()}
-              indeterminate={!table.getIsAllPageRowsSelected() && table.getIsSomePageRowsSelected()}
-              onCheckedChange={(value) => table.toggleAllPageRowsSelected(value)}
+              checked={table.getIsAllPageRowsSelected() || (table.getIsSomePageRowsSelected() && "indeterminate")}
+              onCheckedChange={(value) => table.toggleAllPageRowsSelected(value === true)}
             />
           )}
         </Subscribe>
@@ -116,7 +115,7 @@ export const usersColumns: ColumnDef<DataTableFeatures, UserRow>[] = [
             <Checkbox
               aria-label={`Select ${row.original.name}`}
               checked={checked}
-              onCheckedChange={(value) => row.toggleSelected(value)}
+              onCheckedChange={(value) => row.toggleSelected(value === true)}
             />
           )}
         </Subscribe>

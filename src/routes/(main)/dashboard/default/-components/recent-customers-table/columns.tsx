@@ -33,9 +33,8 @@ export const recentCustomersColumns: ColumnDef<DataTableFeatures, RecentCustomer
         <Subscribe source={table.atoms.rowSelection}>
           {() => (
             <Checkbox
-              checked={table.getIsAllPageRowsSelected()}
-              indeterminate={!table.getIsAllPageRowsSelected() && table.getIsSomePageRowsSelected()}
-              onCheckedChange={(value) => table.toggleAllPageRowsSelected(value)}
+              checked={table.getIsAllPageRowsSelected() || (table.getIsSomePageRowsSelected() && "indeterminate")}
+              onCheckedChange={(value) => table.toggleAllPageRowsSelected(value === true)}
               aria-label="Select all customers on this page"
             />
           )}
@@ -48,7 +47,7 @@ export const recentCustomersColumns: ColumnDef<DataTableFeatures, RecentCustomer
           {(checked) => (
             <Checkbox
               checked={checked}
-              onCheckedChange={(value) => row.toggleSelected(value)}
+              onCheckedChange={(value) => row.toggleSelected(value === true)}
               aria-label={`Select ${row.original.name}`}
             />
           )}

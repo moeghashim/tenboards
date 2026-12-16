@@ -46,8 +46,7 @@ export function createProductsColumns(
             <Checkbox
               className="mx-auto"
               aria-label="Select all products on this page"
-              checked={checked === true}
-              indeterminate={checked === "indeterminate"}
+              checked={checked}
               disabled={disabled}
               onCheckedChange={(value) => table.toggleAllPageRowsSelected(value === true)}
             />

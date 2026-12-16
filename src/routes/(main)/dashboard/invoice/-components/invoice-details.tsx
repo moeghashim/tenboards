@@ -5,10 +5,10 @@ import { CalendarIcon, Hash } from "lucide-react";
 import { Controller, useFormContext } from "react-hook-form";
 
 import { Button } from "@/components/ui/button";
-import { Calendar } from "@/components/ui/calendar";
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Calendar } from "@/components/ui-ext/calendar";
 
 import type { InvoiceFormValues } from "./data";
 
@@ -94,14 +94,14 @@ function DatePicker({ id, value, onChange }: { id: string; value: string; onChan
         <Calendar
           className="w-full"
           mode="single"
-          selected={date}
-          onSelect={(selectedDate) => {
-            if (!selectedDate) return;
+          value={date ? format(date, "yyyy-MM-dd") : null}
+          onValueChange={(selectedDate) => {
+            if (typeof selectedDate !== "string") return;
 
-            onChange(format(selectedDate, "yyyy-MM-dd"));
+            onChange(selectedDate);
             setOpen(false);
           }}
-          defaultMonth={date}
+          defaultMonth={date ? format(date, "yyyy-MM") : undefined}
         />
       </PopoverContent>
     </Popover>

@@ -72,7 +72,7 @@ function Page() {
             <Select
               onValueChange={() => demoFeedback("Store filters")}
               defaultValue="this-month"
-              items={ecommercePeriodItems}
+              items={[...ecommercePeriodItems]}
             >
               <SelectTrigger className="w-34" aria-label="Store period" id="ecommerce-period" size="sm">
                 <SelectValue placeholder="This Month" />
@@ -91,7 +91,7 @@ function Page() {
             <Select
               onValueChange={() => demoFeedback("Store filters")}
               defaultValue="all-channels"
-              items={ecommerceChannelItems}
+              items={[...ecommerceChannelItems]}
             >
               <SelectTrigger className="w-40" aria-label="Sales channel" id="ecommerce-channel" size="sm">
                 <SelectValue placeholder="All Channels" />

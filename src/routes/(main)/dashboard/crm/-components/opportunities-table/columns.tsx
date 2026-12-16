@@ -25,9 +25,8 @@ export const opportunitiesColumns: ColumnDef<DataTableFeatures, OpportunityRow>[
       <Subscribe source={table.atoms.rowSelection}>
         {() => (
           <Checkbox
-            checked={table.getIsAllPageRowsSelected()}
-            indeterminate={!table.getIsAllPageRowsSelected() && table.getIsSomePageRowsSelected()}
-            onCheckedChange={(value) => table.toggleAllPageRowsSelected(value)}
+            checked={table.getIsAllPageRowsSelected() || (table.getIsSomePageRowsSelected() && "indeterminate")}
+            onCheckedChange={(value) => table.toggleAllPageRowsSelected(value === true)}
             aria-label="Select all opportunities"
           />
         )}
@@ -38,7 +37,7 @@ export const opportunitiesColumns: ColumnDef<DataTableFeatures, OpportunityRow>[
         {(checked) => (
           <Checkbox
             checked={checked}
-            onCheckedChange={(value) => row.toggleSelected(value)}
+            onCheckedChange={(value) => row.toggleSelected(value === true)}
             aria-label={`Select ${row.original.account}`}
           />
         )}

@@ -37,7 +37,6 @@ function npmLatestVersion(pkg: string): string {
 
 function primitivePackagesForStyle(style: string, existingLock?: UiSdkLock): string[] {
   if (style.startsWith("ui-sdk")) return ["@ui-sdk/core", "@ui-sdk/react"];
-  if (style.startsWith("base-")) return ["@base-ui/react"];
   if (existingLock && Object.keys(existingLock.packages).length > 0) {
     return Object.keys(existingLock.packages).sort();
   }
@@ -46,7 +45,6 @@ function primitivePackagesForStyle(style: string, existingLock?: UiSdkLock): str
 
 function releasesUrlForStyle(style: string): string {
   if (style.startsWith("ui-sdk")) return "https://github.com/vercel-labs/ui/releases";
-  if (style.startsWith("base-")) return "https://github.com/mui/base-ui/releases";
   return "https://github.com/shadcn-ui/ui/releases";
 }
 

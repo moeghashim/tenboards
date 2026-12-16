@@ -40,7 +40,7 @@ export function Products() {
       },
       ...current,
     ]);
-    toast.add({ title: "Product duplicated as a draft.", type: "success" });
+    toast({ title: "Product duplicated as a draft.", type: "success" });
   }, []);
   const columns = useMemo(() => createProductsColumns(editProduct, duplicateProduct), [editProduct, duplicateProduct]);
 
@@ -139,7 +139,7 @@ export function Products() {
             setProducts((current) => current.map((p) => (p.id === product.id ? product : p)));
             setEditor(null);
             resetFilters();
-            toast.add({ title: "Product saved in this demo session.", type: "success" });
+            toast({ title: "Product saved in this demo session.", type: "success" });
           }}
         />
       )}

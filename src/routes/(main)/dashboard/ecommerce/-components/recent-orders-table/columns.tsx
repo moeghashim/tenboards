@@ -87,9 +87,8 @@ export const recentOrdersColumns: ColumnDef<DataTableFeatures, OrderRow>[] = [
           {() => (
             <Checkbox
               aria-label="Select all orders"
-              checked={table.getIsAllPageRowsSelected()}
-              indeterminate={!table.getIsAllPageRowsSelected() && table.getIsSomePageRowsSelected()}
-              onCheckedChange={(value) => table.toggleAllPageRowsSelected(value)}
+              checked={table.getIsAllPageRowsSelected() || (table.getIsSomePageRowsSelected() && "indeterminate")}
+              onCheckedChange={(value) => table.toggleAllPageRowsSelected(value === true)}
             />
           )}
         </Subscribe>
@@ -102,7 +101,7 @@ export const recentOrdersColumns: ColumnDef<DataTableFeatures, OrderRow>[] = [
             <Checkbox
               aria-label={`Select order ${row.original.id}`}
               checked={checked}
-              onCheckedChange={(value) => row.toggleSelected(value)}
+              onCheckedChange={(value) => row.toggleSelected(value === true)}
             />
           )}
         </Subscribe>
