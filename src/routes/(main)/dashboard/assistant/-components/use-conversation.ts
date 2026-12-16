@@ -6,6 +6,7 @@ import { inspectLanguage } from "@/lib/assistant/language";
 import { getAssistantConfig } from "@/lib/assistant/server-functions";
 import { consumeStream, StreamFailure } from "@/lib/assistant/transport";
 import { getAuthState } from "@/lib/auth/server-functions";
+import { clearAuthStateCache } from "@/lib/auth/state-cache";
 
 import {
   conversationReducer,
@@ -123,7 +124,10 @@ export function useConversation(initialConfig: AssistantConfig) {
     } catch {
       try {
         const auth = await getAuthState();
-        if (generation.current === id && auth.mode === "auth" && !auth.user) clear(true);
+        if (auth.mode === "auth" && !auth.user) {
+          clearAuthStateCache();
+          if (generation.current === id) clear(true);
+        }
       } catch {
         /* Keep the failure visible; never downgrade to a demo source. */
       }

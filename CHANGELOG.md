@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+### Changed (v0.13.1 — Task 001: navigation performance)
+
+- Enable TanStack Router intent preloading (`defaultPreload: "intent"`, `defaultPreloadDelay: 50`) and 30 s loader/preload caching (`defaultStaleTime: 30_000`, `defaultPreloadStaleTime: 30_000`) so hovered/focused links preload before click, repeat visits within 30 s issue zero server-function requests, and the dashboard layout loader does not re-run on child navigations within the stale window.
+- Add a client-only 30 s auth state cache (`src/lib/auth/state-cache.ts`) seeded from SSR-hydrated route context and cleared on sign-in, sign-out, session refresh expiry, account profile edits, and session revocation; SSR and every app-data server function (`requireSession()`) remain unchanged.
+
 ## v0.13.0 — UI SDK migration (2026-12-16)
 
 Release: [v0.13.0](https://github.com/moeghashim/tenboards/releases/tag/v0.13.0). Merged as #97–#99. Primitives now run on [UI SDK](https://github.com/vercel-labs/ui) (`@ui-sdk/react` / `@ui-sdk/core` 0.1.0-beta.25); `src/components/ui/` is generated, hash-locked output, so upstream updates sync with `npm run ui:sync`. No visual redesign: production pixel diff against v0.12.1 is at most 0.44% per route.

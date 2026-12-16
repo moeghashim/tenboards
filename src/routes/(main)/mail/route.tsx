@@ -1,8 +1,11 @@
+import { useEffect } from "react";
+
 import { createFileRoute } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
 
 import { SidebarProvider } from "@/components/ui/sidebar";
 import { requireAppRoute } from "@/lib/auth/app-route";
+import { seedAuthStateCache } from "@/lib/auth/state-cache";
 import { useSessionRefresh } from "@/lib/auth/use-session-refresh";
 import { getValueFromCookie } from "@/server/server-actions";
 
@@ -34,6 +37,9 @@ export const Route = createFileRoute("/(main)/mail")({
 
 function Page() {
   const { auth } = Route.useRouteContext();
+  useEffect(() => {
+    seedAuthStateCache(auth);
+  }, [auth]);
   useSessionRefresh(auth.mode === "auth");
   const { defaultLayout, data } = Route.useLoaderData();
   const mails = data.mails;

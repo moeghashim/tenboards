@@ -291,10 +291,10 @@
     },
     {
       "id": "v0.13.1-performance",
-      "status": "planned",
+      "status": "in-progress",
       "tasks": ["001-navigation", "002-first-load"],
       "taskStatuses": {
-        "001-navigation": "planned",
+        "001-navigation": "in-review",
         "002-first-load": "planned"
       }
     }

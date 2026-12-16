@@ -1,10 +1,11 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { createFileRoute } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
 
 import { SidebarProvider } from "@/components/ui/sidebar";
 import { requireAppRoute } from "@/lib/auth/app-route";
+import { seedAuthStateCache } from "@/lib/auth/state-cache";
 import { useSessionRefresh } from "@/lib/auth/use-session-refresh";
 
 import { Chat } from "./-components/chat";
@@ -27,6 +28,9 @@ export const Route = createFileRoute("/(main)/chat")({
 
 function Page() {
   const { auth } = Route.useRouteContext();
+  useEffect(() => {
+    seedAuthStateCache(auth);
+  }, [auth]);
   useSessionRefresh(auth.mode === "auth");
   const data = Route.useLoaderData();
   const [query, setQuery] = useState("");
