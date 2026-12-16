@@ -9,7 +9,7 @@ const baseline = execFileSync("git", ["show", "origin/main:src/styles/styles.css
 const current = await readFile("src/styles/styles.css", "utf8");
 async function expand(source: string) {
   let css = source;
-  for (const name of ["presets/graphite.css", "presets/pine.css", "presets/iris.css", "brand.css"])
+  for (const name of ["presets/violet.css", "presets/emerald.css", "brand.css"])
     css = css.replace(`@import "./${name}";`, await readFile(`src/styles/${name}`, "utf8"));
   return css.replace(/^@import .*;$/gm, "");
 }
@@ -23,7 +23,7 @@ try {
       return page;
     }),
   );
-  for (const preset of ["default", "graphite", "pine", "iris"])
+  for (const preset of ["default", "violet", "emerald"])
     for (const mode of ["light", "dark"]) {
       const styles = await Promise.all(
         pages.map((page) =>

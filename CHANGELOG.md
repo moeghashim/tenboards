@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### Changed (v0.14 — Task 001: bold colour presets and chart palettes)
+
+- Update light-mode neutrals to crisp `--bg: #f7f8fa`, `--surface: #ffffff`, `--border: #e3e6ec` and `--text: #0e1420` (dark neutrals unchanged).
+- Replace the theme preset registry with **Cobalt** (`default`, `#0b57f0` light / `#7aa7ff` dark), **Violet** (`violet`, `#6435e9` / `#a993ff`) and **Emerald** (`emerald`, `#007a52` / `#34d399`); remove `graphite`, `iris` and `pine` while migrating persisted legacy selections safely to `default` before hydration.
+- Give each theme its own five-colour chart palette (`--chart-1` through `--chart-5` in light and dark modes), include all five tokens in `chartSeries`, and remove the default-dark `--primary`/`--chart-1` special case.
+- Tint `--accent` / `--sidebar-accent` with `color-mix(in srgb, var(--primary) 9%, var(--surface))` and pair them with `--action-accent` foregrounds so active sidebar items and menu hovers carry a brand tint while meeting WCAG AA contrast.
+
 ## v0.13.1 — Performance pass (2026-12-16)
 
 Release: [v0.13.1](https://github.com/moeghashim/tenboards/releases/tag/v0.13.1). Merged as #102–#103. Faster page transitions and first load with no visual change (production pixel diff against v0.13.0 ≤0.02% per route). Hovered or focused links preload code and data, so a first visit reaches rendered content about 25% sooner on the live Worker. First load of `/dashboard/default` drops from 127 to 34 requests and 32 to 0 Google Fonts stylesheets.

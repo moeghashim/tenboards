@@ -12,35 +12,27 @@ export type ResolvedThemeMode = "light" | "dark";
 
 export const THEME_PRESET_OPTIONS = [
   {
-    label: "Default",
+    label: "Cobalt",
     value: "default",
     primary: {
-      light: "#1e40af",
-      dark: "#a9c2ff",
+      light: "#0b57f0",
+      dark: "#7aa7ff",
     },
   },
   {
-    label: "Graphite",
-    value: "graphite",
+    label: "Violet",
+    value: "violet",
     primary: {
-      light: "#303948",
-      dark: "#d1d8e4",
+      light: "#6435e9",
+      dark: "#a993ff",
     },
   },
   {
-    label: "Iris",
-    value: "iris",
+    label: "Emerald",
+    value: "emerald",
     primary: {
-      light: "#5b21b6",
-      dark: "#c4b5fd",
-    },
-  },
-  {
-    label: "Pine",
-    value: "pine",
-    primary: {
-      light: "#115e59",
-      dark: "#5eead4",
+      light: "#007a52",
+      dark: "#34d399",
     },
   },
 ] as const;

@@ -131,14 +131,14 @@ Brand colour: set `brand.color` in tenboards.config.ts or run `npm run brand -- 
 name: tenboards
 description: Refined product UI for a complete admin dashboard starter
 colors:
-  primary: "#1e40af"
-  primary-dark: "#3464db"
-  bg: "#f8f9fb"
+  primary: "#0b57f0"
+  primary-dark: "#7aa7ff"
+  bg: "#f7f8fa"
   surface: "#ffffff"
   surface-raised: "#f0f2f5"
-  text: "#181c25"
+  text: "#0e1420"
   text-muted: "#515b6b"
-  border: "#dbe0e8"
+  border: "#e3e6ec"
   border-strong: "#788397"
   bg-dark: "#111318"
   surface-dark: "#191d25"
@@ -197,18 +197,28 @@ Supported AA text pairs: text, text-muted (including placeholders), action-accen
 
 Run `node --experimental-strip-types scripts/check-contrast.ts` against the dev server; `--presets` and `--base-url` support later preset/version checks. It resolves rendered CSS values, converts to sRGB, and checks WCAG relative luminance. Disabled controls retain native disabled semantics, pointer suppression, opacity, and cursor treatment; inactive controls are contrast-exempt, and their treatment must not be used for enabled explanatory text. Text selection and input carets use the primary pair.
 
-Presets use only task 005 palette primitives. Default retains blue; Graphite uses charcoal/silver, Pine uses deep teal/mint, and Iris uses violet/lavender. Each changes only primary; all semantic colors, foreground pairings, focus, type, spacing, radii, and shadows inherit the shared contract. The generator resolves each swatch from its referenced root primitive and rejects unresolvable values. No literal palette values live in preset files.
+Presets use Cobalt (`default`), Violet (`violet`) and Emerald (`emerald`). Each defines its own primary pair (`#ffffff` foreground in light, `#0b1020` in dark) and five-colour chart palette (`--chart-1` through `--chart-5` in both modes); semantic colours, neutral surfaces, type, spacing, radii and shadows inherit the shared contract. `--accent` and `--sidebar-accent` use `color-mix(in srgb, var(--primary) 9%, var(--surface))` with `--action-accent` foreground so active sidebar items and menu hovers carry a brand tint. The generator resolves each swatch from its referenced root primitive and rejects unresolvable values.
 
-Persisted Tangerine, Brutalist/Neo Brutalism, and Soft Pop selections migrate to Default during boot, before hydration, and their cookie is rewritten. The parser and preference store retain their existing allowed-value fallback; the provider reads the sanitized DOM. Valid new selections and the font registry remain intact. Verify all presets with `node --experimental-strip-types scripts/check-contrast.ts --presets default,graphite,pine,iris`.
+Persisted Tangerine, Brutalist/Neo Brutalism, Soft Pop, Graphite, Iris and Pine selections migrate to Default (Cobalt) during boot, before hydration, and their cookie is rewritten. The parser and preference store retain their existing allowed-value fallback; the provider reads the sanitized DOM. Valid selections and the font registry remain intact. Verify all presets with `node --experimental-strip-types scripts/check-contrast.ts --presets default,violet,emerald`.
 
-Verified contrast floor (37 supported checks per mode, 2026-11-11; full results in PR evidence):
+Per-theme primary and chart tokens (v0.14):
 
-| Preset | Light text / hover | Dark text / hover | Light control / focus | Dark control / focus |
-| --- | --- | --- | --- | --- |
-| Default | 6.11:1 | 4.90:1 | 3.41:1 | 3.70:1 |
-| Graphite | 6.11:1 | 7.26:1 | 3.41:1 | 3.70:1 |
-| Pine | 6.11:1 | 7.26:1 | 3.41:1 | 3.70:1 |
-| Iris | 6.11:1 | 7.26:1 | 3.41:1 | 3.70:1 |
+| Theme | Mode | primary / foreground | chart-1 | chart-2 | chart-3 | chart-4 | chart-5 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Cobalt (`default`) | light | `#0b57f0` / `#ffffff` | `#0b57f0` | `#0d9488` | `#e0610a` | `#d6336c` | `#7c4dff` |
+| Cobalt (`default`) | dark | `#7aa7ff` / `#0b1020` | `#7aa7ff` | `#2dd4bf` | `#ff9a4d` | `#f472b6` | `#a78bfa` |
+| Violet (`violet`) | light | `#6435e9` / `#ffffff` | `#6435e9` | `#0284c7` | `#c27803` | `#e11d5a` | `#059669` |
+| Violet (`violet`) | dark | `#a993ff` / `#0b1020` | `#a993ff` | `#38bdf8` | `#fbbf24` | `#fb7194` | `#34d399` |
+| Emerald (`emerald`) | light | `#007a52` / `#ffffff` | `#007a52` | `#2f6bf6` | `#c27803` | `#d6336c` | `#7c4dff` |
+| Emerald (`emerald`) | dark | `#34d399` / `#0b1020` | `#34d399` | `#7ea6ff` | `#fbbf24` | `#f472b6` | `#a78bfa` |
+
+Verified contrast floor (50 supported checks per mode, 2026-12-16; full results in PR evidence):
+
+| Preset | Light text / hover | Dark text / hover | Light control / focus | Dark control / focus | Light chart min | Dark chart min |
+| --- | --- | --- | --- | --- | --- | --- |
+| Cobalt (`default`) | 5.05:1 | 5.96:1 | 3.41:1 | 3.51:1 | 3.57:1 | 6.20:1 |
+| Violet (`violet`) | 5.66:1 | 5.62:1 | 3.41:1 | 3.35:1 | 3.51:1 | 6.34:1 |
+| Emerald (`emerald`) | 4.74:1 | 7.26:1 | 3.19:1 | 3.70:1 | 3.51:1 | 6.20:1 |
 
 
 ## Typography
@@ -316,14 +326,13 @@ Use one size step and `items-end` for labelled controls and their action button.
 
 `FilterSelect` from `@/components/blocks` accepts label, value, options, onValueChange, optional allValue (default All), and searchable. Options accept an optional count. Unset filters show the label; set filters add a tinted value and a separate named clear button which restores trigger focus. Users Role uses the existing Combobox search.
 
-Measured control/focus minimums against bg, surface and surface-raised (2026-11-11):
+Measured control/focus minimums against bg, surface and surface-raised (2026-12-16):
 
 | Preset | Light | Dark |
 | --- | --- | --- |
-| Default | 3.41:1 | 3.70:1 |
-| Graphite | 3.41:1 | 3.70:1 |
-| Pine | 3.41:1 | 3.70:1 |
-| Iris | 3.41:1 | 3.70:1 |
+| Cobalt (`default`) | 3.41:1 | 3.51:1 |
+| Violet (`violet`) | 3.41:1 | 3.35:1 |
+| Emerald (`emerald`) | 3.19:1 | 3.70:1 |
 
 Round 2 filter verification: the wrapper owns the fill, edge, radius and focus-within treatment around sibling trigger/clear buttons (28px desktop / 32px mobile; clear width 24px). Search rows use a full-width border divider and a 2px inset ring-token focus indicator. Fill remains primary at 7%; the accent edge uses 67% in light and 60% in dark to meet contrast, with Default dark using the lighter info accent. Active edge minimums across bg/surface/surface-raised/tint are Default 3.42/3.61, Graphite 3.83/4.26, Pine 3.08/4.14 and Iris 3.60/3.49 (light/dark). Active text minimum is 6.81:1. The contrast script now checks 43 pairs per mode/preset.
 
@@ -334,8 +343,8 @@ Set `brand.color` in `tenboards.config.ts`, then run `npm run brand`, or use
 Accepted formats: #rgb, #rrggbb, rgb() and oklch(), without transparency.
 The generator preserves hue, adjusts OKLCH lightness for contrast, and reduces
 chroma only to fit sRGB. It reports light/dark roles, changes and contrast ratios.
-`--exact` (or `brand.exact`) rejects adjustments; `--reset` restores the original
-blue and all four presets. `--check` detects stale generated CSS and runs in `npm run check`.
+`--exact` (or `brand.exact`) rejects adjustments; `--reset` restores the Cobalt
+default and all three presets. `--check` detects stale generated CSS and runs in `npm run check`.
 
 Branding changes primary buttons, text accents, focus rings, selected filters and
 chart-1. It hides the preset picker and sanitizes old preset cookies before
@@ -1599,12 +1608,13 @@ import { Area, Bar, LabelList, Line, ReferenceLine, Tooltip } from "recharts";
 
 import { ChartContainer, type ChartLegendContent, ChartTooltipContent } from "@/components/ui/chart";
 
-/** Opaque chart colors and distinct line patterns. Skips duplicate Default chart-3. */
+/** Opaque chart colors and distinct line patterns across the five-colour chart palette. */
 export const chartSeries = [
   { color: "var(--chart-1)", strokeDasharray: undefined },
   { color: "var(--chart-2)", strokeDasharray: "6 3" },
-  { color: "var(--chart-4)", strokeDasharray: "2 3" },
-  { color: "var(--chart-5)", strokeDasharray: "8 3 2 3" },
+  { color: "var(--chart-3)", strokeDasharray: "2 3" },
+  { color: "var(--chart-4)", strokeDasharray: "8 3 2 3" },
+  { color: "var(--chart-5)", strokeDasharray: "4 2 1 2" },
 ] as const;
 
 /** Accessible series identity shared by marks, tooltip and legend. */
@@ -1617,7 +1627,7 @@ export interface SeriesStyle {
   strokeDasharray?: string;
 }
 
-/** Assign shared colors/patterns to named series in insertion order; styles repeat after four series. */
+/** Assign shared colors/patterns to named series in insertion order; styles repeat after five series. */
 export function seriesConfig<T extends string>(labels: Record<T, string>): Record<T, SeriesStyle> {
   return Object.fromEntries(
     Object.entries<string>(labels).map(([key, label], index) => [

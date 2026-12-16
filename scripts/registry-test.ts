@@ -3,9 +3,14 @@ import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { readFile, writeFile } from "node:fs/promises";
 
-const theme = registryTheme(await readFile("src/styles/styles.css", "utf8"));
-assert.equal(theme.cssVars.light.primary, "#1e40af");
-assert.equal(theme.cssVars.dark.primary, "#a9c2ff");
+const theme = registryTheme(
+  (await readFile("src/styles/styles.css", "utf8")).replace(
+    '@import "./brand.css";',
+    await readFile("src/styles/brand.css", "utf8"),
+  ),
+);
+assert.equal(theme.cssVars.light.primary, "#0b57f0");
+assert.equal(theme.cssVars.dark.primary, "#7aa7ff");
 assert.equal(theme.cssVars.dark.card, "var(--surface)");
 assert.equal(theme.cssVars.dark["chart-1"], "var(--primary)");
 assert.equal(theme.cssVars.theme["text-sm"], "0.8125rem");

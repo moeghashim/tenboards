@@ -1,6 +1,6 @@
 # v0.14 — Bold colour presets
 
-Status: **planned**. Contract: PLAN.md Decisions log, "v0.14 bold colour presets" (2026-12-16).
+Status: **in progress**. Contract: PLAN.md Decisions log, "v0.14 bold colour presets" (2026-12-16).
 
 Goal: the app looks **crisp and light with one bold brand colour and rich chart colours**. Layout, spacing, radius, components and fonts (Geist / Geist Mono) stay exactly as they are; only colour tokens change.
 

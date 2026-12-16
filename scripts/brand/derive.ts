@@ -6,7 +6,7 @@ export function derive(input: string, exact = false) {
   const modes: Record<string, Record<string, string>> = {};
   for (const mode of ["light", "dark"]) {
     const dark = mode === "dark";
-    const surfaces = (dark ? ["#111318", "#191d25", "#252b36"] : ["#f8f9fb", "#ffffff", "#f0f2f5"]).map((v) =>
+    const surfaces = (dark ? ["#111318", "#191d25", "#252b36"] : ["#f7f8fa", "#ffffff", "#f0f2f5"]).map((v) =>
       toRgb(parseColor(v)),
     );
     function nearest(start: LCH, passes: (rgb: RGB) => boolean): LCH {

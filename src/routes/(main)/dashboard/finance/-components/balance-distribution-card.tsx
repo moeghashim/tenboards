@@ -30,7 +30,7 @@ const chartConfig = {
     label: "Main Wallet",
   },
   reserve: {
-    color: "var(--chart-5)",
+    color: "var(--chart-3)",
     label: "Reserve Account",
   },
   savings: {
