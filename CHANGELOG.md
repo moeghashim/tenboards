@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- Remove dark-mode `invert(1)` on `::-webkit-calendar-picker-indicator` and declare CSS `color-scheme: light` / `color-scheme: dark` on `html` / `html.dark` so native date picker icons remain visible in both themes.
+- Make `[data-slot="native-select"]` `display: block` and size `[data-slot="native-select-wrapper"]` as a `fit-content` centred flex container so native select chevrons stay vertically centred across default/small sizes, desktop/mobile viewports, and stretched grid/flex rows.
+- Shift the native select chevron by exactly half its height. Production builds applied both the `-translate-y-1/2` utility and the global `translateY(-50%)`, raising it 8px above centre.
+
 ## v0.12.0 — Experience upgrade (2026-12-12)
 
 Release: [v0.12.0](https://github.com/moeghashim/tenboards/releases/tag/v0.12.0). Merged as #91–#94.
