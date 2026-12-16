@@ -1,6 +1,6 @@
 # v0.13.1 — Performance pass
 
-Status: **planned**. Contract: PLAN.md Decisions log, "v0.13.1 performance pass" (2026-12-16).
+Status: **in progress** (001 in review). Contract: PLAN.md Decisions log, "v0.13.1 performance pass" (2026-12-16).
 
 Goal: page transitions and first load get faster with **no visual or behaviour change**.
 

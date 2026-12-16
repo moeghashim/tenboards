@@ -10,6 +10,7 @@ import { cn } from "cn";
 
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 import { requireAppRoute } from "@/lib/auth/app-route";
+import { seedAuthStateCache } from "@/lib/auth/state-cache";
 import { useSessionRefresh } from "@/lib/auth/use-session-refresh";
 import { getDashboardLayout } from "@/server/server-actions";
 
@@ -58,6 +59,10 @@ function DashboardLayout() {
     };
   }, [router]);
   const data = Route.useLoaderData();
+  const { app } = Route.useRouteContext();
+  useEffect(() => {
+    if (app?.auth) seedAuthStateCache(app.auth);
+  }, [app?.auth]);
   useSessionRefresh(data?.identity.mode === "auth");
   if (!data) return <Outlet />;
   const { defaultOpen, variant, collapsible, identity } = data;
