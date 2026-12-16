@@ -297,6 +297,14 @@
         "001-navigation": "merged",
         "002-first-load": "merged"
       }
+    },
+    {
+      "id": "v0.14-colour-presets",
+      "status": "planned",
+      "tasks": ["001-colour-presets"],
+      "taskStatuses": {
+        "001-colour-presets": "planned"
+      }
     }
   ]
 }
