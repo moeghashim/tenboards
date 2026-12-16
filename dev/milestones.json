@@ -288,6 +288,15 @@
         "002-ui-sdk-switch": "merged",
         "003-parity-docs": "merged"
       }
+    },
+    {
+      "id": "v0.13.1-performance",
+      "status": "planned",
+      "tasks": ["001-navigation", "002-first-load"],
+      "taskStatuses": {
+        "001-navigation": "planned",
+        "002-first-load": "planned"
+      }
     }
   ]
 }
