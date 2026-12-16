@@ -1,6 +1,6 @@
 # 003 — Parity sweep, docs, skills, registry, generators
 
-Status: planned. Branch: `feat/v0.13/003-parity-docs`. Base: `feat/v0.13/002-ui-sdk-switch`.
+Status: in review. Branch: `feat/v0.13/003-parity-docs`. Base: `feat/v0.13/002-ui-sdk-switch`.
 
 ## Work
 
@@ -25,7 +25,7 @@ Status: planned. Branch: `feat/v0.13/003-parity-docs`. Base: `feat/v0.13/002-ui-
 
 ## Acceptance criteria
 
-- [ ] No `Base UI` / `@base-ui` references remain except in CHANGELOG history.
-- [ ] `check:skills`, `check:registry`, `check:llms`, build, check, typecheck, `verify:page --all` and the assistant suites pass.
-- [ ] A dry-run sync PR flow is documented, and proven with `npm run ui:sync -- --version <current>`, which produces no diff.
-- [ ] The final screenshot matrix and keyboard checklist are attached. CHANGELOG `Unreleased` describes the migration and the adopter impact (anyone who hand-edited `ui/` must move those edits into the overlay).
+- [x] No `Base UI` / `@base-ui` references remain except in CHANGELOG history.
+- [x] `check:skills`, `check:registry`, `check:llms`, build, check, typecheck, `verify:page --all` and the assistant suites pass.
+- [x] A dry-run sync PR flow is documented, and proven with `npm run ui:sync -- --version <current>`, which produces no diff.
+- [x] The final screenshot matrix and keyboard checklist are attached. CHANGELOG `Unreleased` describes the migration and the adopter impact (anyone who hand-edited `ui/` must move those edits into the overlay).

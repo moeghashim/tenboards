@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Documentation & adopter impact (v0.13 — Task 003: parity sweep, docs, skills, registry)
+
+- Complete the v0.13 UI SDK migration documentation across `AGENTS.md`, `DESIGN.md`, `dev/MAINTAINERS.md` (new "UI SDK upstream sync" runbook and weekly check process), `docs/reference.md`, `docs/upstream-AGENTS.md`, `README.md`, `tenboards-build-ui` skill (and `.claude` mirror), `registry.json`/`public/r`, `public/llms*.txt` and the public homepage.
+- **Adopter impact:** `src/components/ui/` is now byte-identical generated output of the pinned shadcn CLI (`ui-sdk-nova`) locked in `ui-sdk.lock.json` and enforced by `npm run check:ui-upstream`. Adopters who hand-edited files in `src/components/ui/` must move styling overrides into `src/styles/ui-overrides.css` (using runtime `data-slot`/state selectors) and markup/behaviour changes into composing wrappers under `src/components/ui-ext/`, then run `npm run ui:sync` to stay aligned with upstream `@ui-sdk/*` releases.
+
 ### Changed (v0.13 — Task 002: switch to UI SDK)
 
 - Switch `components.json` to `ui-sdk-nova` (`rtl: false`), regenerate all 62 `src/components/ui/` primitives with `npm run ui:sync` against pinned `@ui-sdk/react@0.1.0-beta.25` and `@ui-sdk/core@0.1.0-beta.25`, and remove `@base-ui/react`, `react-day-picker`, `embla-carousel-react`, `input-otp`, `cmdk` and `react-resizable-panels`.

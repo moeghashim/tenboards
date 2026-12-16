@@ -1,6 +1,6 @@
 # tenboards
 
-> A React 19, TanStack Start and Tailwind v4 admin template with reusable shadcn/Base UI blocks, typed demo/database reads and zero-config demo mode.
+> A React 19, TanStack Start and Tailwind v4 admin template with reusable shadcn/UI SDK blocks, typed demo/database reads and zero-config demo mode.
 
 Generated from registry.json, source blocks, package scripts, adopter guidance and Agent Skills. Do not edit generated assets.
 
