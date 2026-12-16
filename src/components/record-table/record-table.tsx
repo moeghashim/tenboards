@@ -252,6 +252,11 @@ function RecordTableRoot<T>({
       if (isEmpty(va)) return 1;
       if (isEmpty(vb)) return -1;
       if (typeof va === "number" && typeof vb === "number") return (va - vb) * sign;
+      if (col.type === "date") {
+        const ta = Date.parse(String(va));
+        const tb = Date.parse(String(vb));
+        if (Number.isFinite(ta) && Number.isFinite(tb)) return (ta - tb) * sign;
+      }
       return String(va).localeCompare(String(vb), "en-US") * sign;
     });
   }, [data, allColumns, sort, filters]);
@@ -307,6 +312,9 @@ function RecordTableRoot<T>({
         c: columns.findIndex((c) => c.id === active.columnId),
       }
     : null;
+
+  // The active cell can disappear (row filtered out or removed, column hidden); keep a tab stop.
+  const activeShown = aIdx !== null && aIdx.r >= 0 && aIdx.c >= 0;
 
   const { virtual, connect } = useRowVirtualizer({
     count: rows.length,
@@ -513,7 +521,7 @@ function RecordTableRoot<T>({
                       {columns.map((col, ci) => {
                         const isActive = aIdx?.r === ri && aIdx?.c === ci;
                         const isEditing = editing?.rowId === rowId && editing.columnId === col.id;
-                        const tabbable = isActive || (!active && ri === 0 && ci === 0);
+                        const tabbable = isActive || (!activeShown && ri === 0 && ci === 0);
                         const v = col.accessor(row);
                         const status = cellStatus?.[`${rowId}:${col.id}`];
                         const rowTitle = allColumns[0]?.accessor(row);
@@ -614,10 +622,11 @@ function RecordTableRoot<T>({
                                   initial={editing.initial}
                                   kind={kindOf(col)}
                                   label={`${col.header} for ${rowTitleLabel}`}
-                                  onDone={(val, move) => {
+                                  onDone={(val, move, viaBlur) => {
                                     setEditing(null);
                                     if (val !== null) onCellCommit?.(rowId, col.id, val);
-                                    focusCell(ri, move === "right" ? ci + 1 : ci);
+                                    // A blur commit keeps the user's new focus target; Enter/Escape/Tab return to the grid.
+                                    if (!viaBlur) focusCell(ri, move === "right" ? ci + 1 : ci);
                                   }}
                                 />
                               ))}

@@ -90,7 +90,7 @@ export function TextEditor({
   initial: string;
   kind: InputKind;
   label: string;
-  onDone: (value: string | null, move?: "right") => void;
+  onDone: (value: string | null, move?: "right", viaBlur?: boolean) => void;
 }) {
   const [v, setV] = useState(initial);
   const ref = useRef<HTMLInputElement>(null);
@@ -99,12 +99,17 @@ export function TextEditor({
     const el = ref.current;
     if (!el || prefersTouch()) return;
     el.focus();
-    el.setSelectionRange(el.value.length, el.value.length);
+    // email/number inputs do not support selection ranges and throw InvalidStateError.
+    try {
+      el.setSelectionRange(el.value.length, el.value.length);
+    } catch {
+      // Caret placement is cosmetic; focus is enough.
+    }
   }, []);
-  const finish = (val: string | null, move?: "right") => {
+  const finish = (val: string | null, move?: "right", viaBlur?: boolean) => {
     if (done.current) return;
     done.current = true;
-    onDone(val, move);
+    onDone(val, move, viaBlur);
   };
   const numeric = kind === "decimal" || kind === "numeric";
   return (
@@ -134,7 +139,7 @@ export function TextEditor({
             finish(v, "right");
           }
         }}
-        onBlur={() => finish(v)}
+        onBlur={() => finish(v, undefined, true)}
       />
     </form>
   );

@@ -66,3 +66,8 @@ File names and module structure are kept aligned with upstream so future upstrea
 7. **`@ui-sdk/react` / `@ui-sdk/core` version (`0.1.0-beta.17` → `0.1.0-beta.25`):**
    - Verified all `@ui-sdk/core` (`createVirtualizer`, `createReorder`) and `@ui-sdk/react` (`checkbox`, `combobox`, `field`, `input`, `menu`, `popover`, `scroll-area`, `select`) APIs against `0.1.0-beta.25`: zero breaking TypeScript API drift.
    - Added cross-platform `Shift+F10` / `ContextMenu` keyboard trigger dispatch (`contextmenu` `MouseEvent`) in `onKeyDownCapture` because `menuContextTrigger` in `@ui-sdk/core` listens for DOM `contextmenu`, which macOS Chromium does not synthesize on `Shift+F10`.
+8. **Review fixes (`record-table.tsx`, `parts.tsx`):**
+   - Keep a tab stop on the first cell when the active cell is no longer rendered (its row was filtered out or removed, or its column hidden).
+   - Guard `setSelectionRange` in the text editor: `email` and `number` inputs throw `InvalidStateError`.
+   - A blur commit no longer moves focus back to the edited cell, so a click on another cell or control keeps its focus; Enter, Escape and Tab still return to the grid.
+   - `date` columns sort chronologically (`Date.parse`) instead of by string.
