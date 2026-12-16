@@ -305,6 +305,16 @@
       "taskStatuses": {
         "001-colour-presets": "merged"
       }
+    },
+    {
+      "id": "v0.15-record-table",
+      "status": "planned",
+      "tasks": ["001-record-table-block", "002-users", "003-products"],
+      "taskStatuses": {
+        "001-record-table-block": "planned",
+        "002-users": "planned",
+        "003-products": "planned"
+      }
     }
   ]
 }
