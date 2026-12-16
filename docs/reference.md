@@ -2,7 +2,7 @@
 
 The complete reference that previously lived in the root README: commands, previews, visual QA, data layer, authentication, deployment and per-milestone notes. Start with the [README](../README.md) for the overview; release history is in the [CHANGELOG](../CHANGELOG.md).
 
-An agent-first, MIT-licensed dashboard template built with TanStack Start, React 19, TypeScript, Tailwind CSS v4, and shadcn/ui on Base UI.
+An agent-first, MIT-licensed dashboard template built with TanStack Start, React 19, TypeScript, Tailwind CSS v4, and shadcn/ui on UI SDK (`@ui-sdk/react` + `@ui-sdk/core`).
 
 Point Codex or Claude Code at a clone and ask for a dashboard or page. Agents get an adopter guide ([AGENTS.md](../AGENTS.md)), two Agent Skills, page generators and public blocks, so the on-system path is the shortest one. `npm run check` and `npm run verify:page` fail on off-system UI: raw colors, arbitrary sizes, look-alike cards, accessibility violations and hydration errors. External agents can read [`/llms.txt`](https://tenboards.mohanadgh.workers.dev/llms.txt) and install blocks from the shadcn registry. See [Building with agents](#building-with-agents).
 
@@ -257,7 +257,7 @@ For repeatable interaction evidence, run `npm run screenshots -- --routes /dashb
 
 ### E-commerce dashboard (v0.2 / 007)
 
-E-commerce uses shared compact KPIs, a labelled USD revenue/profit chart, readable traffic-source shares, semantic inventory/payment states and wrapping order controls. The demo reporting interval is explicitly October 23, 2026 UTC; sales buckets and traffic timestamps no longer depend on server startup or browser clocks. Existing period/channel selections, filters, selection, date sorting and pagination remain local. Order action menus now open correctly with Base UI group labels; review/settings/export actions retain their existing demo behavior. `npm run screenshots -- --routes /dashboard/ecommerce --reload --interactions` verifies the order workflow and direct/refresh rendering.
+E-commerce uses shared compact KPIs, a labelled USD revenue/profit chart, readable traffic-source shares, semantic inventory/payment states and wrapping order controls. The demo reporting interval is explicitly October 23, 2026 UTC; sales buckets and traffic timestamps no longer depend on server startup or browser clocks. Existing period/channel selections, filters, selection, date sorting and pagination remain local. Order action menus open cleanly with menu group labels; review/settings/export actions retain their existing demo behavior. `npm run screenshots -- --routes /dashboard/ecommerce --reload --interactions` verifies the order workflow and direct/refresh rendering.
 
 ### Academy dashboard (v0.2 / 008)
 
@@ -303,7 +303,7 @@ Standalone Mail and its dashboard iframe use neutral panes, compact message rows
 
 ### Chat pages (v0.3 / 003)
 
-Standalone tenboards Chat and its dashboard iframe use neutral conversation/thread/contact panes, labelled unread/pinned/online states, and visible sender names beside message times. Jordan Lee replaces the current-user author fixture, and contact emails use the neutral workspace.example.com domain. Pane transitions use 200ms and respect reduced motion. Contact details use the existing sheet below 1280px so the embedded thread keeps room to read. Hidden list, thread and contact panes are inert; mobile selection/back and profile Escape restore focus to the relevant control. Existing conversation selection, composer tabs, messages and placeholder search/send/filter behavior remain local. The account menu label now sits in the required Base UI group. The Chat `--interactions` scenario checks iframe appearance, composer tabs, profile Escape and off-screen focus protection.
+Standalone tenboards Chat and its dashboard iframe use neutral conversation/thread/contact panes, labelled unread/pinned/online states, and visible sender names beside message times. Jordan Lee replaces the current-user author fixture, and contact emails use the neutral workspace.example.com domain. Pane transitions use 200ms and respect reduced motion. Contact details use the existing sheet below 1280px so the embedded thread keeps room to read. Hidden list, thread and contact panes are inert; mobile selection/back and profile Escape restore focus to the relevant control. Existing conversation selection, composer tabs, messages and placeholder search/send/filter behavior remain local. The account menu label sits in its menu group. The Chat `--interactions` scenario checks iframe appearance, composer tabs, profile Escape and off-screen focus protection.
 
 
 ### Calendar page (v0.3 / 004)

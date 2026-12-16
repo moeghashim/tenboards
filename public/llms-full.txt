@@ -1,6 +1,6 @@
 # tenboards
 
-> A React 19, TanStack Start and Tailwind v4 admin template with reusable shadcn/Base UI blocks, typed demo/database reads and zero-config demo mode.
+> A React 19, TanStack Start and Tailwind v4 admin template with reusable shadcn/UI SDK blocks, typed demo/database reads and zero-config demo mode.
 
 Generated from registry.json, source blocks, package scripts, adopter guidance and Agent Skills. Do not edit generated assets.
 
@@ -68,13 +68,15 @@ Maintaining tenboards upstream? Read dev/MAINTAINERS.md first.
 ## Stack and map
 
 Use Node 22+, npm, strict TypeScript, React 19, TanStack Start (SSR), Tailwind v4,
-shadcn/Base UI, TanStack Table v9 and Recharts. Reuse installed dependencies.
+shadcn/UI SDK (`@ui-sdk/react` + `@ui-sdk/core`), TanStack Table v9 and Recharts. Reuse installed dependencies.
 Read DESIGN.md for tokens and PRODUCT.md for product context.
 
 - `src/routes/(external)/index.tsx` + adjacent `-components/`: public homepage; `README.md` documents restoring the app redirect.
 - `src/routes/(main)/dashboard/<slug>/`: dashboard and app routes; feature code in `-components/`.
 - `src/components/blocks/`: public cards, headings, tables and chart API; `/dashboard/kit` has live examples.
-- `src/components/ui/` and `src/components/calendar/`: existing primitives; inspect wrappers, do not edit them to style a page.
+- `src/components/ui/`: generated shadcn CLI (`ui-sdk-nova`) primitives, hash-locked in `ui-sdk.lock.json` and enforced by `npm run check:ui-upstream`. Never hand-edit `src/components/ui/`; put styling customisations in `src/styles/ui-overrides.css` and behaviour/markup wrappers in `src/components/ui-ext/`.
+- `src/components/ui-ext/`: composing wrappers around generated `ui/` primitives (e.g. `FieldError`, `Calendar`); inspect and reuse before building custom wrappers.
+- `src/components/calendar/`: existing FullCalendar primitives; inspect wrappers, do not edit them to style a page.
 - `src/server/data/`: typed demo/database reads and parity registry.
 - `src/server/db/`: schema, additive migrations, canonical fixtures and seed.
 - `src/navigation/`: sidebar and shared route catalog.
@@ -99,7 +101,7 @@ Brand colour: set `brand.color` in tenboards.config.ts or run `npm run brand -- 
    Use the data skill before connecting live data; never silently fall back on DB errors.
 6. Run `npm run build`, `npm run check`, `npm run typecheck`, then
    `npm run verify:page -- /dashboard/<slug>` (optionally `--base-url http://127.0.0.1:3000`).
-   `check` includes `check:design` and `check:skills`. Fix failures and rerun affected checks.
+   `check` includes `check:design`, `check:skills` and `check:ui-upstream`. Fix failures and rerun affected checks.
 7. Inspect light/dark × desktop/mobile renders, keyboard access and empty states.
    `verify/` reports contain axe and console/hydration results; keep generated evidence out of source commits.
 
@@ -113,7 +115,7 @@ Brand colour: set `brand.color` in tenboards.config.ts or run `npm run brand -- 
   an accessible data alternative; color alone must not carry meaning.
 - SSR and first client render must match. Serialize a request clock for date-based
   data, or start live clocks after hydration. Browser APIs belong in effects or
-  guarded client code; do not add `use client`, disable SSR or suppress hydration errors.
+  guarded client code; do not add `use client` outside generated `src/components/ui/`, disable SSR or suppress hydration errors.
 - Route groups such as `(main)` add no URL segment; `route.tsx` defines layouts,
   `$param` names dynamic segments, and `-` files are excluded from route generation.
   Never hand-edit `src/routeTree.gen.ts`; use dev/build or `npm run generate-routes`.
@@ -231,7 +233,7 @@ Default control radius is 8px; shadcn aliases use 4/6/8/12/16/20/24px. Cards use
 
 The original tenboards identity uses a paired-board “10” silhouette and a Geist wordmark. In the app, the mark inherits currentColor and is decorative beside the wordmark or a named link; isolated SVG assets carry their own accessible name. Favicons use the tested white-on-blue primary pair. The SVG wordmark master is dark-on-light; use the inherited-color React wordmark in dark UI. Metadata assets and vector masters are documented in README.
 
-Use local Base UI-backed wrappers. Button variants remain default (primary), outline, secondary, ghost, destructive and link. Outline buttons and fields share the surface-filled control recipe. Secondary toolbar actions use ghost; primary uses a subtle top highlight and a darker hover. Inputs retain invalid, disabled and placeholder states. Cards use semantic card foreground/background with header/content/footer slots. Chips and navigation should share the semantic palette.
+Use local UI SDK-backed primitives (`src/components/ui/`) and composing wrappers (`src/components/ui-ext/`). Never hand-edit `src/components/ui/`; place styling customisations in `src/styles/ui-overrides.css`. Button variants remain default (primary), outline, secondary, ghost, destructive and link. Outline buttons and fields share the surface-filled control recipe. Secondary toolbar actions use ghost; primary uses a subtle top highlight and a darker hover. Inputs retain invalid, disabled and placeholder states. Cards use semantic card foreground/background with header/content/footer slots. Chips and navigation should share the semantic palette.
 
 The locked sidebar reference is [docs/design-refs/sidebar-reference.png](docs/design-refs/sidebar-reference.png), inspected for this document. The implemented shell uses its inset floating rounded panel, workspace avatar/name and collapse control, search pill with ⌘K, regular-weight primary items with outline icons, soft gray active pills, secondary collapsible sections, pinned status card, and footer actions. Expanded navigation is 18rem wide; icon-collapse is 4.5rem. The panel sits 12px from desktop viewport edges; on mobile the sheet panel itself is inset 8px from the viewport, with 40px mobile rows and 18px icons (36px rows and 16px icons on desktop), 12px active pills, and a sticky viewport-height wrapper. Home, Projects, Email and Chat precede the project disclosures and Dashboards, Pages and Misc sections; AI Assistant follows Chat. The demo card counts visited enabled concrete dashboard destinations, including project views and excluding aliases, in browser-local history; footer actions are Settings, Help, Documentation, and Feedback.
 
@@ -1200,6 +1202,10 @@ against the host from which you fetched it before passing a URL to shadcn.
   patterns. The Sales empty-state probe introduced an unused React import; remove
   temporary probes after verification and rerun typecheck. Gitignore is not a
   TypeScript exclusion.
+
+## UI SDK primitives, overlay and wrappers
+
+`src/components/ui/` is generated shadcn CLI (`ui-sdk-nova`, `@ui-sdk/react` + `@ui-sdk/core`) output, hash-locked in `ui-sdk.lock.json` and enforced by `npm run check:ui-upstream`. Never hand-edit or fork files in `src/components/ui/`. Inspect `src/components/ui-ext/` wrappers (`FieldError`, `Calendar`) and `src/styles/ui-overrides.css` data-slot hooks before building custom controls; place any new styling override in `src/styles/ui-overrides.css` (tokens only) and any markup/behaviour wrapper in `src/components/ui-ext/`.
 
 ## Controls and filter rows
 

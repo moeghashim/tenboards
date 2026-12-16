@@ -49,7 +49,7 @@ const stack = [
   "React 19",
   "TypeScript (strict)",
   "Tailwind CSS v4",
-  "shadcn/ui on Base UI",
+  "shadcn/ui on UI SDK",
   "TanStack Table",
   "Recharts",
   "Drizzle + Postgres",

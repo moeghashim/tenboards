@@ -109,7 +109,7 @@ Generators, blocks and Agent Skills do not depend on the homepage.
 
 - [Reference](docs/reference.md): commands, previews, visual QA, data layer, auth and per-milestone notes
 - [Design guardrails](docs/design-guardrails.md) · [Data layer](docs/data-layer.md) · [Auth](docs/auth.md) · [Assistant](docs/assistant.md) · [Deploy](docs/deploy.md)
-- [Changelog](CHANGELOG.md) and [releases](https://github.com/moeghashim/tenboards/releases). v0.1–v0.12 are released; v0.9.0 is the agent-first release, v0.9.1 adds the project homepage, v0.10.0 adds generative dashboards in the AI Assistant, v0.10.1 unifies form controls and filters, v0.11.0 adds a one-command brand colour, and v0.12.0 upgrades the experience with a keyboard-driven shell, richer metrics and charts, a mobile layout and loading, empty and motion states; v0.12.1 fixes the dark-mode date picker icon and native select chevron alignment.
+- [Changelog](CHANGELOG.md) and [releases](https://github.com/moeghashim/tenboards/releases). v0.1–v0.12 are released and v0.13 migrates all primitives to UI SDK (`@ui-sdk/react` + `@ui-sdk/core`) with hash-locked `ui/` output (`ui-sdk.lock.json`) and mechanical `npm run ui:sync` updates; v0.9.0 is the agent-first release, v0.9.1 adds the project homepage, v0.10.0 adds generative dashboards in the AI Assistant, v0.10.1 unifies form controls and filters, v0.11.0 adds a one-command brand colour, and v0.12.0 upgrades the experience with a keyboard-driven shell, richer metrics and charts, a mobile layout and loading, empty and motion states; v0.12.1 fixes the dark-mode date picker icon and native select chevron alignment.
 
 ## Contributing
 
