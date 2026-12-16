@@ -1,6 +1,6 @@
 # v0.14 — Bold colour presets
 
-Status: **in progress**. Contract: PLAN.md Decisions log, "v0.14 bold colour presets" (2026-12-16).
+Status: **done — merged as #106 and released as [v0.14.0](https://github.com/moeghashim/tenboards/releases/tag/v0.14.0)**. Contract: PLAN.md Decisions log, "v0.14 bold colour presets" (2026-12-16).
 
 Goal: the app looks **crisp and light with one bold brand colour and rich chart colours**. Layout, spacing, radius, components and fonts (Geist / Geist Mono) stay exactly as they are; only colour tokens change.
 

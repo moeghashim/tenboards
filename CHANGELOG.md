@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## v0.14.0 — Bold colour presets (2026-12-16)
+
+Release: [v0.14.0](https://github.com/moeghashim/tenboards/releases/tag/v0.14.0). Merged as #106. Colour only: layout, spacing and fonts are unchanged (no `[data-slot]` box moved >1px on any catalog route). All 300 theme contrast checks pass.
 
 ### Changed (v0.14 — Task 001: bold colour presets and chart palettes)
 
