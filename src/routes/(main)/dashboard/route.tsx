@@ -33,12 +33,17 @@ export const Route = createFileRoute("/(main)/dashboard")({
   loader: async ({ context }) => {
     if (!context.app) return null;
     const { auth } = context.app;
-    const layout = await getDashboardLayout();
+    const authenticated = auth.mode === "auth" && auth.user !== null;
+    const [layout, accounts, navigation] = await Promise.all([
+      getDashboardLayout(),
+      authenticated ? Promise.resolve(null) : getAccounts(),
+      loadProjectNavigation(),
+    ]);
     const identity =
       auth.mode === "auth" && auth.user
         ? { mode: "auth" as const, user: auth.user }
-        : { mode: "demo" as const, accounts: await getAccounts() };
-    return { ...layout, identity, navigation: await loadProjectNavigation() };
+        : { mode: "demo" as const, accounts: accounts ?? [] };
+    return { ...layout, identity, navigation };
   },
   component: DashboardLayout,
 });

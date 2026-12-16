@@ -31,10 +31,11 @@ async function project(repository: ProjectRepository, input: z.input<typeof proj
     today = requestDate(renderedAt),
     row = await repository.project(projectId);
   if (!row) return null;
+  const [members, metrics] = await Promise.all([repository.members(projectId), repository.metrics(projectId, today)]);
   return {
     ...sampleProject(row, today),
-    members: await repository.members(projectId),
-    metrics: await repository.metrics(projectId, today),
+    members,
+    metrics,
     sampleDate: today,
   };
 }
@@ -49,13 +50,20 @@ async function projects(repository: ProjectRepository, input: z.input<typeof pro
           (!q.status || p.status === q.status) &&
           (!q.query || `${p.name} ${p.description}`.toLowerCase().includes(q.query.toLowerCase())),
       )
-      .map(async (p) => ({
-        ...sampleProject(p, today),
-        members: await repository.members(p.id),
-        metrics: await repository.metrics(p.id, today),
-        sampleDate: today,
-      })),
+      .map(async (p) => {
+        const [members, metrics] = await Promise.all([repository.members(p.id), repository.metrics(p.id, today)]);
+        return {
+          ...sampleProject(p, today),
+          members,
+          metrics,
+          sampleDate: today,
+        };
+      }),
   );
+}
+async function projectNavigation(repository: ProjectRepository) {
+  const rows = await repository.projects();
+  return rows.map(({ id, name, status, favorite }) => ({ id, name, status, favorite }));
 }
 async function tasks(repository: ProjectRepository, input: TaskInput) {
   const q = taskInput.parse(input);
@@ -135,6 +143,12 @@ export async function readProjects(input: z.input<typeof projectsInput> = {}) {
   return readSource(
     () => demoProjects(input),
     () => dbProjects(input),
+  );
+}
+export async function readProjectNavigation() {
+  return readSource(
+    () => projectNavigation(demoRepository),
+    () => projectNavigation(dbRepository),
   );
 }
 export async function readProject(input: z.input<typeof projectInput>) {

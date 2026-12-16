@@ -18,16 +18,19 @@ export async function demoDefault(input: Input): Promise<DefaultData> {
 }
 export async function dbDefault(input: Input): Promise<DefaultData> {
   const { renderedAt } = inputSchema.parse(input);
-  const { getDatabase } = await import("../db/client.server.ts");
-  const s = await import("../db/core-entity-schema.ts");
+  const [{ getDatabase }, s] = await Promise.all([
+    import("../db/client.server.ts"),
+    import("../db/core-entity-schema.ts"),
+  ]);
   const db = getDatabase();
-  const metrics = await loadMetricCollections("core-default");
-  const recordsCustomers = (
-    await db
+  const [metrics, rawCustomers] = await Promise.all([
+    loadMetricCollections("core-default"),
+    db
       .select()
       .from(s.defaultCurrentRecordsCustomers)
-      .orderBy(asc(s.defaultCurrentRecordsCustomers.position), asc(s.defaultCurrentRecordsCustomers.recordKey))
-  ).map((row) => ({
+      .orderBy(asc(s.defaultCurrentRecordsCustomers.position), asc(s.defaultCurrentRecordsCustomers.recordKey)),
+  ]);
+  const recordsCustomers = rawCustomers.map((row) => ({
     id: row.id,
     name: row.name,
     email: row.email,

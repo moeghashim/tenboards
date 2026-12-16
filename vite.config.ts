@@ -15,6 +15,28 @@ const config = defineConfig(({ command }) => {
     // Isolated preview builds cannot load local dotenv files or root deploy bindings.
     envDir: process.env.TENBOARDS_PREVIEW_BUILD === "1" ? ".wrangler/preview-empty-env" : undefined,
     resolve: { tsconfigPaths: true },
+    environments: {
+      client: {
+        build: {
+          rolldownOptions: {
+            output: {
+              codeSplitting: {
+                groups: [
+                  { name: "vendor-icons", test: /node_modules\/lucide-react\// },
+                  { name: "vendor-date", test: /node_modules\/date-fns\// },
+                  { name: "vendor-ui-sdk", test: /node_modules\/@ui-sdk\// },
+                  {
+                    name: "vendor-router",
+                    test: /node_modules\/@tanstack\/(react-router|router-core|react-start|start-client-core|history|react-store|store)\//,
+                  },
+                  { name: "vendor-zod", test: /node_modules\/zod\// },
+                ],
+              },
+            },
+          },
+        },
+      },
+    },
     plugins: [
       devtools({
         injectSource: {

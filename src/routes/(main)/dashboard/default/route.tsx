@@ -11,11 +11,13 @@ import { SubscriberOverview } from "./-components/subscriber-overview";
 const loadData = createServerFn({ method: "GET" }).handler(async () => {
   const { requireSession } = await import("@/lib/auth/session.server");
   await requireSession();
-  const { requestReference } = await import("@/server/request-reference.server");
-  const { readDefault } = await import("@/server/data/default");
-  const { metricHistory } = await import("@/server/db/fixtures/metric-history.server");
+  const [{ requestReference }, { readDefault }, { metricHistory }] = await Promise.all([
+    import("@/server/request-reference.server"),
+    import("@/server/data/default"),
+    import("@/server/db/fixtures/metric-history.server"),
+  ]);
   const renderedAt = requestReference();
-  const data = await readDefault({ renderedAt: renderedAt });
+  const data = await readDefault({ renderedAt });
   const history = metricHistory(renderedAt, [0, 1, 2, 3]);
   const shares = history.length ? data.projection.performance.map((_, i) => 0.4 + 0.08 * Math.sin(i / 7)) : [];
   return { ...data, renderedAt, history, shares };
