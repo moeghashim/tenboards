@@ -1,6 +1,6 @@
 # 002 — Switch to UI SDK and migrate call sites
 
-Status: in review. Branch: `feat/v0.13/002-ui-sdk-switch`. Base: `feat/v0.13/001-overlay-sync`.
+Status: merged (#98). Branch: `feat/v0.13/002-ui-sdk-switch`. Base: `feat/v0.13/001-overlay-sync`.
 
 Read first: the README in this folder, `spike.md` from 001, the UI SDK docs (https://ui-sdk.dev/docs) and the repo's `skills/` and `AGENTS.md` (https://github.com/vercel-labs/ui).
 

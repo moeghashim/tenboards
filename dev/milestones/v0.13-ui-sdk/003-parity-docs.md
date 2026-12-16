@@ -1,6 +1,6 @@
 # 003 — Parity sweep, docs, skills, registry, generators
 
-Status: in review. Branch: `feat/v0.13/003-parity-docs`. Base: `feat/v0.13/002-ui-sdk-switch`.
+Status: merged (#99). Branch: `feat/v0.13/003-parity-docs`. Base: `feat/v0.13/002-ui-sdk-switch`.
 
 ## Work
 

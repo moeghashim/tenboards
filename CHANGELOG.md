@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## v0.13.0 — UI SDK migration (2026-12-16)
+
+Release: [v0.13.0](https://github.com/moeghashim/tenboards/releases/tag/v0.13.0). Merged as #97–#99. Primitives now run on [UI SDK](https://github.com/vercel-labs/ui) (`@ui-sdk/react` / `@ui-sdk/core` 0.1.0-beta.25); `src/components/ui/` is generated, hash-locked output, so upstream updates sync with `npm run ui:sync`. No visual redesign: production pixel diff against v0.12.1 is at most 0.44% per route.
 
 ### Documentation & adopter impact (v0.13 — Task 003: parity sweep, docs, skills, registry)
 

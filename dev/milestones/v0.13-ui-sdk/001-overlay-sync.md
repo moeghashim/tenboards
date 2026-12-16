@@ -1,6 +1,6 @@
 # 001 — Overlay and sync tooling (still on Base UI)
 
-Status: in review. Branch: `feat/v0.13/001-overlay-sync`. Base: main.
+Status: merged (#97). Branch: `feat/v0.13/001-overlay-sync`. Base: main.
 
 Read first:
 - the README in this folder;

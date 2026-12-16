@@ -281,12 +281,12 @@
     },
     {
       "id": "v0.13-ui-sdk",
-      "status": "in_progress",
+      "status": "done",
       "tasks": ["001-overlay-sync", "002-ui-sdk-switch", "003-parity-docs"],
       "taskStatuses": {
-        "001-overlay-sync": "in_review",
-        "002-ui-sdk-switch": "in_review",
-        "003-parity-docs": "in_review"
+        "001-overlay-sync": "merged",
+        "002-ui-sdk-switch": "merged",
+        "003-parity-docs": "merged"
       }
     }
   ]

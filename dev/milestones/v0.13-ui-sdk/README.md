@@ -1,6 +1,6 @@
 # v0.13 — UI SDK migration
 
-Status: **in review**. Contract: PLAN.md Decisions log, "v0.13 UI SDK migration" (2026-12-16).
+Status: **done — merged as #97–#99 and released as [v0.13.0](https://github.com/moeghashim/tenboards/releases/tag/v0.13.0)**. Contract: PLAN.md Decisions log, "v0.13 UI SDK migration" (2026-12-16).
 
 Goal: move every tenboards primitive from Base UI to [UI SDK](https://github.com/vercel-labs/ui) (`@ui-sdk/react` + `@ui-sdk/core`, maintained by shadcn) so that **pulling a new UI SDK release is a mechanical, reviewable sync, never a merge of hand edits**. UI SDK is in beta and ships often, so upstream fidelity is the main requirement. Feature parity comes second, and there is no redesign.
 
