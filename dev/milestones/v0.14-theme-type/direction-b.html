@@ -1,0 +1,1024 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>tenboards v0.14 — Direction B: Signal</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/space-grotesk@5.2.5/index.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/ibm-plex-sans@5.2.5/index.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5.2.5/400.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5.2.5/500.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist@5.2.5/index.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist-mono@5.2.5/index.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/jetbrains-mono@5.2.5/index.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px 24px 36px;
+      background: #0e1014;
+      color: #f3f5f8;
+      font-family: 'IBM Plex Sans Variable', 'IBM Plex Sans', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .deck-header {
+      max-width: 1400px;
+      margin: 0 auto 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      border-bottom: 1px solid #262a34;
+      padding-bottom: 14px;
+    }
+    .deck-kicker {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #9ba5b8;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .rec-pill {
+      background: #1e3a8a;
+      color: #dbeafe;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 10px;
+    }
+    .deck-header h1 {
+      margin: 0;
+      font-family: 'Space Grotesk Variable', 'Space Grotesk', system-ui, sans-serif;
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+    }
+    .deck-header p { margin: 4px 0 0; font-size: 13px; color: #a7b0c0; }
+    .deck-meta {
+      text-align: right;
+      font-size: 12px;
+      color: #9ba5b8;
+      font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    }
+
+    /* Preset Preview Strip */
+    .preset-strip {
+      max-width: 1400px;
+      margin: 0 auto 18px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .preset-chip {
+      text-align: left;
+      background: #161920;
+      border: 1px solid #282d38;
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: #f3f5f8;
+      cursor: pointer;
+      transition: border-color 140ms ease, background 140ms ease;
+    }
+    .preset-chip:hover { border-color: #4b5568; background: #1c2029; }
+    .preset-chip.is-active { border-color: #7da2ff; background: #1a2130; box-shadow: 0 0 0 1px #7da2ff; }
+    .chip-top { display: flex; justify-content: space-between; align-items: center; font-size: 13px; margin-bottom: 2px; }
+    .house-tag { font-size: 10px; padding: 1px 6px; border-radius: 999px; background: #262c3a; color: #c5cee0; font-weight: 500; }
+    .chip-note { font-size: 12px; color: #9da6b8; margin-bottom: 4px; }
+    .chip-font { font-size: 11px; color: #7e889b; margin-bottom: 8px; }
+    .swatches { display: flex; gap: 4px; }
+    .swatches i { display: block; height: 12px; flex: 1; border-radius: 3px; border: 1px solid rgba(255,255,255,0.14); }
+
+    /* Light + Dark Pair Grid */
+    .comp-section { max-width: 1400px; margin: 0 auto 24px; }
+    .section-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 22px 0 10px;
+      padding-top: 14px;
+      border-top: 1px solid #262a34;
+    }
+    .section-bar h2 { margin: 0; font-size: 16px; font-weight: 600; font-family: 'Space Grotesk Variable', 'Space Grotesk', system-ui, sans-serif; }
+    .section-bar p { margin: 2px 0 0; font-size: 12px; color: #9da6b8; }
+    .badge-pill { font-size: 11px; padding: 3px 9px; border-radius: 999px; background: #1c2430; border: 1px solid #303a4b; color: #cbd5e1; font-family: 'IBM Plex Mono', ui-monospace, monospace; }
+
+    .pair-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    /* Individual Dashboard Frame */
+    .frame {
+      background: var(--bg);
+      color: var(--text);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      line-height: 18px;
+      font-variant-numeric: tabular-nums;
+      position: relative;
+    }
+    .frame ::selection { background: var(--selection-bg); color: var(--selection-fg); }
+    .frame-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      background: var(--surface-raised);
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text);
+    }
+    .frame-badge .dot { width: 8px; height: 8px; border-radius: 999px; background: var(--primary); }
+    .frame-badge .mono-meta { margin-left: auto; font-size: 11px; color: var(--text-muted); font-family: var(--font-mono); }
+
+    .app-shell {
+      display: grid;
+      grid-template-columns: 164px minmax(0, 1fr);
+      gap: 10px;
+      padding: 10px;
+      min-height: 620px;
+    }
+
+    /* Locked Floating Rounded Sidebar */
+    .sidebar {
+      background: var(--sidebar);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--elevation-low);
+      padding: 10px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .sb-top { display: flex; align-items: center; justify-content: space-between; padding: 2px 4px; }
+    .sb-brand { display: flex; align-items: center; gap: 6px; font-weight: 600; font-size: 13px; font-family: var(--font-display); }
+    .brand-mark {
+      display: inline-grid; place-items: center;
+      width: 22px; height: 22px; border-radius: 6px;
+      background: var(--primary); color: var(--primary-foreground);
+      font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+    }
+    .sb-collapse { color: var(--text-muted); font-size: 13px; }
+    .sb-search {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 28px; padding: 0 8px;
+      border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text-muted); font-size: 12px;
+    }
+    .kbd {
+      font-family: var(--font-mono); font-size: 11px;
+      padding: 1px 5px; border-radius: 5px;
+      background: var(--surface-raised); color: var(--text-muted);
+    }
+    .sb-nav { display: flex; flex-direction: column; gap: 2px; flex: 1; }
+    .sb-group {
+      margin-top: 8px; padding: 2px 8px;
+      font-size: 12px; font-weight: 500; color: var(--text-muted);
+      letter-spacing: 0.06em;
+    }
+    .sb-item {
+      display: flex; align-items: center; gap: 7px;
+      height: 28px; padding: 0 8px; border-radius: 10px;
+      font-size: 13px; color: var(--text-muted);
+    }
+    .sb-item.active {
+      background: var(--sidebar-accent); color: var(--text); font-weight: 500;
+    }
+    .sb-item .ico { width: 14px; text-align: center; font-size: 12px; opacity: 0.85; }
+    .sb-dot { width: 7px; height: 7px; border-radius: 999px; display: inline-block; margin: 0 3px; }
+    .sb-bottom { display: flex; flex-direction: column; gap: 8px; }
+    .sb-demo-card {
+      padding: 8px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface);
+    }
+    .sb-demo-title { font-size: 12px; font-weight: 600; color: var(--text); }
+    .sb-demo-sub { font-size: 12px; color: var(--text-muted); margin: 1px 0 6px; }
+    .sb-progress { height: 4px; border-radius: 999px; background: var(--surface-raised); overflow: hidden; }
+    .sb-progress span { display: block; height: 100%; background: var(--primary); border-radius: inherit; }
+    .sb-footer {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 2px 4px; font-size: 12px; color: var(--text-muted);
+    }
+
+    /* Main Column */
+    .main { display: flex; flex-direction: column; min-width: 0; position: relative; }
+    .topbar {
+      height: 36px; display: flex; align-items: center; justify-content: space-between;
+      padding: 0 4px 6px; font-size: 12px;
+    }
+    .crumbs { display: flex; align-items: center; gap: 5px; }
+    .top-actions { display: flex; align-items: center; gap: 6px; }
+    .icon-btn {
+      width: 24px; height: 24px; display: inline-grid; place-items: center;
+      border-radius: 6px; color: var(--text-muted); border: 1px solid transparent;
+    }
+    .avatar {
+      width: 24px; height: 24px; border-radius: 999px; display: inline-grid; place-items: center;
+      background: var(--surface-raised); border: 1px solid var(--border);
+      font-size: 12px; font-weight: 600; color: var(--text);
+    }
+
+    .page-body { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+    .page-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 8px; }
+    .page-title {
+      margin: 0; font-family: var(--font-display);
+      font-size: 21px; line-height: 26px; font-weight: 600;
+      letter-spacing: -0.03em; color: var(--text);
+    }
+    .page-title.serif-title { font-size: 24px; font-weight: 500; }
+    .page-sub { margin: 2px 0 0; font-size: 12px; color: var(--text-muted); }
+
+    .btn-row { display: flex; gap: 5px; align-items: center; }
+    .btn {
+      height: 28px; padding: 0 9px; border-radius: 6px;
+      font-family: var(--font-sans); font-size: 12px; font-weight: 500;
+      border: 1px solid transparent; cursor: pointer; display: inline-flex; align-items: center;
+      white-space: nowrap;
+    }
+    .btn.ghost { background: transparent; color: var(--text-muted); }
+    .btn.outline { background: var(--surface); color: var(--text); border-color: var(--border-strong); box-shadow: var(--elevation-low); }
+    .btn.primary { background: var(--primary); color: var(--primary-foreground); box-shadow: var(--elevation-low); }
+    .btn.sm { padding: 0 8px; }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: var(--elevation-low);
+      padding: 10px 12px;
+      min-width: 0;
+    }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    .kpi-top { display: flex; justify-content: space-between; align-items: center; gap: 4px; }
+    .kpi-label {
+      font-size: 12px; color: var(--text-muted); font-weight: 500;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .spark { width: 32px; height: 12px; flex: none; }
+    .kpi-val {
+      font-size: 17px; line-height: 22px; font-weight: 600;
+      letter-spacing: -0.025em; margin: 4px 0 5px; color: var(--text);
+    }
+    .kpi-foot { display: flex; align-items: center; gap: 5px; font-size: 12px; white-space: nowrap; }
+
+    /* Semantic Pills */
+    .pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 1px 6px; border-radius: 999px; font-size: 12px; font-weight: 500;
+      line-height: 16px; white-space: nowrap;
+    }
+    .pill.success { background: var(--success-surface); color: var(--success); }
+    .pill.warning { background: var(--warning-surface); color: var(--warning); }
+    .pill.danger { background: var(--danger-surface); color: var(--danger); }
+    .pill.info { background: var(--info-surface); color: var(--info); }
+
+    /* Charts Row */
+    .charts-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 8px; }
+    .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; margin-bottom: 6px; }
+    .card-title { font-size: 14px; font-weight: 600; color: var(--text); letter-spacing: -0.015em; }
+    .card-sub { font-size: 12px; color: var(--text-muted); }
+    .seg {
+      display: inline-flex; background: var(--surface-raised); padding: 2px; border-radius: 7px; font-size: 12px; color: var(--text-muted);
+    }
+    .seg span { padding: 1px 6px; border-radius: 5px; }
+    .seg .seg-on { background: var(--surface); color: var(--text); font-weight: 500; box-shadow: var(--elevation-low); }
+
+    .legend-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 4px; font-size: 12px; color: var(--text-muted); }
+    .leg { display: inline-flex; align-items: center; gap: 4px; }
+    .leg-line { display: inline-block; width: 12px; height: 2px; border-radius: 1px; }
+    .leg-line.dashed { height: 0; border-top: 2px dashed; background: transparent; }
+    .leg-line.dotted { height: 0; border-top: 2px dotted; background: transparent; }
+    .leg-line.dashdot { height: 0; border-top: 2px dashed; background: transparent; }
+
+    .chart-wrap { position: relative; }
+    .line-svg { width: 100%; height: auto; display: block; }
+    .tooltip-float {
+      position: absolute; top: 4px; left: 36px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 8px; padding: 4px 7px; box-shadow: var(--elevation-overlay);
+      font-size: 11.5px; line-height: 15px;
+    }
+    .tt-head { font-weight: 600; color: var(--text); margin-bottom: 2px; }
+    .tt-row { display: flex; align-items: center; gap: 5px; color: var(--text-muted); }
+    .tt-row i { width: 6px; height: 6px; border-radius: 999px; display: inline-block; }
+    .tt-row strong { margin-left: auto; color: var(--text); }
+
+    .donut-body { display: flex; align-items: center; gap: 10px; margin-top: 4px; }
+    .donut-svg { width: 88px; height: 88px; flex: none; }
+    .ramp-stack { flex: 1; display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+    .ramp-lbl { font-size: 12px; color: var(--text-muted); font-weight: 500; }
+    .ramp-bar { display: flex; height: 12px; border-radius: 5px; overflow: hidden; border: 1px solid var(--border); }
+    .ramp-bar span { flex: 1; }
+
+    /* Filter Row + Focused Control */
+    .table-card { padding: 10px 12px 8px; }
+    .filter-row { display: flex; flex-wrap: nowrap; gap: 5px; align-items: center; margin-bottom: 8px; }
+    .ctrl {
+      height: 28px; padding: 0 7px; border-radius: 6px;
+      border: 1px solid var(--border-strong); background: var(--surface);
+      color: var(--text); font-size: 12px; display: inline-flex; align-items: center; gap: 5px;
+      white-space: nowrap;
+    }
+    .ctrl.input-focused {
+      flex: 1; min-width: 72px;
+      border-color: var(--ring);
+      outline: 1px solid var(--ring);
+      outline-offset: 0;
+      box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring) 22%, transparent);
+    }
+    .caret { display: inline-block; width: 1.5px; height: 13px; background: var(--action-accent); }
+    .ctrl.filter-active {
+      background: color-mix(in oklch, var(--action-accent) 9%, var(--surface));
+      border-color: var(--action-accent);
+      color: var(--action-accent);
+      padding-right: 0;
+    }
+    .filter-clear {
+      display: inline-grid; place-items: center;
+      width: 24px; height: 100%; border-left: 1px solid var(--action-accent);
+      font-weight: 600;
+    }
+    .chev { color: var(--text-muted); margin-left: 2px; }
+
+    /* Data Table */
+    .data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .data-table th {
+      text-align: left; font-size: 12px; font-weight: 500; color: var(--text-muted);
+      text-transform: uppercase; letter-spacing: 0.06em;
+      padding: 5px 6px; border-bottom: 1px solid var(--border);
+    }
+    .data-table td { padding: 6px; border-bottom: 1px solid var(--border); color: var(--text); }
+    .data-table tr:last-child td { border-bottom: 0; }
+    .data-table .num { text-align: right; }
+    .pos { color: var(--success); font-weight: 500; }
+    .neg { color: var(--danger); font-weight: 500; }
+
+    /* Toast */
+    .toast {
+      display: flex; align-items: center; gap: 8px;
+      padding: 7px 10px; border-radius: 10px;
+      background: var(--surface); border: 1px solid var(--border);
+      box-shadow: var(--elevation-overlay); font-size: 12px;
+    }
+    .toast-dot { width: 8px; height: 8px; border-radius: 999px; background: var(--success); flex: none; }
+    .toast-msg { flex: 1; color: var(--text); }
+    .toast-msg code { font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); }
+    .toast-act { color: var(--action-accent); font-weight: 600; }
+
+    .muted { color: var(--text-muted); }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body>
+  <header class="deck-header">
+    <div>
+      <div class="deck-kicker">
+        <span>tenboards v0.14 Design Exploration</span>
+        <span>·</span>
+        <span>Direction B</span>
+        
+      </div>
+      <h1>Signal</h1>
+      <p>Swiss Telemetry & Precision Instrument — cool optical ice, electric indigo, high-velocity scanning</p>
+    </div>
+    <div class="deck-meta">
+      4 presets · OKLCH · WCAG AA<br/>
+      Space Grotesk + IBM Plex Sans + IBM Plex Mono
+    </div>
+  </header>
+
+  <div class="preset-strip" role="tablist" aria-label="Theme presets">
+    
+      <button class="preset-chip is-active" data-select-preset="signal" type="button">
+        <div class="chip-top">
+          <strong>Signal (Default)</strong>
+          
+        </div>
+        <div class="chip-note">Optical ice & electric indigo</div>
+        <div class="chip-font">Swiss Telemetry (Space Grotesk + Plex)</div>
+        <div class="swatches">
+          <i style="background:oklch(0.972 0.006 252)"></i><i style="background:oklch(0.455 0.215 268)"></i><i style="background:oklch(0.132 0.014 260)"></i><i style="background:oklch(0.535 0.215 268)"></i><i style="background:oklch(0.755 0.124 266)"></i><i style="background:oklch(0.790 0.125 202)"></i><i style="background:oklch(0.815 0.143 68)"></i><i style="background:oklch(0.755 0.165 348)"></i><i style="background:oklch(0.795 0.145 156)"></i><i style="background:oklch(0.770 0.141 302)"></i>
+        </div>
+      </button>
+      <button class="preset-chip " data-select-preset="tenchefs" type="button">
+        <div class="chip-top">
+          <strong>Tenchefs</strong>
+          <span class="house-tag">House preset</span>
+        </div>
+        <div class="chip-note">True-neutral obsidian & warm amber signal</div>
+        <div class="chip-font">Geist System (Geist + Geist Mono)</div>
+        <div class="swatches">
+          <i style="background:oklch(0.985 0.000 0)"></i><i style="background:oklch(0.495 0.110 66)"></i><i style="background:oklch(0.145 0.000 0)"></i><i style="background:oklch(0.790 0.165 74)"></i><i style="background:oklch(0.790 0.145 64)"></i><i style="background:oklch(0.785 0.117 245)"></i><i style="background:oklch(0.825 0.135 156)"></i><i style="background:oklch(0.745 0.162 6)"></i><i style="background:oklch(0.785 0.131 302)"></i><i style="background:oklch(0.780 0.115 200)"></i>
+        </div>
+      </button>
+      <button class="preset-chip " data-select-preset="tensquads" type="button">
+        <div class="chip-top">
+          <strong>Tensquads</strong>
+          <span class="house-tag">House preset</span>
+        </div>
+        <div class="chip-note">Monochrome ink-first & purple data</div>
+        <div class="chip-font">Plex Instrument (IBM Plex + JetBrains)</div>
+        <div class="swatches">
+          <i style="background:oklch(0.964 0.000 0)"></i><i style="background:oklch(0.205 0.000 0)"></i><i style="background:oklch(0.198 0.000 0)"></i><i style="background:oklch(0.964 0.000 0)"></i><i style="background:oklch(0.760 0.134 292)"></i><i style="background:oklch(0.775 0.119 250)"></i><i style="background:oklch(0.800 0.150 152)"></i><i style="background:oklch(0.795 0.130 50)"></i><i style="background:oklch(0.775 0.154 352)"></i><i style="background:oklch(0.795 0.115 204)"></i>
+        </div>
+      </button>
+      <button class="preset-chip " data-select-preset="nordic" type="button">
+        <div class="chip-top">
+          <strong>Nordic</strong>
+          
+        </div>
+        <div class="chip-note">Glacier mist & arctic teal</div>
+        <div class="chip-font">Swiss Telemetry (Space Grotesk + Plex)</div>
+        <div class="swatches">
+          <i style="background:oklch(0.972 0.008 218)"></i><i style="background:oklch(0.445 0.078 214)"></i><i style="background:oklch(0.142 0.018 228)"></i><i style="background:oklch(0.765 0.125 208)"></i><i style="background:oklch(0.790 0.125 206)"></i><i style="background:oklch(0.805 0.135 66)"></i><i style="background:oklch(0.755 0.126 276)"></i><i style="background:oklch(0.795 0.135 158)"></i><i style="background:oklch(0.750 0.151 18)"></i><i style="background:oklch(0.765 0.140 322)"></i>
+        </div>
+      </button>
+  </div>
+
+  <section class="comp-section">
+    <div class="pair-grid" id="primary-pair">
+      
+  <div class="frame light" data-preset-frame="signal" data-mode="light" style="--bg:oklch(0.972 0.006 252);--surface:oklch(0.998 0.000 252);--surface-raised:oklch(0.942 0.010 252);--sidebar:oklch(0.990 0.004 252);--sidebar-accent:oklch(0.930 0.014 254);--text:oklch(0.185 0.016 258);--text-muted:oklch(0.455 0.018 256);--border:oklch(0.880 0.012 252);--border-strong:oklch(0.545 0.018 256);--primary:oklch(0.455 0.215 268);--primary-foreground:oklch(0.995 0.002 252);--action-accent:oklch(0.445 0.215 268);--ring:oklch(0.485 0.215 268);--success:oklch(0.445 0.107 156);--success-surface:oklch(0.955 0.028 156);--warning:oklch(0.485 0.105 70);--warning-surface:oklch(0.964 0.034 82);--danger:oklch(0.495 0.195 22);--danger-surface:oklch(0.958 0.020 22);--info:oklch(0.465 0.110 242);--info-surface:oklch(0.954 0.024 242);--chart-1:oklch(0.475 0.210 268);--chart-2:oklch(0.510 0.086 200);--chart-3:oklch(0.555 0.142 52);--chart-4:oklch(0.510 0.185 348);--chart-5:oklch(0.490 0.123 154);--chart-6:oklch(0.495 0.165 304);--shadow-color:oklch(0.200 0.009 252);--selection-bg:oklch(0.455 0.215 268);--selection-fg:oklch(0.995 0.002 252);--chart-seq-1:oklch(0.940 0.028 268);--chart-seq-2:oklch(0.840 0.078 268);--chart-seq-3:oklch(0.710 0.150 268);--chart-seq-4:oklch(0.580 0.193 268);--chart-seq-5:oklch(0.450 0.210 268);--chart-div-1:oklch(0.500 0.175 22);--chart-div-2:oklch(0.745 0.095 28);--chart-div-3:oklch(0.920 0.008 80);--chart-div-4:oklch(0.745 0.085 162);--chart-div-5:oklch(0.465 0.101 162);--elevation-low:0 1px 2px color-mix(in oklch, oklch(0.200 0.009 252) 7%, transparent), 0 2px 5px color-mix(in oklch, oklch(0.200 0.009 252) 4%, transparent);--elevation-overlay:0 6px 16px -4px color-mix(in oklch, oklch(0.200 0.009 252) 12%, transparent), 0 14px 32px -8px color-mix(in oklch, oklch(0.200 0.009 252) 9%, transparent);--font-display:'Space Grotesk Variable', sans-serif;--font-sans:'IBM Plex Sans Variable', sans-serif;--font-mono:'IBM Plex Mono', monospace">
+    <div class="frame-badge">
+      <span class="dot"></span>
+      <span>Signal (Default) · Light Mode</span>
+      <span class="mono-meta">Swiss Telemetry (Space Grotesk + Plex)</span>
+    </div>
+    <div class="app-shell">
+      <!-- Locked Floating Rounded Sidebar (docs/design-refs/sidebar-reference.png) -->
+      <aside class="sidebar">
+        <div class="sb-top">
+          <div class="sb-brand">
+            <span class="brand-mark">10</span>
+            <span class="brand-name">tenboards</span>
+          </div>
+          <span class="sb-collapse" aria-hidden="true">◧</span>
+        </div>
+        <div class="sb-search">
+          <span class="sb-search-txt">Search…</span>
+          <kbd class="kbd">⌘K</kbd>
+        </div>
+        <nav class="sb-nav">
+          <div class="sb-item"><span class="ico">⌂</span> Home</div>
+          <div class="sb-item"><span class="ico">◫</span> Projects</div>
+          <div class="sb-item"><span class="ico">✉</span> Email</div>
+          <div class="sb-item"><span class="ico">✦</span> AI Assistant</div>
+          <div class="sb-group">Dashboards ▾</div>
+          <div class="sb-item active"><span class="ico">▦</span> Default</div>
+          <div class="sb-item"><span class="ico">◔</span> Finance</div>
+          <div class="sb-item"><span class="ico">↗</span> Analytics</div>
+          <div class="sb-group">Projects ▾</div>
+          <div class="sb-item"><span class="sb-dot" style="background:var(--chart-1)"></span> Operations</div>
+          <div class="sb-item"><span class="sb-dot" style="background:var(--chart-3)"></span> Q4 Launch</div>
+        </nav>
+        <div class="sb-bottom">
+          <div class="sb-demo-card">
+            <div class="sb-demo-title">Demo mode</div>
+            <div class="sb-demo-sub">6 of 36 pages explored</div>
+            <div class="sb-progress"><span style="width:38%"></span></div>
+          </div>
+          <div class="sb-footer">
+            <span>⚙ Settings</span>
+            <span class="sb-footer-icons">? &nbsp; ▤ &nbsp; 💬</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Content Canvas -->
+      <div class="main">
+        <header class="topbar">
+          <div class="crumbs"><span class="muted">Dashboards</span> <span class="muted">/</span> <strong>Revenue Overview</strong></div>
+          <div class="top-actions">
+            <span class="icon-btn" title="Theme">☾</span>
+            <span class="icon-btn" title="Settings">⚙</span>
+            <span class="avatar">MG</span>
+          </div>
+        </header>
+
+        <div class="page-body">
+          <div class="page-head">
+            <div>
+              <h2 class="page-title ">Revenue Overview</h2>
+              <p class="page-sub">Trailing 90-day performance · Updated 2m ago</p>
+            </div>
+            <div class="btn-row">
+              <button class="btn ghost">Share</button>
+              <button class="btn outline">Schedule</button>
+              <button class="btn primary">Export CSV</button>
+            </div>
+          </div>
+
+          <!-- KPI Row with Sparklines -->
+          <div class="kpi-grid">
+            <div class="card kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Revenue</span>
+                <svg class="spark" viewBox="0 0 48 16" fill="none"><path d="M2 13 L10 10 L18 11 L26 6 L34 8 L42 3 L46 2" stroke="var(--chart-1)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="kpi-val mono">$148.4k</div>
+              <div class="kpi-foot"><span class="pill success">+14.2%</span> <span class="muted">30d</span></div>
+            </div>
+            <div class="card kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Accounts</span>
+                <svg class="spark" viewBox="0 0 48 16" fill="none"><path d="M2 12 L10 10 L20 8 L30 9 L38 5 L46 3" stroke="var(--chart-3)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="kpi-val mono">1,842</div>
+              <div class="kpi-foot"><span class="pill success">+8.1%</span> <span class="muted">ret.</span></div>
+            </div>
+            <div class="card kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Churn Risk</span>
+                <svg class="spark" viewBox="0 0 48 16" fill="none"><path d="M2 4 L12 6 L22 9 L32 8 L40 12 L46 13" stroke="var(--chart-2)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="kpi-val mono">2.14%</div>
+              <div class="kpi-foot"><span class="pill warning">+0.4pp</span> <span class="muted">18</span></div>
+            </div>
+            <div class="card kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Expansion</span>
+                <svg class="spark" viewBox="0 0 48 16" fill="none"><path d="M2 13 L12 11 L22 9 L32 7 L40 5 L46 2" stroke="var(--chart-4)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="kpi-val mono">118.4%</div>
+              <div class="kpi-foot"><span class="pill info">≥115%</span></div>
+            </div>
+          </div>
+
+          <!-- Charts Row: Multi-series Line/Area + 6-series Categorical Donut & Ramps -->
+          <div class="charts-grid">
+            <div class="card chart-card">
+              <div class="card-head">
+                <div>
+                  <div class="card-title">Recurring Revenue by Channel</div>
+                  <div class="card-sub">Distinct strokes + CVD-safe categorical palette</div>
+                </div>
+                <div class="seg">
+                  <span>Day</span><span class="seg-on">Week</span><span>Month</span>
+                </div>
+              </div>
+              <div class="legend-row">
+                <span class="leg"><i class="leg-line" style="background:var(--chart-1)"></i> Direct</span>
+                <span class="leg"><i class="leg-line dashed" style="border-color:var(--chart-2)"></i> Partner</span>
+                <span class="leg"><i class="leg-line dotted" style="border-color:var(--chart-3)"></i> Self-serve</span>
+                <span class="leg"><i class="leg-line dashdot" style="border-color:var(--chart-4)"></i> Enterprise</span>
+              </div>
+              <div class="chart-wrap">
+                <svg viewBox="0 0 360 124" class="line-svg">
+                  <defs>
+                    <linearGradient id="area-b-signal-light" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="var(--chart-1)" stop-opacity="0.20"/>
+                      <stop offset="100%" stop-color="var(--chart-1)" stop-opacity="0.01"/>
+                    </linearGradient>
+                  </defs>
+                  <!-- Grid -->
+                  <line x1="28" y1="16" x2="352" y2="16" stroke="var(--border)" stroke-dasharray="3 3"/>
+                  <line x1="28" y1="48" x2="352" y2="48" stroke="var(--border)" stroke-dasharray="3 3"/>
+                  <line x1="28" y1="80" x2="352" y2="80" stroke="var(--border)" stroke-dasharray="3 3"/>
+                  <line x1="28" y1="108" x2="352" y2="108" stroke="var(--border)"/>
+                  <!-- Y ticks -->
+                  <text x="22" y="19" text-anchor="end" fill="var(--text-muted)" font-size="9.5" class="mono">60k</text>
+                  <text x="22" y="51" text-anchor="end" fill="var(--text-muted)" font-size="9.5" class="mono">40k</text>
+                  <text x="22" y="83" text-anchor="end" fill="var(--text-muted)" font-size="9.5" class="mono">20k</text>
+                  <!-- Area + 4 Series with distinct dash patterns -->
+                  <path d="M32 76 C75 68, 110 42, 152 46 C194 50, 235 28, 278 24 C310 21, 332 18, 350 14 L350 108 L32 108 Z" fill="url(#area-b-signal-light)"/>
+                  <path d="M32 76 C75 68, 110 42, 152 46 C194 50, 235 28, 278 24 C310 21, 332 18, 350 14" fill="none" stroke="var(--chart-1)" stroke-width="2.2"/>
+                  <path d="M32 88 C78 82, 118 70, 160 66 C205 62, 244 50, 286 48 C316 46, 334 42, 350 38" fill="none" stroke="var(--chart-2)" stroke-width="2" stroke-dasharray="6 3"/>
+                  <path d="M32 96 C82 92, 122 86, 164 80 C208 75, 246 72, 288 64 C318 60, 334 58, 350 54" fill="none" stroke="var(--chart-3)" stroke-width="2" stroke-dasharray="2 3"/>
+                  <path d="M32 102 C82 98, 125 94, 168 90 C212 86, 250 82, 290 78 C318 75, 334 72, 350 70" fill="none" stroke="var(--chart-4)" stroke-width="1.9" stroke-dasharray="8 3 2 3"/>
+                  <!-- Crosshair cursor & focus dot -->
+                  <line x1="278" y1="12" x2="278" y2="108" stroke="var(--text-muted)" stroke-dasharray="2 2"/>
+                  <circle cx="278" cy="24" r="3.5" fill="var(--surface)" stroke="var(--chart-1)" stroke-width="2"/>
+                  <!-- X ticks -->
+                  <text x="36" y="121" fill="var(--text-muted)" font-size="9.5" class="mono">Sep</text>
+                  <text x="142" y="121" fill="var(--text-muted)" font-size="9.5" class="mono">Oct</text>
+                  <text x="246" y="121" fill="var(--text-muted)" font-size="9.5" class="mono">Nov</text>
+                  <text x="332" y="121" fill="var(--text-muted)" font-size="9.5" class="mono">Dec</text>
+                </svg>
+                <div class="tooltip-float">
+                  <div class="tt-head">Nov 18</div>
+                  <div class="tt-row"><i style="background:var(--chart-1)"></i> Direct <strong class="mono">$48.2k</strong></div>
+                  <div class="tt-row"><i style="background:var(--chart-2)"></i> Partner <strong class="mono">$31.6k</strong></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card donut-card">
+              <div class="card-head">
+                <div>
+                  <div class="card-title">Revenue Mix (6 Series)</div>
+                  <div class="card-sub">Categorical + Seq/Div ramps</div>
+                </div>
+              </div>
+              <div class="donut-body">
+                <svg viewBox="0 0 100 100" class="donut-svg">
+                  <circle cx="50" cy="50" r="34" fill="none" stroke="var(--chart-1)" stroke-width="13" stroke-dasharray="62 214" stroke-dashoffset="0"/>
+                  <circle cx="50" cy="50" r="34" fill="none" stroke="var(--chart-2)" stroke-width="13" stroke-dasharray="42 214" stroke-dashoffset="-64"/>
+                  <circle cx="50" cy="50" r="34" fill="none" stroke="var(--chart-3)" stroke-width="13" stroke-dasharray="34 214" stroke-dashoffset="-108"/>
+                  <circle cx="50" cy="50" r="34" fill="none" stroke="var(--chart-4)" stroke-width="13" stroke-dasharray="28 214" stroke-dashoffset="-144"/>
+                  <circle cx="50" cy="50" r="34" fill="none" stroke="var(--chart-5)" stroke-width="13" stroke-dasharray="24 214" stroke-dashoffset="-174"/>
+                  <circle cx="50" cy="50" r="34" fill="none" stroke="var(--chart-6)" stroke-width="13" stroke-dasharray="14 214" stroke-dashoffset="-200"/>
+                  <text x="50" y="48" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="600" class="mono">$148k</text>
+                  <text x="50" y="60" text-anchor="middle" fill="var(--text-muted)" font-size="7.5">6 segments</text>
+                </svg>
+                <div class="ramp-stack">
+                  <div class="ramp-lbl">Sequential (Cohort)</div>
+                  <div class="ramp-bar">
+                    <span style="background:var(--chart-seq-1)"></span>
+                    <span style="background:var(--chart-seq-2)"></span>
+                    <span style="background:var(--chart-seq-3)"></span>
+                    <span style="background:var(--chart-seq-4)"></span>
+                    <span style="background:var(--chart-seq-5)"></span>
+                  </div>
+                  <div class="ramp-lbl">Diverging (Variance)</div>
+                  <div class="ramp-bar">
+                    <span style="background:var(--chart-div-1)"></span>
+                    <span style="background:var(--chart-div-2)"></span>
+                    <span style="background:var(--chart-div-3)"></span>
+                    <span style="background:var(--chart-div-4)"></span>
+                    <span style="background:var(--chart-div-5)"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Filter Row + Focused Control + Data Table -->
+          <div class="card table-card">
+            <div class="filter-row">
+              <div class="ctrl input-focused">
+                <span class="ctrl-ico">⌕</span>
+                <span>acme</span><span class="caret"></span>
+              </div>
+              <div class="ctrl filter-active">
+                <span>Status: <strong>Active</strong></span>
+                <span class="filter-clear">×</span>
+              </div>
+              <div class="ctrl select-ctrl"><span>Plan: All</span><span class="chev">▾</span></div>
+              <div class="ctrl date-ctrl mono"><span>2026-12-01</span><span class="chev">▦</span></div>
+              <button class="btn ghost sm">Reset</button>
+            </div>
+
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Account</th>
+                  <th>Status</th>
+                  <th>Plan</th>
+                  <th class="num">MRR</th>
+                  <th class="num">Delta</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Acme Cloud</strong> <span class="muted mono">#1842</span></td>
+                  <td><span class="pill success">● Paid</span></td>
+                  <td>Enterprise</td>
+                  <td class="num mono">$14,200</td>
+                  <td class="num mono pos">+12.4%</td>
+                </tr>
+                <tr>
+                  <td><strong>Northstar Labs</strong> <span class="muted mono">#1839</span></td>
+                  <td><span class="pill warning">● Pending</span></td>
+                  <td>Growth</td>
+                  <td class="num mono">$6,850</td>
+                  <td class="num mono pos">+4.1%</td>
+                </tr>
+                <tr>
+                  <td><strong>Kestrel Systems</strong> <span class="muted mono">#1831</span></td>
+                  <td><span class="pill danger">● Past due</span></td>
+                  <td>Scale</td>
+                  <td class="num mono">$9,400</td>
+                  <td class="num mono neg">-6.8%</td>
+                </tr>
+                <tr>
+                  <td><strong>Vellum Studio</strong> <span class="muted mono">#1824</span></td>
+                  <td><span class="pill info">● Trial</span></td>
+                  <td>Pro</td>
+                  <td class="num mono">$2,100</td>
+                  <td class="num mono muted">0.0%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Toast Notification -->
+          <div class="toast" role="status">
+            <span class="toast-dot"></span>
+            <div class="toast-msg"><strong>Export ready</strong> — 1,842 rows written to <code>revenue-q4.csv</code></div>
+            <span class="toast-act">Download</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+      
+  <div class="frame dark" data-preset-frame="signal" data-mode="dark" style="--bg:oklch(0.132 0.014 260);--surface:oklch(0.178 0.016 260);--surface-raised:oklch(0.236 0.020 260);--sidebar:oklch(0.160 0.015 260);--sidebar-accent:oklch(0.246 0.022 260);--text:oklch(0.958 0.006 252);--text-muted:oklch(0.735 0.016 256);--border:oklch(0.298 0.018 260);--border-strong:oklch(0.580 0.020 256);--primary:oklch(0.535 0.215 268);--primary-foreground:oklch(0.995 0.002 252);--action-accent:oklch(0.765 0.119 266);--ring:oklch(0.735 0.136 266);--success:oklch(0.795 0.145 158);--success-surface:oklch(0.240 0.045 158);--warning:oklch(0.840 0.135 80);--warning-surface:oklch(0.262 0.048 76);--danger:oklch(0.755 0.147 20);--danger-surface:oklch(0.252 0.055 20);--info:oklch(0.780 0.127 238);--info-surface:oklch(0.248 0.050 240);--chart-1:oklch(0.755 0.124 266);--chart-2:oklch(0.790 0.125 202);--chart-3:oklch(0.815 0.143 68);--chart-4:oklch(0.755 0.165 348);--chart-5:oklch(0.795 0.145 156);--chart-6:oklch(0.770 0.141 302);--shadow-color:oklch(0.040 0.014 260);--selection-bg:oklch(0.535 0.215 268);--selection-fg:oklch(0.995 0.002 252);--chart-seq-1:oklch(0.285 0.043 266);--chart-seq-2:oklch(0.410 0.072 266);--chart-seq-3:oklch(0.545 0.099 266);--chart-seq-4:oklch(0.680 0.118 266);--chart-seq-5:oklch(0.815 0.092 266);--chart-div-1:oklch(0.735 0.155 22);--chart-div-2:oklch(0.515 0.105 24);--chart-div-3:oklch(0.320 0.008 80);--chart-div-4:oklch(0.530 0.095 162);--chart-div-5:oklch(0.785 0.130 162);--elevation-low:inset 0 1px 0 oklch(1 0 0 / 0.05), 0 2px 6px oklch(0 0 0 / 0.30);--elevation-overlay:inset 0 0 0 0.5px oklch(1 0 0 / 0.14), 0 12px 32px -4px oklch(0 0 0 / 0.55);--font-display:'Space Grotesk Variable', sans-serif;--font-sans:'IBM Plex Sans Variable', sans-serif;--font-mono:'IBM Plex Mono', monospace">
+    <div class="frame-badge">
+      <span class="dot"></span>
+      <span>Signal (Default) · Dark Mode</span>
+      <span class="mono-meta">Swiss Telemetry (Space Grotesk + Plex)</span>
+    </div>
+    <div class="app-shell">
+      <!-- Locked Floating Rounded Sidebar (docs/design-refs/sidebar-reference.png) -->
+      <aside class="sidebar">
+        <div class="sb-top">
+          <div class="sb-brand">
+            <span class="brand-mark">10</span>
+            <span class="brand-name">tenboards</span>
+          </div>
+          <span class="sb-collapse" aria-hidden="true">◧</span>
+        </div>
+        <div class="sb-search">
+          <span class="sb-search-txt">Search…</span>
+          <kbd class="kbd">⌘K</kbd>
+        </div>
+        <nav class="sb-nav">
+          <div class="sb-item"><span class="ico">⌂</span> Home</div>
+          <div class="sb-item"><span class="ico">◫</span> Projects</div>
+          <div class="sb-item"><span class="ico">✉</span> Email</div>
+          <div class="sb-item"><span class="ico">✦</span> AI Assistant</div>
+          <div class="sb-group">Dashboards ▾</div>
+          <div class="sb-item active"><span class="ico">▦</span> Default</div>
+          <div class="sb-item"><span class="ico">◔</span> Finance</div>
+          <div class="sb-item"><span class="ico">↗</span> Analytics</div>
+          <div class="sb-group">Projects ▾</div>
+          <div class="sb-item"><span class="sb-dot" style="background:var(--chart-1)"></span> Operations</div>
+          <div class="sb-item"><span class="sb-dot" style="background:var(--chart-3)"></span> Q4 Launch</div>
+        </nav>
+        <div class="sb-bottom">
+          <div class="sb-demo-card">
+            <div class="sb-demo-title">Demo mode</div>
+            <div class="sb-demo-sub">6 of 36 pages explored</div>
+            <div class="sb-progress"><span style="width:38%"></span></div>
+          </div>
+          <div class="sb-footer">
+            <span>⚙ Settings</span>
+            <span class="sb-footer-icons">? &nbsp; ▤ &nbsp; 💬</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Content Canvas -->
+      <div class="main">
+        <header class="topbar">
+          <div class="crumbs"><span class="muted">Dashboards</span> <span class="muted">/</span> <strong>Revenue Overview</strong></div>
+          <div class="top-actions">
+            <span class="icon-btn" title="Theme">☀</span>
+            <span class="icon-btn" title="Settings">⚙</span>
+            <span class="avatar">MG</span>
+          </div>
+        </header>
+
+        <div class="page-body">
+          <div class="page-head">
+            <div>
+              <h2 class="page-title ">Revenue Overview</h2>
+              <p class="page-sub">Trailing 90-day performance · Updated 2m ago</p>
+            </div>
+            <div class="btn-row">
+              <button class="btn ghost">Share</button>
+              <button class="btn outline">Schedule</button>
+              <button class="btn primary">Export CSV</button>
+            </div>
+          </div>
+
+          <!-- KPI Row with Sparklines -->
+          <div class="kpi-grid">
+            <div class="card kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Revenue</span>
+                <svg class="spark" viewBox="0 0 48 16" fill="none"><path d="M2 13 L10 10 L18 11 L26 6 L34 8 L42 3 L46 2" stroke="var(--chart-1)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="kpi-val mono">$148.4k</div>
+              <div class="kpi-foot"><span class="pill success">+14.2%</span> <span class="muted">30d</span></div>
+            </div>
+            <div class="card kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Accounts</span>
+                <svg class="spark" viewBox="0 0 48 16" fill="none"><path d="M2 12 L10 10 L20 8 L30 9 L38 5 L46 3" stroke="var(--chart-3)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="kpi-val mono">1,842</div>
+              <div class="kpi-foot"><span class="pill success">+8.1%</span> <span class="muted">ret.</span></div>
+            </div>
+            <div class="card kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Churn Risk</span>
+                <svg class="spark" viewBox="0 0 48 16" fill="none"><path d="M2 4 L12 6 L22 9 L32 8 L40 12 L46 13" stroke="var(--chart-2)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="kpi-val mono">2.14%</div>
+              <div class="kpi-foot"><span class="pill warning">+0.4pp</span> <span class="muted">18</span></div>
+            </div>
+            <div class="card kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Expansion</span>
+                <svg class="spark" viewBox="0 0 48 16" fill="none"><path d="M2 13 L12 11 L22 9 L32 7 L40 5 L46 2" stroke="var(--chart-4)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="kpi-val mono">118.4%</div>
+              <div class="kpi-foot"><span class="pill info">≥115%</span></div>
+            </div>
+          </div>
+
+          <!-- Charts Row: Multi-series Line/Area + 6-series Categorical Donut & Ramps -->
+          <div class="charts-grid">
+            <div class="card chart-card">
+              <div class="card-head">
+                <div>
+                  <div class="card-title">Recurring Revenue by Channel</div>
+                  <div class="card-sub">Distinct strokes + CVD-safe categorical palette</div>
+                </div>
+                <div class="seg">
+                  <span>Day</span><span class="seg-on">Week</span><span>Month</span>
+                </div>
+              </div>
+              <div class="legend-row">
+                <span class="leg"><i class="leg-line" style="background:var(--chart-1)"></i> Direct</span>
+                <span class="leg"><i class="leg-line dashed" style="border-color:var(--chart-2)"></i> Partner</span>
+                <span class="leg"><i class="leg-line dotted" style="border-color:var(--chart-3)"></i> Self-serve</span>
+                <span class="leg"><i class="leg-line dashdot" style="border-color:var(--chart-4)"></i> Enterprise</span>
+              </div>
+              <div class="chart-wrap">
+                <svg viewBox="0 0 360 124" class="line-svg">
+                  <defs>
+                    <linearGradient id="area-b-signal-dark" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="var(--chart-1)" stop-opacity="0.20"/>
+                      <stop offset="100%" stop-color="var(--chart-1)" stop-opacity="0.01"/>
+                    </linearGradient>
+                  </defs>
+                  <!-- Grid -->
+                  <line x1="28" y1="16" x2="352" y2="16" stroke="var(--border)" stroke-dasharray="3 3"/>
+                  <line x1="28" y1="48" x2="352" y2="48" stroke="var(--border)" stroke-dasharray="3 3"/>
+                  <line x1="28" y1="80" x2="352" y2="80" stroke="var(--border)" stroke-dasharray="3 3"/>
+                  <line x1="28" y1="108" x2="352" y2="108" stroke="var(--border)"/>
+                  <!-- Y ticks -->
+                  <text x="22" y="19" text-anchor="end" fill="var(--text-muted)" font-size="9.5" class="mono">60k</text>
+                  <text x="22" y="51" text-anchor="end" fill="var(--text-muted)" font-size="9.5" class="mono">40k</text>
+                  <text x="22" y="83" text-anchor="end" fill="var(--text-muted)" font-size="9.5" class="mono">20k</text>
+                  <!-- Area + 4 Series with distinct dash patterns -->
+                  <path d="M32 76 C75 68, 110 42, 152 46 C194 50, 235 28, 278 24 C310 21, 332 18, 350 14 L350 108 L32 108 Z" fill="url(#area-b-signal-dark)"/>
+                  <path d="M32 76 C75 68, 110 42, 152 46 C194 50, 235 28, 278 24 C310 21, 332 18, 350 14" fill="none" stroke="var(--chart-1)" stroke-width="2.2"/>
+                  <path d="M32 88 C78 82, 118 70, 160 66 C205 62, 244 50, 286 48 C316 46, 334 42, 350 38" fill="none" stroke="var(--chart-2)" stroke-width="2" stroke-dasharray="6 3"/>
+                  <path d="M32 96 C82 92, 122 86, 164 80 C208 75, 246 72, 288 64 C318 60, 334 58, 350 54" fill="none" stroke="var(--chart-3)" stroke-width="2" stroke-dasharray="2 3"/>
+                  <path d="M32 102 C82 98, 125 94, 168 90 C212 86, 250 82, 290 78 C318 75, 334 72, 350 70" fill="none" stroke="var(--chart-4)" stroke-width="1.9" stroke-dasharray="8 3 2 3"/>
+                  <!-- Crosshair cursor & focus dot -->
+                  <line x1="278" y1="12" x2="278" y2="108" stroke="var(--text-muted)" stroke-dasharray="2 2"/>
+                  <circle cx="278" cy="24" r="3.5" fill="var(--surface)" stroke="var(--chart-1)" stroke-width="2"/>
+                  <!-- X ticks -->
+                  <text x="36" y="121" fill="var(--text-muted)" font-size="9.5" class="mono">Sep</text>
+                  <text x="142" y="121" fill="var(--text-muted)" font-size="9.5" class="mono">Oct</text>
+                  <text x="246" y="121" fill="var(--text-muted)" font-size="9.5" class="mono">Nov</text>
+                  <text x="332" y="121" fill="var(--text-muted)" font-size="9.5" class="mono">Dec</text>
+                </svg>
+                <div class="tooltip-float">
+                  <div class="tt-head">Nov 18</div>
+                  <div class="tt-row"><i style="background:var(--chart-1)"></i> Direct <strong class="mono">$48.2k</strong></div>
+                  <div class="tt-row"><i style="background:var(--chart-2)"></i> Partner <strong class="mono">$31.6k</strong></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card donut-card">
+              <div class="card-head">
+                <div>
+                  <div class="card-title">Revenue Mix (6 Series)</div>
+                  <div class="card-sub">Categorical + Seq/Div ramps</div>
+                </div>
+              </div>
+              <div class="donut-body">
+                <svg viewBox="0 0 100 100" class="donut-svg">
+                  <circle cx="50" cy="50" r="34" fill="none" stroke="var(--chart-1)" stroke-width="13" stroke-dasharray="62 214" stroke-dashoffset="0"/>
+                  <circle cx="50" cy="50" r="34" fill="none" stroke="var(--chart-2)" stroke-width="13" stroke-dasharray="42 214" stroke-dashoffset="-64"/>
+                  <circle cx="50" cy="50" r="34" fill="none" stroke="var(--chart-3)" stroke-width="13" stroke-dasharray="34 214" stroke-dashoffset="-108"/>
+                  <circle cx="50" cy="50" r="34" fill="none" stroke="var(--chart-4)" stroke-width="13" stroke-dasharray="28 214" stroke-dashoffset="-144"/>
+                  <circle cx="50" cy="50" r="34" fill="none" stroke="var(--chart-5)" stroke-width="13" stroke-dasharray="24 214" stroke-dashoffset="-174"/>
+                  <circle cx="50" cy="50" r="34" fill="none" stroke="var(--chart-6)" stroke-width="13" stroke-dasharray="14 214" stroke-dashoffset="-200"/>
+                  <text x="50" y="48" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="600" class="mono">$148k</text>
+                  <text x="50" y="60" text-anchor="middle" fill="var(--text-muted)" font-size="7.5">6 segments</text>
+                </svg>
+                <div class="ramp-stack">
+                  <div class="ramp-lbl">Sequential (Cohort)</div>
+                  <div class="ramp-bar">
+                    <span style="background:var(--chart-seq-1)"></span>
+                    <span style="background:var(--chart-seq-2)"></span>
+                    <span style="background:var(--chart-seq-3)"></span>
+                    <span style="background:var(--chart-seq-4)"></span>
+                    <span style="background:var(--chart-seq-5)"></span>
+                  </div>
+                  <div class="ramp-lbl">Diverging (Variance)</div>
+                  <div class="ramp-bar">
+                    <span style="background:var(--chart-div-1)"></span>
+                    <span style="background:var(--chart-div-2)"></span>
+                    <span style="background:var(--chart-div-3)"></span>
+                    <span style="background:var(--chart-div-4)"></span>
+                    <span style="background:var(--chart-div-5)"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Filter Row + Focused Control + Data Table -->
+          <div class="card table-card">
+            <div class="filter-row">
+              <div class="ctrl input-focused">
+                <span class="ctrl-ico">⌕</span>
+                <span>acme</span><span class="caret"></span>
+              </div>
+              <div class="ctrl filter-active">
+                <span>Status: <strong>Active</strong></span>
+                <span class="filter-clear">×</span>
+              </div>
+              <div class="ctrl select-ctrl"><span>Plan: All</span><span class="chev">▾</span></div>
+              <div class="ctrl date-ctrl mono"><span>2026-12-01</span><span class="chev">▦</span></div>
+              <button class="btn ghost sm">Reset</button>
+            </div>
+
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Account</th>
+                  <th>Status</th>
+                  <th>Plan</th>
+                  <th class="num">MRR</th>
+                  <th class="num">Delta</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Acme Cloud</strong> <span class="muted mono">#1842</span></td>
+                  <td><span class="pill success">● Paid</span></td>
+                  <td>Enterprise</td>
+                  <td class="num mono">$14,200</td>
+                  <td class="num mono pos">+12.4%</td>
+                </tr>
+                <tr>
+                  <td><strong>Northstar Labs</strong> <span class="muted mono">#1839</span></td>
+                  <td><span class="pill warning">● Pending</span></td>
+                  <td>Growth</td>
+                  <td class="num mono">$6,850</td>
+                  <td class="num mono pos">+4.1%</td>
+                </tr>
+                <tr>
+                  <td><strong>Kestrel Systems</strong> <span class="muted mono">#1831</span></td>
+                  <td><span class="pill danger">● Past due</span></td>
+                  <td>Scale</td>
+                  <td class="num mono">$9,400</td>
+                  <td class="num mono neg">-6.8%</td>
+                </tr>
+                <tr>
+                  <td><strong>Vellum Studio</strong> <span class="muted mono">#1824</span></td>
+                  <td><span class="pill info">● Trial</span></td>
+                  <td>Pro</td>
+                  <td class="num mono">$2,100</td>
+                  <td class="num mono muted">0.0%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Toast Notification -->
+          <div class="toast" role="status">
+            <span class="toast-dot"></span>
+            <div class="toast-msg"><strong>Export ready</strong> — 1,842 rows written to <code>revenue-q4.csv</code></div>
+            <span class="toast-act">Download</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+    </div>
+  </section>
+
+  
+
+  <script>
+    const PRESETS = {"signal":{"label":"Signal (Default)","fontLabel":"Swiss Telemetry (Space Grotesk + Plex)","lightStyle":"--bg:oklch(0.972 0.006 252);--surface:oklch(0.998 0.000 252);--surface-raised:oklch(0.942 0.010 252);--sidebar:oklch(0.990 0.004 252);--sidebar-accent:oklch(0.930 0.014 254);--text:oklch(0.185 0.016 258);--text-muted:oklch(0.455 0.018 256);--border:oklch(0.880 0.012 252);--border-strong:oklch(0.545 0.018 256);--primary:oklch(0.455 0.215 268);--primary-foreground:oklch(0.995 0.002 252);--action-accent:oklch(0.445 0.215 268);--ring:oklch(0.485 0.215 268);--success:oklch(0.445 0.107 156);--success-surface:oklch(0.955 0.028 156);--warning:oklch(0.485 0.105 70);--warning-surface:oklch(0.964 0.034 82);--danger:oklch(0.495 0.195 22);--danger-surface:oklch(0.958 0.020 22);--info:oklch(0.465 0.110 242);--info-surface:oklch(0.954 0.024 242);--chart-1:oklch(0.475 0.210 268);--chart-2:oklch(0.510 0.086 200);--chart-3:oklch(0.555 0.142 52);--chart-4:oklch(0.510 0.185 348);--chart-5:oklch(0.490 0.123 154);--chart-6:oklch(0.495 0.165 304);--shadow-color:oklch(0.200 0.009 252);--selection-bg:oklch(0.455 0.215 268);--selection-fg:oklch(0.995 0.002 252);--chart-seq-1:oklch(0.940 0.028 268);--chart-seq-2:oklch(0.840 0.078 268);--chart-seq-3:oklch(0.710 0.150 268);--chart-seq-4:oklch(0.580 0.193 268);--chart-seq-5:oklch(0.450 0.210 268);--chart-div-1:oklch(0.500 0.175 22);--chart-div-2:oklch(0.745 0.095 28);--chart-div-3:oklch(0.920 0.008 80);--chart-div-4:oklch(0.745 0.085 162);--chart-div-5:oklch(0.465 0.101 162);--elevation-low:0 1px 2px color-mix(in oklch, oklch(0.200 0.009 252) 7%, transparent), 0 2px 5px color-mix(in oklch, oklch(0.200 0.009 252) 4%, transparent);--elevation-overlay:0 6px 16px -4px color-mix(in oklch, oklch(0.200 0.009 252) 12%, transparent), 0 14px 32px -8px color-mix(in oklch, oklch(0.200 0.009 252) 9%, transparent);--font-display:'Space Grotesk Variable', sans-serif;--font-sans:'IBM Plex Sans Variable', sans-serif;--font-mono:'IBM Plex Mono', monospace","darkStyle":"--bg:oklch(0.132 0.014 260);--surface:oklch(0.178 0.016 260);--surface-raised:oklch(0.236 0.020 260);--sidebar:oklch(0.160 0.015 260);--sidebar-accent:oklch(0.246 0.022 260);--text:oklch(0.958 0.006 252);--text-muted:oklch(0.735 0.016 256);--border:oklch(0.298 0.018 260);--border-strong:oklch(0.580 0.020 256);--primary:oklch(0.535 0.215 268);--primary-foreground:oklch(0.995 0.002 252);--action-accent:oklch(0.765 0.119 266);--ring:oklch(0.735 0.136 266);--success:oklch(0.795 0.145 158);--success-surface:oklch(0.240 0.045 158);--warning:oklch(0.840 0.135 80);--warning-surface:oklch(0.262 0.048 76);--danger:oklch(0.755 0.147 20);--danger-surface:oklch(0.252 0.055 20);--info:oklch(0.780 0.127 238);--info-surface:oklch(0.248 0.050 240);--chart-1:oklch(0.755 0.124 266);--chart-2:oklch(0.790 0.125 202);--chart-3:oklch(0.815 0.143 68);--chart-4:oklch(0.755 0.165 348);--chart-5:oklch(0.795 0.145 156);--chart-6:oklch(0.770 0.141 302);--shadow-color:oklch(0.040 0.014 260);--selection-bg:oklch(0.535 0.215 268);--selection-fg:oklch(0.995 0.002 252);--chart-seq-1:oklch(0.285 0.043 266);--chart-seq-2:oklch(0.410 0.072 266);--chart-seq-3:oklch(0.545 0.099 266);--chart-seq-4:oklch(0.680 0.118 266);--chart-seq-5:oklch(0.815 0.092 266);--chart-div-1:oklch(0.735 0.155 22);--chart-div-2:oklch(0.515 0.105 24);--chart-div-3:oklch(0.320 0.008 80);--chart-div-4:oklch(0.530 0.095 162);--chart-div-5:oklch(0.785 0.130 162);--elevation-low:inset 0 1px 0 oklch(1 0 0 / 0.05), 0 2px 6px oklch(0 0 0 / 0.30);--elevation-overlay:inset 0 0 0 0.5px oklch(1 0 0 / 0.14), 0 12px 32px -4px oklch(0 0 0 / 0.55);--font-display:'Space Grotesk Variable', sans-serif;--font-sans:'IBM Plex Sans Variable', sans-serif;--font-mono:'IBM Plex Mono', monospace"},"tenchefs":{"label":"Tenchefs","fontLabel":"Geist System (Geist + Geist Mono)","lightStyle":"--bg:oklch(0.985 0.000 0);--surface:oklch(1.000 0.000 0);--surface-raised:oklch(0.948 0.000 0);--sidebar:oklch(0.982 0.000 0);--sidebar-accent:oklch(0.938 0.000 0);--text:oklch(0.185 0.000 0);--text-muted:oklch(0.470 0.000 0);--border:oklch(0.905 0.000 0);--border-strong:oklch(0.555 0.000 0);--primary:oklch(0.495 0.110 66);--primary-foreground:oklch(0.995 0.002 85);--action-accent:oklch(0.470 0.104 66);--ring:oklch(0.530 0.116 68);--success:oklch(0.455 0.125 150);--success-surface:oklch(0.958 0.028 150);--warning:oklch(0.475 0.104 68);--warning-surface:oklch(0.972 0.030 86);--danger:oklch(0.500 0.195 24);--danger-surface:oklch(0.960 0.019 22);--info:oklch(0.475 0.142 252);--info-surface:oklch(0.956 0.021 252);--chart-1:oklch(0.530 0.117 66);--chart-2:oklch(0.460 0.146 254);--chart-3:oklch(0.465 0.117 154);--chart-4:oklch(0.500 0.185 10);--chart-5:oklch(0.475 0.170 296);--chart-6:oklch(0.510 0.087 205);--shadow-color:oklch(0.200 0.000 0);--selection-bg:oklch(0.495 0.110 66);--selection-fg:oklch(0.995 0.002 85);--chart-seq-1:oklch(0.940 0.026 66);--chart-seq-2:oklch(0.840 0.053 66);--chart-seq-3:oklch(0.710 0.084 66);--chart-seq-4:oklch(0.580 0.108 66);--chart-seq-5:oklch(0.450 0.100 66);--chart-div-1:oklch(0.500 0.175 22);--chart-div-2:oklch(0.745 0.095 28);--chart-div-3:oklch(0.920 0.008 80);--chart-div-4:oklch(0.745 0.085 162);--chart-div-5:oklch(0.465 0.101 162);--elevation-low:0 1px 2px color-mix(in oklch, oklch(0.200 0.000 0) 7%, transparent), 0 2px 5px color-mix(in oklch, oklch(0.200 0.000 0) 4%, transparent);--elevation-overlay:0 6px 16px -4px color-mix(in oklch, oklch(0.200 0.000 0) 12%, transparent), 0 14px 32px -8px color-mix(in oklch, oklch(0.200 0.000 0) 9%, transparent);--font-display:'Geist Variable', sans-serif;--font-sans:'Geist Variable', sans-serif;--font-mono:'Geist Mono Variable', monospace","darkStyle":"--bg:oklch(0.145 0.000 0);--surface:oklch(0.178 0.000 0);--surface-raised:oklch(0.228 0.000 0);--sidebar:oklch(0.166 0.000 0);--sidebar-accent:oklch(0.238 0.000 0);--text:oklch(0.946 0.000 0);--text-muted:oklch(0.720 0.000 0);--border:oklch(0.300 0.000 0);--border-strong:oklch(0.575 0.000 0);--primary:oklch(0.790 0.165 74);--primary-foreground:oklch(0.185 0.032 68);--action-accent:oklch(0.845 0.130 78);--ring:oklch(0.790 0.165 74);--success:oklch(0.765 0.165 152);--success-surface:oklch(0.235 0.045 152);--warning:oklch(0.845 0.130 78);--warning-surface:oklch(0.258 0.048 74);--danger:oklch(0.725 0.170 20);--danger-surface:oklch(0.250 0.055 20);--info:oklch(0.745 0.136 250);--info-surface:oklch(0.245 0.050 250);--chart-1:oklch(0.790 0.145 64);--chart-2:oklch(0.785 0.117 245);--chart-3:oklch(0.825 0.135 156);--chart-4:oklch(0.745 0.162 6);--chart-5:oklch(0.785 0.131 302);--chart-6:oklch(0.780 0.115 200);--shadow-color:oklch(0.040 0.000 0);--selection-bg:oklch(0.790 0.165 74);--selection-fg:oklch(0.185 0.032 68);--chart-seq-1:oklch(0.285 0.051 64);--chart-seq-2:oklch(0.410 0.084 64);--chart-seq-3:oklch(0.545 0.116 64);--chart-seq-4:oklch(0.680 0.138 64);--chart-seq-5:oklch(0.815 0.123 64);--chart-div-1:oklch(0.735 0.155 22);--chart-div-2:oklch(0.515 0.105 24);--chart-div-3:oklch(0.320 0.008 80);--chart-div-4:oklch(0.530 0.095 162);--chart-div-5:oklch(0.785 0.130 162);--elevation-low:inset 0 1px 0 oklch(1 0 0 / 0.05), 0 2px 6px oklch(0 0 0 / 0.30);--elevation-overlay:inset 0 0 0 0.5px oklch(1 0 0 / 0.14), 0 12px 32px -4px oklch(0 0 0 / 0.55);--font-display:'Geist Variable', sans-serif;--font-sans:'Geist Variable', sans-serif;--font-mono:'Geist Mono Variable', monospace"},"tensquads":{"label":"Tensquads","fontLabel":"Plex Instrument (IBM Plex + JetBrains)","lightStyle":"--bg:oklch(0.964 0.000 0);--surface:oklch(1.000 0.000 0);--surface-raised:oklch(0.946 0.000 0);--sidebar:oklch(0.991 0.000 0);--sidebar-accent:oklch(0.935 0.000 0);--text:oklch(0.180 0.000 0);--text-muted:oklch(0.465 0.000 0);--border:oklch(0.900 0.000 0);--border-strong:oklch(0.550 0.000 0);--primary:oklch(0.205 0.000 0);--primary-foreground:oklch(1.000 0.000 0);--action-accent:oklch(0.485 0.149 253);--ring:oklch(0.515 0.158 253);--success:oklch(0.455 0.125 150);--success-surface:oklch(0.962 0.025 150);--warning:oklch(0.470 0.127 48);--warning-surface:oklch(0.964 0.020 52);--danger:oklch(0.480 0.180 24);--danger-surface:oklch(0.962 0.018 24);--info:oklch(0.485 0.149 253);--info-surface:oklch(0.962 0.018 252);--chart-1:oklch(0.505 0.215 292);--chart-2:oklch(0.520 0.155 252);--chart-3:oklch(0.495 0.130 152);--chart-4:oklch(0.545 0.158 44);--chart-5:oklch(0.525 0.175 352);--chart-6:oklch(0.510 0.086 204);--shadow-color:oklch(0.200 0.000 0);--selection-bg:oklch(0.205 0.000 0);--selection-fg:oklch(1.000 0.000 0);--chart-seq-1:oklch(0.940 0.031 292);--chart-seq-2:oklch(0.840 0.086 292);--chart-seq-3:oklch(0.710 0.155 292);--chart-seq-4:oklch(0.580 0.198 292);--chart-seq-5:oklch(0.450 0.215 292);--chart-div-1:oklch(0.500 0.175 22);--chart-div-2:oklch(0.745 0.095 28);--chart-div-3:oklch(0.920 0.008 80);--chart-div-4:oklch(0.745 0.085 162);--chart-div-5:oklch(0.465 0.101 162);--elevation-low:0 1px 2px color-mix(in oklch, oklch(0.200 0.000 0) 7%, transparent), 0 2px 5px color-mix(in oklch, oklch(0.200 0.000 0) 4%, transparent);--elevation-overlay:0 6px 16px -4px color-mix(in oklch, oklch(0.200 0.000 0) 12%, transparent), 0 14px 32px -8px color-mix(in oklch, oklch(0.200 0.000 0) 9%, transparent);--font-display:'IBM Plex Sans Variable', sans-serif;--font-sans:'IBM Plex Sans Variable', sans-serif;--font-mono:'JetBrains Mono Variable', monospace","darkStyle":"--bg:oklch(0.198 0.000 0);--surface:oklch(0.248 0.000 0);--surface-raised:oklch(0.308 0.000 0);--sidebar:oklch(0.226 0.000 0);--sidebar-accent:oklch(0.296 0.000 0);--text:oklch(0.955 0.000 0);--text-muted:oklch(0.768 0.000 0);--border:oklch(0.345 0.000 0);--border-strong:oklch(0.625 0.000 0);--primary:oklch(0.964 0.000 0);--primary-foreground:oklch(0.155 0.000 0);--action-accent:oklch(0.785 0.113 250);--ring:oklch(0.740 0.138 252);--success:oklch(0.805 0.155 150);--success-surface:oklch(0.275 0.048 150);--warning:oklch(0.815 0.117 52);--warning-surface:oklch(0.285 0.050 48);--danger:oklch(0.785 0.124 22);--danger-surface:oklch(0.280 0.056 22);--info:oklch(0.790 0.110 250);--info-surface:oklch(0.275 0.050 252);--chart-1:oklch(0.760 0.134 292);--chart-2:oklch(0.775 0.119 250);--chart-3:oklch(0.800 0.150 152);--chart-4:oklch(0.795 0.130 50);--chart-5:oklch(0.775 0.154 352);--chart-6:oklch(0.795 0.115 204);--shadow-color:oklch(0.040 0.000 0);--selection-bg:oklch(0.964 0.000 0);--selection-fg:oklch(0.155 0.000 0);--chart-seq-1:oklch(0.285 0.047 292);--chart-seq-2:oklch(0.410 0.078 292);--chart-seq-3:oklch(0.545 0.107 292);--chart-seq-4:oklch(0.680 0.127 292);--chart-seq-5:oklch(0.815 0.101 292);--chart-div-1:oklch(0.735 0.155 22);--chart-div-2:oklch(0.515 0.105 24);--chart-div-3:oklch(0.320 0.008 80);--chart-div-4:oklch(0.530 0.095 162);--chart-div-5:oklch(0.785 0.130 162);--elevation-low:inset 0 0 0 0.5px oklch(1 0 0 / 0.14), 0 2px 6px oklch(0 0 0 / 0.35);--elevation-overlay:inset 0 0 0 0.5px oklch(1 0 0 / 0.14), 0 12px 32px -4px oklch(0 0 0 / 0.55);--font-display:'IBM Plex Sans Variable', sans-serif;--font-sans:'IBM Plex Sans Variable', sans-serif;--font-mono:'JetBrains Mono Variable', monospace"},"nordic":{"label":"Nordic","fontLabel":"Swiss Telemetry (Space Grotesk + Plex)","lightStyle":"--bg:oklch(0.972 0.008 218);--surface:oklch(0.997 0.002 218);--surface-raised:oklch(0.942 0.012 218);--sidebar:oklch(0.986 0.006 218);--sidebar-accent:oklch(0.928 0.016 218);--text:oklch(0.195 0.020 228);--text-muted:oklch(0.455 0.022 224);--border:oklch(0.880 0.015 218);--border-strong:oklch(0.545 0.022 222);--primary:oklch(0.445 0.078 214);--primary-foreground:oklch(0.994 0.003 218);--action-accent:oklch(0.435 0.076 214);--ring:oklch(0.480 0.084 214);--success:oklch(0.445 0.107 156);--success-surface:oklch(0.954 0.028 156);--warning:oklch(0.480 0.103 70);--warning-surface:oklch(0.964 0.034 82);--danger:oklch(0.490 0.185 20);--danger-surface:oklch(0.958 0.020 20);--info:oklch(0.455 0.107 242);--info-surface:oklch(0.954 0.024 242);--chart-1:oklch(0.470 0.082 214);--chart-2:oklch(0.550 0.145 50);--chart-3:oklch(0.480 0.165 276);--chart-4:oklch(0.490 0.118 156);--chart-5:oklch(0.515 0.165 14);--chart-6:oklch(0.505 0.145 322);--shadow-color:oklch(0.200 0.012 218);--selection-bg:oklch(0.445 0.078 214);--selection-fg:oklch(0.994 0.003 218);--chart-seq-1:oklch(0.940 0.018 214);--chart-seq-2:oklch(0.840 0.037 214);--chart-seq-3:oklch(0.710 0.059 214);--chart-seq-4:oklch(0.580 0.075 214);--chart-seq-5:oklch(0.450 0.079 214);--chart-div-1:oklch(0.500 0.175 22);--chart-div-2:oklch(0.745 0.095 28);--chart-div-3:oklch(0.920 0.008 80);--chart-div-4:oklch(0.745 0.085 162);--chart-div-5:oklch(0.465 0.101 162);--elevation-low:0 1px 2px color-mix(in oklch, oklch(0.200 0.012 218) 7%, transparent), 0 2px 5px color-mix(in oklch, oklch(0.200 0.012 218) 4%, transparent);--elevation-overlay:0 6px 16px -4px color-mix(in oklch, oklch(0.200 0.012 218) 12%, transparent), 0 14px 32px -8px color-mix(in oklch, oklch(0.200 0.012 218) 9%, transparent);--font-display:'Space Grotesk Variable', sans-serif;--font-sans:'IBM Plex Sans Variable', sans-serif;--font-mono:'IBM Plex Mono', monospace","darkStyle":"--bg:oklch(0.142 0.018 228);--surface:oklch(0.188 0.020 228);--surface-raised:oklch(0.246 0.024 228);--sidebar:oklch(0.168 0.019 228);--sidebar-accent:oklch(0.256 0.026 228);--text:oklch(0.954 0.008 218);--text-muted:oklch(0.740 0.020 222);--border:oklch(0.308 0.022 228);--border-strong:oklch(0.588 0.024 222);--primary:oklch(0.765 0.125 208);--primary-foreground:oklch(0.160 0.024 224);--action-accent:oklch(0.795 0.125 206);--ring:oklch(0.765 0.125 206);--success:oklch(0.795 0.135 158);--success-surface:oklch(0.245 0.044 158);--warning:oklch(0.840 0.130 82);--warning-surface:oklch(0.265 0.046 78);--danger:oklch(0.755 0.147 20);--danger-surface:oklch(0.255 0.052 20);--info:oklch(0.785 0.120 238);--info-surface:oklch(0.252 0.048 240);--chart-1:oklch(0.790 0.125 206);--chart-2:oklch(0.805 0.135 66);--chart-3:oklch(0.755 0.126 276);--chart-4:oklch(0.795 0.135 158);--chart-5:oklch(0.750 0.151 18);--chart-6:oklch(0.765 0.140 322);--shadow-color:oklch(0.040 0.015 228);--selection-bg:oklch(0.765 0.125 208);--selection-fg:oklch(0.160 0.024 224);--chart-seq-1:oklch(0.285 0.044 206);--chart-seq-2:oklch(0.410 0.070 206);--chart-seq-3:oklch(0.545 0.093 206);--chart-seq-4:oklch(0.680 0.116 206);--chart-seq-5:oklch(0.815 0.106 206);--chart-div-1:oklch(0.735 0.155 22);--chart-div-2:oklch(0.515 0.105 24);--chart-div-3:oklch(0.320 0.008 80);--chart-div-4:oklch(0.530 0.095 162);--chart-div-5:oklch(0.785 0.130 162);--elevation-low:inset 0 1px 0 oklch(1 0 0 / 0.05), 0 2px 6px oklch(0 0 0 / 0.30);--elevation-overlay:inset 0 0 0 0.5px oklch(1 0 0 / 0.14), 0 12px 32px -4px oklch(0 0 0 / 0.55);--font-display:'Space Grotesk Variable', sans-serif;--font-sans:'IBM Plex Sans Variable', sans-serif;--font-mono:'IBM Plex Mono', monospace"}};
+    const pair = document.getElementById("primary-pair");
+    document.querySelectorAll("[data-select-preset]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.getAttribute("data-select-preset");
+        const cfg = PRESETS[key];
+        if (!cfg) return;
+        document.querySelectorAll("[data-select-preset]").forEach((b) => b.classList.toggle("is-active", b === btn));
+        const lightFrame = pair.querySelector('[data-mode="light"]');
+        const darkFrame = pair.querySelector('[data-mode="dark"]');
+        lightFrame.setAttribute("style", cfg.lightStyle);
+        darkFrame.setAttribute("style", cfg.darkStyle);
+        lightFrame.querySelector(".frame-badge span:nth-child(2)").textContent = cfg.label + " · Light Mode";
+        lightFrame.querySelector(".frame-badge .mono-meta").textContent = cfg.fontLabel;
+        darkFrame.querySelector(".frame-badge span:nth-child(2)").textContent = cfg.label + " · Dark Mode";
+        darkFrame.querySelector(".frame-badge .mono-meta").textContent = cfg.fontLabel;
+      });
+    });
+  </script>
+</body>
+</html>
