@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## v0.13.1 — Performance pass (2026-12-16)
+
+Release: [v0.13.1](https://github.com/moeghashim/tenboards/releases/tag/v0.13.1). Merged as #102–#103. Faster page transitions and first load with no visual change (production pixel diff against v0.13.0 ≤0.02% per route). Hovered or focused links preload code and data, so a first visit reaches rendered content about 25% sooner on the live Worker. First load of `/dashboard/default` drops from 127 to 34 requests and 32 to 0 Google Fonts stylesheets.
+
 ### Changed (v0.13.1 — Task 002: first-load performance)
 
 - Parallelise independent SSR loader awaits (`getDashboardLayout`, `getAccounts`, `loadProjectNavigation` in the dashboard layout; dynamic imports and DB queries in `default`; project `members`/`metrics` reads) and add a lightweight `readProjectNavigation()` read so sidebar navigation does not compute unused member/metric records.

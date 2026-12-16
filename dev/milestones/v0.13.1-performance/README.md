@@ -1,6 +1,6 @@
 # v0.13.1 — Performance pass
 
-Status: **in progress** (001 and 002 in review). Contract: PLAN.md Decisions log, "v0.13.1 performance pass" (2026-12-16).
+Status: **done — merged as #102–#103 and released as [v0.13.1](https://github.com/moeghashim/tenboards/releases/tag/v0.13.1)**. Contract: PLAN.md Decisions log, "v0.13.1 performance pass" (2026-12-16).
 
 Goal: page transitions and first load get faster with **no visual or behaviour change**.
 

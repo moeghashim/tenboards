@@ -291,11 +291,11 @@
     },
     {
       "id": "v0.13.1-performance",
-      "status": "in-progress",
+      "status": "done",
       "tasks": ["001-navigation", "002-first-load"],
       "taskStatuses": {
-        "001-navigation": "in-review",
-        "002-first-load": "in-review"
+        "001-navigation": "merged",
+        "002-first-load": "merged"
       }
     }
   ]
