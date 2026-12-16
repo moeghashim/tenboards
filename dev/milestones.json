@@ -278,6 +278,16 @@
         "003-mobile": "merged",
         "004-states-motion": "merged"
       }
+    },
+    {
+      "id": "v0.13-ui-sdk",
+      "status": "planned",
+      "tasks": ["001-overlay-sync", "002-ui-sdk-switch", "003-parity-docs"],
+      "taskStatuses": {
+        "001-overlay-sync": "planned",
+        "002-ui-sdk-switch": "planned",
+        "003-parity-docs": "planned"
+      }
     }
   ]
 }
