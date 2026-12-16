@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## v0.12.1 — Control fixes (2026-12-15)
+
+Release: [v0.12.1](https://github.com/moeghashim/tenboards/releases/tag/v0.12.1). Merged as #95.
 
 ### Fixed
 
