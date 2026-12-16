@@ -347,6 +347,8 @@
 }
 [data-slot="select-trigger"], [data-slot="native-select"] { position: relative; padding: 0 36px 0 10px; }
 [data-slot="native-select"] { display: block; }
+/* The icon also carries -translate-y-1/2. The minifier drops `translate: none`, so zero the utility's variable and keep the single transform shift. */
+[data-slot="native-select-icon"] { --tw-translate-y: 0; }
 [data-slot="select-trigger"] > svg, [data-slot="native-select-icon"] { position: absolute; right: 10px; top: 50%; translate: none; transform: translateY(-50%); width: 16px; height: 16px; }
 [data-slot="input"]:is([type="date"], [type="time"], [type="datetime-local"], [type="month"]) { position: relative; padding-inline: 10px; height: calc(var(--spacing) * 8); }
 [data-slot="input"]::-webkit-calendar-picker-indicator { width: 16px; height: 16px; margin: 0; padding: 0; }

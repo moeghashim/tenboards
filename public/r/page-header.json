@@ -369,6 +369,7 @@
       "padding": "0 36px 0 10px"
     },
     "[data-slot=\"native-select\"]": { "display": "block" },
+    "[data-slot=\"native-select-icon\"]": { "--tw-translate-y": "0" },
     "[data-slot=\"select-trigger\"] > svg, [data-slot=\"native-select-icon\"]": {
       "position": "absolute",
       "right": "10px",
