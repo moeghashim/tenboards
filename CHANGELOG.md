@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Changed (v0.13.1 — Task 002: first-load performance)
+
+- Parallelise independent SSR loader awaits (`getDashboardLayout`, `getAccounts`, `loadProjectNavigation` in the dashboard layout; dynamic imports and DB queries in `default`; project `members`/`metrics` reads) and add a lightweight `readProjectNavigation()` read so sidebar navigation does not compute unused member/metric records.
+- Group tiny shared vendor modules (`lucide-react`, `date-fns`, `@ui-sdk/*`, `@tanstack/*` router/start, `zod`) into dedicated client vendor chunks in `vite.config.ts` without pulling route-specific libraries (Recharts, FullCalendar, OpenUI, Shiki) into the entry, cutting `/dashboard/default` first-load requests from 127 to 34 and transferred JS from 562 KB to 540 KB.
+- Load font-picker fonts on demand (`ensureFontLoaded` in `src/lib/fonts/font-runtime.ts`) and remove background preloading of all 17 Google Fonts from `ThemeBootScript` (`src/scripts/theme-boot.tsx`), eliminating 16–32 idle Google Fonts stylesheet requests on `/dashboard/default`, `/mail` and `/dashboard/mail` while preserving flash-free saved-font reload.
+
 ### Changed (v0.13.1 — Task 001: navigation performance)
 
 - Enable TanStack Router intent preloading (`defaultPreload: "intent"`, `defaultPreloadDelay: 50`) and 30 s loader/preload caching (`defaultStaleTime: 30_000`, `defaultPreloadStaleTime: 30_000`) so hovered/focused links preload before click, repeat visits within 30 s issue zero server-function requests, and the dashboard layout loader does not re-run on child navigations within the stale window.

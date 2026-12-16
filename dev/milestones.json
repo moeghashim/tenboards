@@ -295,7 +295,7 @@
       "tasks": ["001-navigation", "002-first-load"],
       "taskStatuses": {
         "001-navigation": "in-review",
-        "002-first-load": "planned"
+        "002-first-load": "in-review"
       }
     }
   ]
