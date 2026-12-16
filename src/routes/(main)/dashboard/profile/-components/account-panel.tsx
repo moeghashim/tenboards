@@ -3,8 +3,9 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "@tanstack/react-router";
 
 import { Button } from "@/components/ui/button";
-import { Field, FieldError, FieldLabel } from "@/components/ui/field";
+import { Field, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+import { FieldError } from "@/components/ui-ext/field";
 import type { AccountDetails } from "@/lib/auth/account.server";
 import { getAccountDetails, revokeAccountSession } from "@/lib/auth/account-functions";
 import { authClient, authError } from "@/lib/auth/client";

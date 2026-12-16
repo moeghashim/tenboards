@@ -3,9 +3,10 @@ import { Controller, useForm } from "react-hook-form";
 import { z } from "zod";
 
 import { Button } from "@/components/ui/button";
-import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
+import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { toast } from "@/components/ui/toast";
+import { FieldError } from "@/components/ui-ext/field";
 import { authClient } from "@/lib/auth/client";
 
 import { AuthFeedback, useAuthFlow } from "./auth-flow";

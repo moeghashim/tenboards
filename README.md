@@ -53,8 +53,9 @@ Open <http://localhost:3000/> for the homepage or <http://localhost:3000/dashboa
 | --- | --- |
 | `npm run dev` | Development server on port 3000 |
 | `npm run build` / `npm run preview` | Production build; preview the compiled Worker locally |
-| `npm run check` | Biome, design guardrails, skills, registry and llms freshness |
+| `npm run check` | Biome, design guardrails, skills, registry, llms and UI upstream lock |
 | `npm run typecheck` | TypeScript |
+| `npm run ui:sync` / `npm run check:ui-upstream` | Regenerate `src/components/ui/` from shadcn CLI and verify its hash lock |
 | `npm run verify:page -- <route>` / `-- --all` | Four-state screenshots, axe and runtime checks |
 | `npm run new:dashboard <slug>` / `new:page <slug>` | Scaffold a page |
 | `npm run registry:build` / `npm run llms:build` | Regenerate registry JSON and LLM docs |
