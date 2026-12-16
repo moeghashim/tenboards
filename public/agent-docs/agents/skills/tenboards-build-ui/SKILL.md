@@ -115,6 +115,15 @@ Below 640px DataTable defaults to labeled cards. Provide rowActions for
 record-specific menu commands. Use mobile="scroll" for comparison tables.
 Check narrow layouts with node --experimental-strip-types scripts/mobile-width.ts.
 
+Use RecordTable (from `@/components/blocks`) instead of DataTable when a page
+needs dense spreadsheet-style inline editing, per-column filters, column
+reorder/hide, totals or right-click/`Shift+F10` row menus (as on Users and
+Products). Keep `DataTable` for read-only sortable/paginated tables with mobile
+card reflow. Guard every RecordTable write with a `createServerFn({ method: "POST" })`
+calling `requireSession()` and validating input with Zod; never mutate server
+fixture arrays in demo mode, and revert + show `cellStatus[key] = "error"` and a
+toast on failure.
+
 Use EmptyState with a clear action for filtered results, ErrorState with retry
 and sanitized details for failures, and DashboardPending or TablePending for
 delayed loading. Keep metric values final in SSR. Only animate after hydration

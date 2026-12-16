@@ -1,79 +1,311 @@
-import { useCallback, useMemo, useRef, useState } from "react";
+import { type Dispatch, type SetStateAction, useCallback, useEffect, useMemo, useRef, useState } from "react";
 
-import { useTable } from "@tanstack/react-table";
+import { Barcode, Boxes, DollarSign, Folder, Package, Search, Tag, TrendingUp } from "lucide-react";
 
-import { Search } from "lucide-react";
-
-import { FilterSelect } from "@/components/blocks";
+import {
+  type CellSaveStatus,
+  type ColumnFilter,
+  EmptyState,
+  FilterSelect,
+  type RecordColumn,
+  RecordTable,
+  type SortState,
+  type TagTone,
+} from "@/components/blocks";
 import { Button } from "@/components/ui/button";
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
 import { toast } from "@/components/ui/toast";
-import { dataTableFeatures } from "@/lib/data-table-features";
+import { PRODUCT_CATEGORIES, PRODUCT_STATUSES, type UpdateProductInput } from "@/server/data/products-schema";
 
 import { MobileFilters } from "../../-components/mobile-controls";
 import { useCatalog } from "./catalog-context";
-import type { Product } from "./data";
-import { ProductForm } from "./product-form";
-import { createProductsColumns } from "./products-columns";
-import { ProductsTable } from "./products-table";
+import { currency, number, type Product, type ProductStatus } from "./data";
+import { type EditableProductField, ProductSheet } from "./product-sheet";
+import { updateProduct } from "./update-product";
 
-export function Products() {
-  const { categories, statuses, products: initialProducts } = useCatalog();
-  const [products, setProducts] = useState(initialProducts);
-  const [editor, setEditor] = useState<Product | null>(null);
+const categoryTones: Record<string, TagTone> = {
+  Clothing: "blue",
+  Footwear: "violet",
+  Accessories: "teal",
+  "Home & living": "amber",
+  Beauty: "green",
+  Electronics: "gray",
+};
 
-  const editorTrigger = useRef<HTMLElement | null>(null);
-  const editProduct = useCallback((product: Product) => {
-    editorTrigger.current = document.querySelector<HTMLElement>(`button[data-product-id="${product.id}"]`);
-    setEditor(product);
+const statusTones: Record<ProductStatus, TagTone> = {
+  Active: "green",
+  Draft: "amber",
+  Archived: "gray",
+};
+
+const categoryOptions = PRODUCT_CATEGORIES.map((category) => ({
+  value: category,
+  tone: categoryTones[category] ?? ("gray" as const),
+}));
+
+const statusOptions = PRODUCT_STATUSES.map((status) => ({
+  value: status,
+  tone: statusTones[status],
+}));
+
+const columns: RecordColumn<Product>[] = [
+  {
+    id: "name",
+    header: "Product",
+    icon: Package,
+    type: "text",
+    accessor: (row) => row.name,
+    width: 240,
+    editable: true,
+    aggregate: "count",
+  },
+  {
+    id: "sku",
+    header: "SKU",
+    icon: Barcode,
+    type: "text",
+    accessor: (row) => row.sku,
+    width: 145,
+    editable: false,
+  },
+  {
+    id: "category",
+    header: "Category",
+    icon: Folder,
+    type: "tag",
+    accessor: (row) => row.category,
+    width: 155,
+    editable: true,
+    options: categoryOptions,
+  },
+  {
+    id: "status",
+    header: "Status",
+    icon: Tag,
+    type: "tag",
+    accessor: (row) => row.status,
+    width: 125,
+    editable: true,
+    options: statusOptions,
+  },
+  {
+    id: "price",
+    header: "Price",
+    icon: DollarSign,
+    type: "currency",
+    accessor: (row) => row.price,
+    width: 125,
+    editable: true,
+    format: (v) => currency.format(v),
+    aggregate: "avg",
+  },
+  {
+    id: "stock",
+    header: "Stock",
+    icon: Boxes,
+    type: "number",
+    accessor: (row) => row.stock,
+    width: 115,
+    editable: true,
+    inputType: "numeric",
+    format: (v) => number.format(v),
+    aggregate: "sum",
+  },
+  {
+    id: "sold",
+    header: "Sold",
+    icon: TrendingUp,
+    type: "number",
+    accessor: (row) => row.sold,
+    width: 115,
+    editable: false,
+    format: (v) => number.format(v),
+    aggregate: "sum",
+  },
+];
+
+function errorReason(error: unknown): string {
+  if (error instanceof Error && error.message.trim()) {
+    try {
+      const parsed = JSON.parse(error.message) as Array<{ message?: string }>;
+      if (Array.isArray(parsed) && parsed[0]?.message) return parsed[0].message;
+    } catch {
+      // Plain error message
+    }
+    return error.message;
+  }
+  return "Request failed. Please try again.";
+}
+
+export function Products({
+  products,
+  setProducts,
+}: {
+  products: Product[];
+  setProducts: Dispatch<SetStateAction<Product[]>>;
+}) {
+  const { categories, statuses } = useCatalog();
+  const [selection, setSelection] = useState<string[]>([]);
+  const [sort, setSort] = useState<SortState>(null);
+  const [tableFilters, setTableFilters] = useState<ColumnFilter[]>([]);
+  const [search, setSearch] = useState("");
+  const [status, setStatus] = useState("All");
+  const [category, setCategory] = useState("All");
+  const [openRowId, setOpenRowId] = useState<string | null>(null);
+  const [cellStatus, setCellStatus] = useState<Record<string, CellSaveStatus>>({});
+  const timersRef = useRef<Map<string, ReturnType<typeof setTimeout>>>(new Map());
+
+  useEffect(() => {
+    const timers = timersRef.current;
+    return () => {
+      for (const timer of timers.values()) clearTimeout(timer);
+      timers.clear();
+    };
   }, []);
-  const duplicateProduct = useCallback((product: Product) => {
-    const id = crypto.randomUUID();
-    setProducts((current) => [
-      {
-        ...product,
-        id,
-        name: `${product.name} (copy)`,
-        sku: `COPY-${id.replaceAll("-", "")}`,
-        status: "Draft",
-        sold: 0,
-      },
-      ...current,
-    ]);
-    toast({ title: "Product duplicated as a draft.", type: "success" });
-  }, []);
-  const columns = useMemo(() => createProductsColumns(editProduct, duplicateProduct), [editProduct, duplicateProduct]);
 
-  const table = useTable({
-    features: dataTableFeatures,
-    data: products,
-    columns,
-    initialState: {
-      columnVisibility: { search: false },
-      pagination: { pageIndex: 0, pageSize: 10 },
+  const setStatusBriefly = useCallback((key: string, next: CellSaveStatus, clearAfterMs?: number) => {
+    const prev = timersRef.current.get(key);
+    if (prev) clearTimeout(prev);
+    setCellStatus((current) => ({ ...current, [key]: next }));
+    if (clearAfterMs) {
+      const id = setTimeout(() => {
+        setCellStatus((current) => {
+          const copy = { ...current };
+          delete copy[key];
+          return copy;
+        });
+        timersRef.current.delete(key);
+      }, clearAfterMs);
+      timersRef.current.set(key, id);
+    }
+  }, []);
+
+  const saveField = useCallback(
+    async (id: string, field: EditableProductField, rawValue: string) => {
+      const key = `${id}:${field}`;
+      let previousRow: Product | undefined;
+      let optimisticValue: string | number = rawValue;
+
+      if (field === "price" || field === "stock") {
+        const cleaned = rawValue.replace(/[\s,$]/g, "");
+        optimisticValue = cleaned === "" ? Number.NaN : Number(cleaned);
+      }
+
+      setProducts((current) => {
+        previousRow = current.find((p) => p.id === id);
+        if (!previousRow) return current;
+        if (field === "price" || field === "stock") {
+          if (Number.isNaN(optimisticValue as number)) return current;
+        }
+        return current.map((row) => (row.id === id ? { ...row, [field]: optimisticValue } : row));
+      });
+      if (!previousRow) return;
+      const snapshot = previousRow;
+      setStatusBriefly(key, "saving");
+
+      try {
+        let payload: UpdateProductInput;
+        if (field === "name") {
+          payload = { id, field, value: rawValue };
+        } else if (field === "category") {
+          payload = { id, field, value: rawValue as (typeof PRODUCT_CATEGORIES)[number] };
+        } else if (field === "status") {
+          payload = { id, field, value: rawValue as (typeof PRODUCT_STATUSES)[number] };
+        } else if (field === "price") {
+          payload = { id, field, value: optimisticValue as number };
+        } else {
+          payload = { id, field, value: optimisticValue as number };
+        }
+        const result = await updateProduct({ data: payload });
+        setProducts((current) =>
+          current.map((row) => {
+            if (row.id !== id) return row;
+            if (result.product) return result.product;
+            return { ...row, [result.field]: result.value };
+          }),
+        );
+        setStatusBriefly(key, "saved", 1200);
+      } catch (error) {
+        setProducts((current) => current.map((row) => (row.id === id ? snapshot : row)));
+        setStatusBriefly(key, "error", 2500);
+        toast({
+          title: "Could not save change",
+          description: errorReason(error),
+          type: "error",
+        });
+      }
     },
-    getRowId: (row) => row.id,
-    autoResetPageIndex: false,
-    enableRowSelection: true,
-    enableSorting: false,
-  });
+    [setProducts, setStatusBriefly],
+  );
 
-  const search = (table.getColumn("search")?.getFilterValue() as string | undefined) ?? "";
-  const status = (table.getColumn("status")?.getFilterValue() as string | undefined) ?? "All";
-  const category = (table.getColumn("category")?.getFilterValue() as string | undefined) ?? "All";
+  const handleCellCommit = useCallback(
+    (rowId: string, columnId: string, value: string | boolean) => {
+      if (
+        columnId !== "name" &&
+        columnId !== "category" &&
+        columnId !== "status" &&
+        columnId !== "price" &&
+        columnId !== "stock"
+      ) {
+        return;
+      }
+      void saveField(rowId, columnId, String(value));
+    },
+    [saveField],
+  );
 
-  function filterColumn(id: string, value: string) {
-    table.getColumn(id)?.setFilterValue(!value || (id !== "search" && value === "All") ? undefined : value);
-    table.setPageIndex(0);
-  }
+  const duplicateProduct = useCallback(
+    (product: Product) => {
+      const id = `prod-${crypto.randomUUID().slice(0, 8)}`;
+      setProducts((current) => [
+        {
+          ...product,
+          id,
+          name: `${product.name} (copy)`,
+          sku: `COPY-${id.slice(-6).toUpperCase()}`,
+          status: "Draft",
+          sold: 0,
+        },
+        ...current,
+      ]);
+      toast({ title: "Product duplicated as a draft.", type: "success" });
+    },
+    [setProducts],
+  );
 
-  function resetFilters() {
-    table.resetColumnFilters();
-    table.setPageIndex(0);
-  }
+  const visibleRows = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    return products.filter((product) => {
+      if (q && !`${product.name} ${product.sku}`.toLowerCase().includes(q)) return false;
+      if (status !== "All" && product.status !== status) return false;
+      if (category !== "All" && product.category !== category) return false;
+      return true;
+    });
+  }, [products, search, status, category]);
+
+  const statusCounts = useMemo(() => {
+    let active = 0;
+    let draft = 0;
+    let archived = 0;
+    for (const row of visibleRows) {
+      if (row.status === "Active") active++;
+      else if (row.status === "Draft") draft++;
+      else archived++;
+    }
+    return { active, draft, archived };
+  }, [visibleRows]);
+
+  const openProduct = useMemo(() => products.find((p) => p.id === openRowId) ?? null, [products, openRowId]);
+
+  const resetFilters = () => {
+    setSearch("");
+    setStatus("All");
+    setCategory("All");
+    setTableFilters([]);
+  };
 
   return (
-    <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-4">
+    <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-3">
       <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 px-4 md:px-6">
         <InputGroup className="w-full sm:w-64">
           <InputGroupAddon>
@@ -85,7 +317,7 @@ export function Products() {
             aria-label="Search products"
             placeholder="Search products…"
             value={search}
-            onChange={(event) => filterColumn("search", event.target.value)}
+            onChange={(event) => setSearch(event.target.value)}
           />
         </InputGroup>
         <MobileFilters
@@ -104,7 +336,8 @@ export function Products() {
             },
           ]}
           apply={(values) => {
-            for (const [key, value] of Object.entries(values)) filterColumn(key, value);
+            if (values.status !== undefined) setStatus(values.status || "All");
+            if (values.category !== undefined) setCategory(values.category || "All");
           }}
         />
         <div className="hidden flex-wrap items-center gap-2 sm:flex">
@@ -117,32 +350,119 @@ export function Products() {
             label="Status"
             value={status}
             options={["All", ...statuses].map((value) => ({ value, label: value }))}
-            onValueChange={(value) => filterColumn("status", value)}
+            onValueChange={(value) => setStatus(value || "All")}
           />
           <FilterSelect
             label="Category"
             value={category}
             options={["All", ...categories].map((value) => ({ value, label: value }))}
-            onValueChange={(value) => filterColumn("category", value)}
+            onValueChange={(value) => setCategory(value || "All")}
           />
         </div>
       </div>
-      <ProductsTable table={table} onReset={resetFilters} />
 
-      {editor && (
-        <ProductForm
-          product={editor}
-          returnFocus={editorTrigger}
-          products={products}
-          onClose={() => setEditor(null)}
-          onSave={(product) => {
-            setProducts((current) => current.map((p) => (p.id === product.id ? product : p)));
-            setEditor(null);
-            resetFilters();
-            toast({ title: "Product saved in this demo session.", type: "success" });
+      <div className="text-muted-foreground flex shrink-0 flex-wrap items-center justify-between gap-2 px-4 text-sm tabular-nums md:px-6">
+        <div className="flex flex-wrap items-center gap-2" aria-live="polite">
+          <span>{selection.length} selected</span>
+          <span>·</span>
+          <span>
+            {visibleRows.length} products ({statusCounts.active} active, {statusCounts.draft} draft,{" "}
+            {statusCounts.archived} archived)
+          </span>
+        </div>
+        {selection.length > 0 && (
+          <div className="flex flex-wrap items-center gap-2">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => {
+                for (const id of selection) {
+                  void saveField(id, "status", "Archived");
+                }
+              }}
+            >
+              Archive selected
+            </Button>
+            <Button variant="ghost" size="sm" onClick={() => setSelection([])}>
+              Clear selection
+            </Button>
+          </div>
+        )}
+      </div>
+
+      <div className="flex min-h-0 flex-1 flex-col border-t">
+        <RecordTable
+          data={visibleRows}
+          getRowId={(row) => row.id}
+          columns={columns}
+          selection={selection}
+          onSelectionChange={setSelection}
+          sort={sort}
+          onSortChange={setSort}
+          filters={tableFilters}
+          onFiltersChange={setTableFilters}
+          cellStatus={cellStatus}
+          onCellCommit={handleCellCommit}
+          openRowId={openRowId}
+          onRowOpen={(id) => setOpenRowId(id)}
+          aria-label="Products catalog"
+          rowMenu={(target) => {
+            const targetProduct = products.find((p) => p.id === target.rowId);
+            return (
+              <>
+                <RecordTable.MenuItem onSelect={() => setOpenRowId(target.rowId)}>
+                  View &amp; edit details
+                </RecordTable.MenuItem>
+                {targetProduct && (
+                  <RecordTable.MenuItem onSelect={() => duplicateProduct(targetProduct)}>
+                    Duplicate as draft
+                  </RecordTable.MenuItem>
+                )}
+                {targetProduct && (
+                  <RecordTable.MenuItem
+                    onSelect={async () => {
+                      try {
+                        await navigator.clipboard.writeText(targetProduct.sku);
+                        toast({ title: "SKU copied", description: targetProduct.sku, type: "success" });
+                      } catch {
+                        toast({ title: "Copy unavailable", description: targetProduct.sku, type: "info" });
+                      }
+                    }}
+                  >
+                    Copy SKU
+                  </RecordTable.MenuItem>
+                )}
+                <RecordTable.MenuSeparator />
+                <RecordTable.MenuItem
+                  variant="danger"
+                  onSelect={() => {
+                    for (const id of target.rowIds) {
+                      void saveField(id, "status", "Archived");
+                    }
+                  }}
+                >
+                  Archive {target.rowIds.length > 1 ? `(${target.rowIds.length})` : "product"}
+                </RecordTable.MenuItem>
+              </>
+            );
           }}
+          empty={
+            <EmptyState
+              title="No matching products"
+              description="Try adjusting your search or filter selections."
+              onClear={resetFilters}
+            />
+          }
         />
-      )}
+      </div>
+
+      <ProductSheet
+        product={openProduct}
+        onOpenChange={(open) => {
+          if (!open) setOpenRowId(null);
+        }}
+        onSaveField={saveField}
+      />
     </div>
   );
 }
