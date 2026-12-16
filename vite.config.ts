@@ -38,6 +38,14 @@ const config = defineConfig(({ command }) => {
       },
     },
     plugins: [
+      {
+        name: "tenboards-blocks-barrel-treeshake",
+        transform(_code, id) {
+          if (id.endsWith("/src/components/blocks/index.ts") || id.endsWith("/src/components/blocks/record-table.ts")) {
+            return { moduleSideEffects: false };
+          }
+        },
+      },
       devtools({
         injectSource: {
           enabled: true,
