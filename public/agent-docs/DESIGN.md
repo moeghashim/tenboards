@@ -150,6 +150,8 @@ Patient Monitoring retains local simulation and signal identity: labelled ECG/su
 
 The public `DataTable` accepts a caller-owned TanStack Table v9 instance configured with `dataTableFeatures`. Shared sort buttons, Previous/Next controls, row counts and an empty slot compose the protected table/button primitives. Labelled mobile fields retain all visible columns; the optional scroll mode preserves tabular layout. Column definitions and server/client state remain outside the block. Specialized route tables retain their existing layouts.
 
+`RecordTable` (`src/components/record-table/`, re-exported from `@/components/blocks`) is the second table block for dense, spreadsheet-style record management (used on Users and Products). Adapted from the MIT-licensed Signalt record table (`UPSTREAM.md`), it maps every colour onto tenboards semantic tokens and `--app-font-sans` with Lucide icons, preserving ≥13px body/table text, ≥12px metadata, ≥24px targets, visible focus, SSR-safe `useReducedMotion()` guards and row virtualization inside `<table role="grid">`. Use `RecordTable` when a page needs inline editing, per-column filters, column reorder/hide, totals or right-click/`Shift+F10` row menus; use `DataTable` for read-only sortable/paginated listings with mobile card reflow.
+
 `/dashboard/kit` uses Operate mode and the established compact tokens. A single PageHeader, fragment-link navigation and separated example sections expose the blocks, their variants and static source. Examples use the live compiled modules as their copyable source. No tokens, presets or protected primitives change.
 
 ## App-page headings

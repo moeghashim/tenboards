@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 import { zodResolver } from "@hookform/resolvers/zod";
 import { PackagePlus, X } from "lucide-react";
 import { Controller, useForm } from "react-hook-form";
@@ -18,11 +20,11 @@ import { Field, FieldDescription, FieldGroup, FieldLabel } from "@/components/ui
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+import { toast } from "@/components/ui/toast";
 import { FieldError } from "@/components/ui-ext/field";
-import { demoFeedback } from "@/lib/demo-feedback";
 
 import { useCatalog } from "./catalog-context";
-import type { Category, ProductStatus } from "./data";
+import type { Category, Product, ProductStatus } from "./data";
 import { maxProductImageSize, ProductImagesField, productImageTypes } from "./product-images-field";
 
 const createProductSchema = (categories: Category[], statuses: ProductStatus[]) =>
@@ -59,8 +61,9 @@ const createProductSchema = (categories: Category[], statuses: ProductStatus[]) 
 
 type ProductFormValues = z.infer<ReturnType<typeof createProductSchema>>;
 
-export function AddProductDrawer() {
+export function AddProductDrawer({ onAddProduct }: { onAddProduct?: (product: Product) => void }) {
   const { categories, statuses } = useCatalog();
+  const [open, setOpen] = useState(false);
   const productSchema = createProductSchema(categories, statuses);
   const form = useForm<ProductFormValues>({
     resolver: zodResolver(productSchema),
@@ -80,10 +83,11 @@ export function AddProductDrawer() {
 
   return (
     <Drawer
+      open={open}
       swipeDirection="right"
-      onOpenChange={(open) => {
-        if (open) demoFeedback("Add product");
-        else form.reset();
+      onOpenChange={(nextOpen) => {
+        setOpen(nextOpen);
+        if (!nextOpen) form.reset();
       }}
     >
       <DrawerTrigger render={<Button size="sm" />}>
@@ -105,7 +109,22 @@ export function AddProductDrawer() {
         <form
           className="flex min-h-0 flex-1 flex-col"
           noValidate
-          onSubmit={form.handleSubmit(() => demoFeedback("Product validated"))}
+          onSubmit={form.handleSubmit((values) => {
+            const created: Product = {
+              id: `prod-${crypto.randomUUID().slice(0, 8)}`,
+              name: values.name.trim(),
+              sku: values.sku.trim().toUpperCase(),
+              category: values.category,
+              status: values.status,
+              price: Number(values.price),
+              stock: Number(values.stock),
+              sold: 0,
+            };
+            onAddProduct?.(created);
+            setOpen(false);
+            form.reset();
+            toast({ title: "Product added", description: `${created.name} (${created.sku})`, type: "success" });
+          })}
         >
           <div className="min-h-0 flex-1 overflow-y-auto p-4">
             <FieldGroup className="gap-4">
