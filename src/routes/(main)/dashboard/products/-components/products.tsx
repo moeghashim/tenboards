@@ -1,18 +1,30 @@
-import { type Dispatch, type SetStateAction, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  type Dispatch,
+  type ReactNode,
+  type SetStateAction,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 
 import { Barcode, Boxes, DollarSign, Folder, Package, Search, Tag, TrendingUp } from "lucide-react";
 
 import {
+  DashboardCard as Card,
   type CellSaveStatus,
   type ColumnFilter,
   EmptyState,
   FilterSelect,
+  PageHeader,
   type RecordColumn,
   RecordTable,
   type SortState,
   type TagTone,
 } from "@/components/blocks";
 import { Button } from "@/components/ui/button";
+import { CardContent, CardHeader } from "@/components/ui/card";
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
 import { toast } from "@/components/ui/toast";
 import { PRODUCT_CATEGORIES, PRODUCT_STATUSES, type UpdateProductInput } from "@/server/data/products-schema";
@@ -140,9 +152,12 @@ function errorReason(error: unknown): string {
 export function Products({
   products,
   setProducts,
+  addAction,
 }: {
   products: Product[];
   setProducts: Dispatch<SetStateAction<Product[]>>;
+  /** Route-owned "Add product" control shown in the card header. */
+  addAction?: ReactNode;
 }) {
   const { categories, statuses } = useCatalog();
   const [selection, setSelection] = useState<string[]>([]);
@@ -303,42 +318,56 @@ export function Products({
   };
 
   return (
-    <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-3">
-      <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 px-4 md:px-6">
-        <InputGroup className="w-full sm:w-64">
-          <InputGroupAddon>
-            <Search />
-          </InputGroupAddon>
-          <InputGroupInput
-            className="h-8"
-            type="text"
-            aria-label="Search products"
-            placeholder="Search products…"
-            value={search}
-            onChange={(event) => setSearch(event.target.value)}
-          />
-        </InputGroup>
-        <MobileFilters
-          fields={[
-            {
-              id: "status",
-              label: "Status",
-              value: status,
-              options: ["All", ...statuses].map((value) => ({ value, label: value })),
-            },
-            {
-              id: "category",
-              label: "Category",
-              value: category,
-              options: ["All", ...categories].map((value) => ({ value, label: value })),
-            },
-          ]}
-          apply={(values) => {
-            if (values.status !== undefined) setStatus(values.status || "All");
-            if (values.category !== undefined) setCategory(values.category || "All");
-          }}
+    <Card>
+      <CardHeader className="border-b">
+        <PageHeader
+          title="Products"
+          description="Manage your catalog, inventory, pricing, and product availability. Click any editable cell or press Enter to edit inline."
+          actions={
+            <>
+              <InputGroup className="w-full md:w-64">
+                <InputGroupAddon align="inline-start">
+                  <Search className="size-3.5" />
+                </InputGroupAddon>
+                <InputGroupInput
+                  className="h-8"
+                  type="text"
+                  aria-label="Search products"
+                  placeholder="Search products…"
+                  value={search}
+                  onChange={(event) => setSearch(event.target.value)}
+                />
+              </InputGroup>
+              {addAction}
+            </>
+          }
         />
-        <div className="hidden flex-wrap items-center gap-2 sm:flex">
+      </CardHeader>
+
+      <CardContent className="flex flex-col gap-4 px-0 pb-0">
+        <div className="px-4 sm:hidden">
+          <MobileFilters
+            fields={[
+              {
+                id: "status",
+                label: "Status",
+                value: status,
+                options: ["All", ...statuses].map((value) => ({ value, label: value })),
+              },
+              {
+                id: "category",
+                label: "Category",
+                value: category,
+                options: ["All", ...categories].map((value) => ({ value, label: value })),
+              },
+            ]}
+            apply={(values) => {
+              if (values.status !== undefined) setStatus(values.status || "All");
+              if (values.category !== undefined) setCategory(values.category || "All");
+            }}
+          />
+        </div>
+        <div className="hidden flex-wrap items-center gap-2 px-4 sm:flex">
           {(search || status !== "All" || category !== "All") && (
             <Button variant="ghost" size="sm" onClick={resetFilters}>
               Clear filters
@@ -357,102 +386,102 @@ export function Products({
             onValueChange={(value) => setCategory(value || "All")}
           />
         </div>
-      </div>
 
-      <div className="text-muted-foreground flex shrink-0 flex-wrap items-center justify-between gap-2 px-4 text-sm tabular-nums md:px-6">
-        <div className="flex flex-wrap items-center gap-2" aria-live="polite">
-          <span>{selection.length} selected</span>
-          <span>·</span>
-          <span>
-            {visibleRows.length} products ({statusCounts.active} active, {statusCounts.draft} draft,{" "}
-            {statusCounts.archived} archived)
-          </span>
-        </div>
-        {selection.length > 0 && (
-          <div className="flex flex-wrap items-center gap-2">
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => {
-                for (const id of selection) {
-                  void saveField(id, "status", "Archived");
-                }
-              }}
-            >
-              Archive selected
-            </Button>
-            <Button variant="ghost" size="sm" onClick={() => setSelection([])}>
-              Clear selection
-            </Button>
+        <div className="text-muted-foreground flex flex-wrap items-center justify-between gap-2 px-4 text-sm tabular-nums">
+          <div className="flex flex-wrap items-center gap-2" aria-live="polite">
+            <span>{selection.length} selected</span>
+            <span>·</span>
+            <span>
+              {visibleRows.length} products ({statusCounts.active} active, {statusCounts.draft} draft,{" "}
+              {statusCounts.archived} archived)
+            </span>
           </div>
-        )}
-      </div>
+          {selection.length > 0 && (
+            <div className="flex flex-wrap items-center gap-2">
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => {
+                  for (const id of selection) {
+                    void saveField(id, "status", "Archived");
+                  }
+                }}
+              >
+                Archive selected
+              </Button>
+              <Button variant="ghost" size="sm" onClick={() => setSelection([])}>
+                Clear selection
+              </Button>
+            </div>
+          )}
+        </div>
 
-      <div className="flex min-h-0 flex-1 flex-col border-t">
-        <RecordTable
-          data={visibleRows}
-          getRowId={(row) => row.id}
-          columns={columns}
-          selection={selection}
-          onSelectionChange={setSelection}
-          sort={sort}
-          onSortChange={setSort}
-          filters={tableFilters}
-          onFiltersChange={setTableFilters}
-          cellStatus={cellStatus}
-          onCellCommit={handleCellCommit}
-          openRowId={openRowId}
-          onRowOpen={(id) => setOpenRowId(id)}
-          aria-label="Products catalog"
-          rowMenu={(target) => {
-            const targetProduct = products.find((p) => p.id === target.rowId);
-            return (
-              <>
-                <RecordTable.MenuItem onSelect={() => setOpenRowId(target.rowId)}>
-                  View &amp; edit details
-                </RecordTable.MenuItem>
-                {targetProduct && (
-                  <RecordTable.MenuItem onSelect={() => duplicateProduct(targetProduct)}>
-                    Duplicate as draft
+        <div className="flex h-140 flex-col border-t">
+          <RecordTable
+            data={visibleRows}
+            getRowId={(row) => row.id}
+            columns={columns}
+            selection={selection}
+            onSelectionChange={setSelection}
+            sort={sort}
+            onSortChange={setSort}
+            filters={tableFilters}
+            onFiltersChange={setTableFilters}
+            cellStatus={cellStatus}
+            onCellCommit={handleCellCommit}
+            openRowId={openRowId}
+            onRowOpen={(id) => setOpenRowId(id)}
+            aria-label="Products catalog"
+            rowMenu={(target) => {
+              const targetProduct = products.find((p) => p.id === target.rowId);
+              return (
+                <>
+                  <RecordTable.MenuItem onSelect={() => setOpenRowId(target.rowId)}>
+                    View &amp; edit details
                   </RecordTable.MenuItem>
-                )}
-                {targetProduct && (
+                  {targetProduct && (
+                    <RecordTable.MenuItem onSelect={() => duplicateProduct(targetProduct)}>
+                      Duplicate as draft
+                    </RecordTable.MenuItem>
+                  )}
+                  {targetProduct && (
+                    <RecordTable.MenuItem
+                      onSelect={async () => {
+                        try {
+                          await navigator.clipboard.writeText(targetProduct.sku);
+                          toast({ title: "SKU copied", description: targetProduct.sku, type: "success" });
+                        } catch {
+                          toast({ title: "Copy unavailable", description: targetProduct.sku, type: "info" });
+                        }
+                      }}
+                    >
+                      Copy SKU
+                    </RecordTable.MenuItem>
+                  )}
+                  <RecordTable.MenuSeparator />
                   <RecordTable.MenuItem
-                    onSelect={async () => {
-                      try {
-                        await navigator.clipboard.writeText(targetProduct.sku);
-                        toast({ title: "SKU copied", description: targetProduct.sku, type: "success" });
-                      } catch {
-                        toast({ title: "Copy unavailable", description: targetProduct.sku, type: "info" });
+                    variant="danger"
+                    onSelect={() => {
+                      for (const id of target.rowIds) {
+                        void saveField(id, "status", "Archived");
                       }
                     }}
                   >
-                    Copy SKU
+                    Archive {target.rowIds.length > 1 ? `(${target.rowIds.length})` : "product"}
                   </RecordTable.MenuItem>
-                )}
-                <RecordTable.MenuSeparator />
-                <RecordTable.MenuItem
-                  variant="danger"
-                  onSelect={() => {
-                    for (const id of target.rowIds) {
-                      void saveField(id, "status", "Archived");
-                    }
-                  }}
-                >
-                  Archive {target.rowIds.length > 1 ? `(${target.rowIds.length})` : "product"}
-                </RecordTable.MenuItem>
-              </>
-            );
-          }}
-          empty={
-            <EmptyState
-              title="No matching products"
-              description="Try adjusting your search or filter selections."
-              onClear={resetFilters}
-            />
-          }
-        />
-      </div>
+                </>
+              );
+            }}
+            empty={
+              <EmptyState
+                title="No matching products"
+                description="Try adjusting your search or filter selections."
+                onClear={resetFilters}
+              />
+            }
+          />
+        </div>
+      </CardContent>
 
       <ProductSheet
         product={openProduct}
@@ -461,6 +490,6 @@ export function Products({
         }}
         onSaveField={saveField}
       />
-    </div>
+    </Card>
   );
 }
