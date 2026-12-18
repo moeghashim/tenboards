@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.15.1 — Products card layout (2026-12-18)
+
+Release: [v0.15.1](https://github.com/moeghashim/tenboards/releases/tag/v0.15.1).
+
+### Changed
+
+- `/dashboard/products` now uses the same card layout as `/dashboard/users`: a `DashboardCard` whose header holds the `PageHeader` title, description, search and Add product, followed by filters, selection/status counts and a fixed-height `RecordTable`. Editing, totals and the Add product drawer are unchanged.
+
 ## v0.15.0 — RecordTable (2026-12-16)
 
 Release: [v0.15.0](https://github.com/moeghashim/tenboards/releases/tag/v0.15.0). Merged as #108, #109 and #111. Users and Products become spreadsheet-style tables with inline editing; every other page is unchanged (production pixel diff ≤0.01% per route).
