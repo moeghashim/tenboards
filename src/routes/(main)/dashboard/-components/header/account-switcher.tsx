@@ -95,8 +95,8 @@ export function AccountSwitcher({
       >
         {sidebar ? (
           <>
-            <Avatar className="size-5 shrink-0" aria-hidden="true">
-              <AvatarFallback>{initials}</AvatarFallback>
+            <Avatar className="size-6 shrink-0" aria-hidden="true">
+              <AvatarFallback className="bg-card ring-border text-xs ring-1">{initials}</AvatarFallback>
             </Avatar>
             <span className="truncate font-medium">{activeUser.name}</span>
             <span className="sr-only"> — Demo account</span>
@@ -134,7 +134,7 @@ export function AccountSwitcher({
               </Avatar>
               <div className="grid min-w-0 flex-1 text-left text-sm leading-tight">
                 <span className="truncate font-semibold">{user.name}</span>
-                <span className="truncate text-xs capitalize">{user.email}</span>
+                <span className="truncate text-xs">{user.email}</span>
               </div>
               <span
                 className={cn(

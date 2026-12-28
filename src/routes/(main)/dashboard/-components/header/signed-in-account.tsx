@@ -48,8 +48,8 @@ export function SignedInAccount({
       >
         {sidebar ? (
           <>
-            <Avatar className="size-5 shrink-0" aria-hidden="true">
-              <AvatarFallback>{initials}</AvatarFallback>
+            <Avatar className="size-6 shrink-0" aria-hidden="true">
+              <AvatarFallback className="bg-card ring-border text-xs ring-1">{initials}</AvatarFallback>
             </Avatar>
             <span className="truncate font-medium">{user.name}</span>
             <span className="sr-only"> — Signed in account</span>

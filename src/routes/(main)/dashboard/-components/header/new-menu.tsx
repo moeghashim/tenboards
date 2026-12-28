@@ -25,7 +25,7 @@ export function NewMenu() {
       />
       <DropdownMenuContent align="end" sideOffset={6} className="w-48">
         <DropdownMenuGroup>
-          <DropdownMenuItem render={<Link to="/dashboard/products" search={{ new: "1" }} />}>
+          <DropdownMenuItem render={<Link to="/dashboard/products" search={{ new: 1 }} />}>
             <PackagePlus aria-hidden="true" />
             <span>New product</span>
           </DropdownMenuItem>
