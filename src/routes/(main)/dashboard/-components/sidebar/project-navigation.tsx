@@ -58,11 +58,13 @@ function ViewLinks({
 }
 function ProjectItem({
   project,
+  index,
   pathname,
   open,
   toggle,
 }: {
   project: NavigationProject;
+  index: number;
   pathname: string;
   open: boolean;
   toggle: (open: boolean) => void;
@@ -74,13 +76,16 @@ function ProjectItem({
     panel = useRef<HTMLDivElement>(null);
   const active = projectLocation(pathname)?.projectId === project.id;
   const name = `${project.name} views, ${project.status.replaceAll("-", " ")}${project.favorite ? ", starred" : ""}`;
+  const tone = index % 5;
   useEffect(() => router.subscribe("onResolved", () => setFlyout(false)), [router]);
   if (state === "collapsed" && !isMobile)
     return (
       <SidebarMenuItem>
         <Popover open={flyout} onOpenChange={setFlyout}>
           <PopoverTrigger render={<SidebarMenuButton tooltip={project.name} isActive={active} />} aria-label={name}>
-            <FolderOpen aria-hidden="true" />
+            <span className="shell-project-tile" data-tone={tone} aria-hidden="true">
+              <FolderOpen />
+            </span>
             <span>{project.name}</span>
           </PopoverTrigger>
           <PopoverContent side="right" align="start" sideOffset={12} aria-label={`${project.name} project views`}>
@@ -100,7 +105,9 @@ function ProjectItem({
       }}
     >
       <CollapsibleTrigger ref={trigger} render={<SidebarMenuButton isActive={active} />} aria-label={name}>
-        <FolderOpen aria-hidden="true" />
+        <span className="shell-project-tile" data-tone={tone} aria-hidden="true">
+          <FolderOpen />
+        </span>
         <span className="truncate" title={project.name}>
           {project.name}
         </span>
@@ -125,7 +132,7 @@ export function ProjectNavigation({
   const { expanded, toggle } = expansion;
   return (
     <SidebarGroup className="p-0 pb-3" aria-label="Projects navigation">
-      <SidebarGroupLabel className="px-3">Projects</SidebarGroupLabel>
+      <SidebarGroupLabel className="shell-section-label">Projects</SidebarGroupLabel>
       {data.error && (
         <div className="space-y-2 px-3 py-2">
           <p className="text-muted-foreground text-xs">Projects could not be loaded.</p>
@@ -136,10 +143,11 @@ export function ProjectNavigation({
       )}
       {!data.error && data.projects.length > 0 && (
         <SidebarMenu>
-          {data.projects.map((project) => (
+          {data.projects.map((project, index) => (
             <ProjectItem
               key={project.id}
               project={project}
+              index={index}
               pathname={pathname}
               open={expanded.includes(project.id)}
               toggle={(open) => toggle(project.id, open)}

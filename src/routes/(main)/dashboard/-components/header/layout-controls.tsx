@@ -14,7 +14,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { useSidebar } from "@/components/ui/sidebar";
+import { SidebarMenuButton, useSidebar } from "@/components/ui/sidebar";
 import { hasBrand } from "@/lib/brand";
 import { type FontKey, fontOptions } from "@/lib/fonts/registry";
 import type { ContentLayout, NavbarStyle, SidebarCollapsible, SidebarVariant } from "@/lib/preferences/layout";
@@ -137,17 +137,15 @@ export function LayoutControls({ sidebar = false }: { sidebar?: boolean }) {
     <Sheet onOpenChange={() => setResetMessage("")}>
       <SheetTrigger
         render={
-          <Button
-            variant="ghost"
-            size={sidebar ? "default" : "icon"}
-            data-settings-trigger={sidebar ? undefined : "header"}
-            aria-label="Layout settings"
-            className={sidebar ? "px-2 group-data-[collapsible=icon]:px-0" : ""}
-          />
+          sidebar ? (
+            <SidebarMenuButton tooltip="Settings" aria-label="Layout settings" />
+          ) : (
+            <Button variant="ghost" size="icon" data-settings-trigger="header" aria-label="Layout settings" />
+          )
         }
       >
         <Settings />
-        {sidebar && <span className="group-data-[collapsible=icon]:hidden">Settings</span>}
+        {sidebar && <span>Settings</span>}
       </SheetTrigger>
       <SheetContent
         className="gap-0 data-[side=right]:w-full data-[side=right]:sm:max-w-md"
@@ -206,7 +204,7 @@ export function LayoutControls({ sidebar = false }: { sidebar?: boolean }) {
               onChange={(value) => setPreference("sidebar_variant", value as SidebarVariant)}
             />
             <p className="text-muted-foreground text-xs">
-              Every style keeps the floating navigation panel. Inset also frames the content area.
+              Panel runs edge to edge; Floating and Inset keep the rounded navigation panel.
             </p>
             <ChoiceField
               label="When collapsed"

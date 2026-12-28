@@ -322,7 +322,7 @@
       "tasks": ["001-studio-preset", "002-shell"],
       "taskStatuses": {
         "001-studio-preset": "in-review",
-        "002-shell": "planned"
+        "002-shell": "in-review"
       }
     }
   ]

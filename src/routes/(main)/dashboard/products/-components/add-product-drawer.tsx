@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { PackagePlus, X } from "lucide-react";
@@ -61,9 +61,20 @@ const createProductSchema = (categories: Category[], statuses: ProductStatus[]) 
 
 type ProductFormValues = z.infer<ReturnType<typeof createProductSchema>>;
 
-export function AddProductDrawer({ onAddProduct }: { onAddProduct?: (product: Product) => void }) {
+export function AddProductDrawer({
+  autoOpen = false,
+  onClose,
+  onAddProduct,
+}: {
+  autoOpen?: boolean;
+  onClose?: () => void;
+  onAddProduct?: (product: Product) => void;
+}) {
   const { categories, statuses } = useCatalog();
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(autoOpen);
+  useEffect(() => {
+    if (autoOpen) setOpen(true);
+  }, [autoOpen]);
   const productSchema = createProductSchema(categories, statuses);
   const form = useForm<ProductFormValues>({
     resolver: zodResolver(productSchema),
@@ -87,7 +98,10 @@ export function AddProductDrawer({ onAddProduct }: { onAddProduct?: (product: Pr
       swipeDirection="right"
       onOpenChange={(nextOpen) => {
         setOpen(nextOpen);
-        if (!nextOpen) form.reset();
+        if (!nextOpen) {
+          form.reset();
+          onClose?.();
+        }
       }}
     >
       <DrawerTrigger render={<Button size="sm" />}>
@@ -123,6 +137,7 @@ export function AddProductDrawer({ onAddProduct }: { onAddProduct?: (product: Pr
             onAddProduct?.(created);
             setOpen(false);
             form.reset();
+            onClose?.();
             toast({ title: "Product added", description: `${created.name} (${created.sku})`, type: "success" });
           })}
         >

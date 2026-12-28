@@ -31,11 +31,35 @@ export const loadProjectsIndex = createServerFn({ method: "GET" })
 export const loadProjectNavigation = createServerFn({ method: "GET" }).handler(async () => {
   const { requireSession } = await import("@/lib/auth/session.server");
   await requireSession();
-  const { readProjectNavigation } = await import("@/server/data/projects");
-  try {
-    const projects = await readProjectNavigation();
-    return { projects, error: false };
-  } catch {
-    return { projects: [], error: true };
-  }
+  const { readProjectNavigation, readRecentActivity } = await import("@/server/data/projects");
+  const { readUnreadCounts } = await import("@/server/data/unread");
+  const { requestReference } = await import("@/server/request-reference.server");
+  const { relativeDueDate } = await import("./project-search");
+
+  const [projectsResult, unread, notifications] = await Promise.all([
+    readProjectNavigation()
+      .then((projects) => ({ projects, error: false }))
+      .catch(() => ({ projects: [], error: true })),
+    readUnreadCounts().catch((error) => {
+      console.error("Failed to load unread counts:", error);
+      return { email: null, chat: null };
+    }),
+    readRecentActivity({ renderedAt: requestReference(), limit: 5 })
+      .then(({ sampleDate, items }) =>
+        items.map((item) => ({
+          id: item.id,
+          projectId: item.projectId,
+          projectName: item.projectName,
+          detail: item.detail,
+          occurredAt: item.occurredAt,
+          relativeDate: relativeDueDate(item.occurredAt.slice(0, 10), sampleDate),
+        })),
+      )
+      .catch((error) => {
+        console.error("Failed to load recent activity:", error);
+        return [];
+      }),
+  ]);
+
+  return { ...projectsResult, unread, notifications };
 });

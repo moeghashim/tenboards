@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### Changed (v0.16 — Task 002: App shell structure)
+
+- Restructure the app shell across all themes: edge-to-edge `15.75rem` default sidebar (`floating` and `inset` variants preserved) with `--sidebar` surface and `--sidebar-accent` selected-item ring, 30px desktop rows, workspace menu (current workspace, Homepage, GitHub), uppercase 12px section labels, `--chart-1…5` tinted project tiles, and a divided footer with Help & resources, Settings (`LayoutControls`), and the account switcher (with demo progress moved inside the account menu).
+- Update the top bar to an always-divided `--shell-header-height` bar with a `Search or jump to…` (`⌘K`) trigger, Theme toggle, Notifications popover (five most recent workspace activity items with a client-side unread dot), "+ New" menu (opening `/dashboard/products?new=1` for Add product), and Account avatar.
+- Join `StatCard` (`[data-stat]`) grids into a single bordered strip with 1px internal dividers on `sm` and up while keeping mobile's two-column grid.
+- Add session-guarded unread counts (`readUnreadCounts` in `src/server/data/unread.ts`, plus `readRecentActivity` in `src/server/data/projects.ts`) to the dashboard navigation loader with demo/database parity registration and unit test coverage (`scripts/unread-counts-test.ts`).
+
 ### Added (v0.16 — Task 001: Studio colour preset)
 
 - Add the **Studio** (`studio`) colour preset (`src/styles/presets/studio.css`, registered via `npm run generate:presets` after Emerald) with warm neutral surfaces (`--bg`, `--surface`, `--surface-raised`, `--text`, `--text-muted`, `--border`, `--border-strong`, `--sidebar`, `--elevation-low`), an indigo primary (`#4b5bd6` / `#ffffff` in light, `#8e9af3` / `#12131c` in dark) and a dedicated five-colour chart palette, while keeping Cobalt as the default and existing presets unchanged.

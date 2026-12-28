@@ -24,6 +24,9 @@ const projectsInput = z
   .strict();
 const filesInput = projectInput.extend({ id: boundedId.optional() });
 const activityInput = projectInput.extend({ limit: z.number().int().min(1).max(50).default(20) });
+const recentActivityInput = z
+  .object({ renderedAt: z.iso.datetime(), limit: z.number().int().min(1).max(20).default(5) })
+  .strict();
 const timelineInput = taskInput.extend({ renderedAt: z.iso.datetime(), timeZone: z.string().max(80).default("UTC") });
 const homeInput = z.object({ memberId: boundedId.default(SAMPLE_MEMBER), renderedAt: z.iso.datetime() }).strict();
 async function project(repository: ProjectRepository, input: z.input<typeof projectInput>) {
@@ -82,6 +85,18 @@ async function activity(repository: ProjectRepository, input: z.input<typeof act
   const today = requestDate(q.renderedAt);
   return (await repository.activity(q.projectId, q.limit)).map((row) => sampleActivity(row, today));
 }
+async function recentActivity(repository: ProjectRepository, input: z.input<typeof recentActivityInput>) {
+  const q = recentActivityInput.parse(input);
+  const today = requestDate(q.renderedAt);
+  const rows = await repository.projects();
+  const names = new Map(rows.map((p) => [p.id, p.name]));
+  const items = (await Promise.all(rows.map((p) => repository.activity(p.id, q.limit))))
+    .flat()
+    .map((row) => ({ ...sampleActivity(row, today), projectName: names.get(row.projectId) ?? "Project" }))
+    .sort((a, b) => b.occurredAt.localeCompare(a.occurredAt) || b.id.localeCompare(a.id))
+    .slice(0, q.limit);
+  return { sampleDate: today, items };
+}
 async function timeline(repository: ProjectRepository, input: z.input<typeof timelineInput>) {
   const { renderedAt, timeZone, ...q } = timelineInput.parse(input);
   new Intl.DateTimeFormat("en-US", { timeZone }).format(new Date(renderedAt));
@@ -135,6 +150,8 @@ export const demoProjectFiles = (input: z.input<typeof filesInput>) => files(dem
 export const dbProjectFiles = (input: z.input<typeof filesInput>) => files(dbRepository, input);
 export const demoProjectActivity = (input: z.input<typeof activityInput>) => activity(demoRepository, input);
 export const dbProjectActivity = (input: z.input<typeof activityInput>) => activity(dbRepository, input);
+export const demoRecentActivity = (input: z.input<typeof recentActivityInput>) => recentActivity(demoRepository, input);
+export const dbRecentActivity = (input: z.input<typeof recentActivityInput>) => recentActivity(dbRepository, input);
 export const demoProjectTimeline = (input: z.input<typeof timelineInput>) => timeline(demoRepository, input);
 export const dbProjectTimeline = (input: z.input<typeof timelineInput>) => timeline(dbRepository, input);
 export const demoWorkspaceHome = (input: z.input<typeof homeInput>) => home(demoRepository, input);
@@ -173,6 +190,12 @@ export async function readProjectActivity(input: z.input<typeof activityInput>) 
   return readSource(
     () => demoProjectActivity(input),
     () => dbProjectActivity(input),
+  );
+}
+export async function readRecentActivity(input: z.input<typeof recentActivityInput>) {
+  return readSource(
+    () => demoRecentActivity(input),
+    () => dbRecentActivity(input),
   );
 }
 export async function readProjectTimeline(input: z.input<typeof timelineInput>) {

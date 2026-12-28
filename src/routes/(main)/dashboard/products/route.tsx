@@ -3,6 +3,8 @@ import { useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
 
+import { z } from "zod";
+
 import { TablePending } from "@/components/blocks";
 
 import { AddProductDrawer } from "./-components/add-product-drawer";
@@ -17,6 +19,7 @@ const loadCatalog = createServerFn({ method: "GET" }).handler(async () => {
   return readProducts();
 });
 export const Route = createFileRoute("/(main)/dashboard/products")({
+  validateSearch: z.object({ new: z.union([z.string(), z.number()]).optional() }),
   head: () => ({
     meta: [
       { title: "Open Source Product Management Dashboard with shadcn/ui" },
@@ -36,6 +39,8 @@ export const Route = createFileRoute("/(main)/dashboard/products")({
 
 function Page() {
   const data = Route.useLoaderData();
+  const search = Route.useSearch();
+  const navigate = Route.useNavigate();
   const [products, setProducts] = useState<Product[]>(data.products);
 
   useEffect(() => {
@@ -49,6 +54,12 @@ function Page() {
         setProducts={setProducts}
         addAction={
           <AddProductDrawer
+            autoOpen={String(search.new ?? "") === "1"}
+            onClose={() => {
+              if (String(search.new ?? "") === "1") {
+                void navigate({ search: {}, replace: true });
+              }
+            }}
             onAddProduct={(created) => {
               setProducts((current) => [created, ...current]);
             }}

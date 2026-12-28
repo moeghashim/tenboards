@@ -2,7 +2,7 @@ import { useState } from "react";
 
 import { Link } from "@tanstack/react-router";
 
-import { LogOut, UserRound } from "lucide-react";
+import { ChevronsUpDown, LogOut, UserRound } from "lucide-react";
 
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -14,26 +14,61 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { SidebarMenuButton } from "@/components/ui/sidebar";
 import { authError, signOut } from "@/lib/auth/client";
 import type { AuthState } from "@/lib/auth/types";
 import { getInitials } from "@/lib/utils";
+import type { NavigationProject } from "@/navigation/project-destinations";
 
-export function SignedInAccount({ user }: { user: NonNullable<AuthState["user"]> }) {
+import { DemoProgressSection } from "./account-switcher";
+
+export function SignedInAccount({
+  user,
+  projects = [],
+  sidebar = false,
+}: {
+  user: NonNullable<AuthState["user"]>;
+  projects?: readonly NavigationProject[];
+  sidebar?: boolean;
+}) {
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
+  const initials = getInitials(user.name).slice(0, 2);
+
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger render={<Button variant="ghost" size="icon" aria-label={`Signed in as ${user.name}`} />}>
-        <Avatar className="size-8">
-          <AvatarFallback>{getInitials(user.name).slice(0, 2)}</AvatarFallback>
-        </Avatar>
+      <DropdownMenuTrigger
+        render={
+          sidebar ? (
+            <SidebarMenuButton tooltip={user.name} className="mt-1" />
+          ) : (
+            <Button variant="ghost" size="icon" aria-label={`Signed in as ${user.name}`} />
+          )
+        }
+      >
+        {sidebar ? (
+          <>
+            <Avatar className="size-5 shrink-0" aria-hidden="true">
+              <AvatarFallback>{initials}</AvatarFallback>
+            </Avatar>
+            <span className="truncate font-medium">{user.name}</span>
+            <span className="sr-only"> — Signed in account</span>
+            <ChevronsUpDown className="text-muted-foreground ml-auto size-3.5 shrink-0" aria-hidden="true" />
+          </>
+        ) : (
+          <Avatar className="size-8">
+            <AvatarFallback>{initials}</AvatarFallback>
+          </Avatar>
+        )}
       </DropdownMenuTrigger>
       <DropdownMenuContent
         className="w-64 max-w-[calc(100vw-2rem)] space-y-1 rounded-lg"
-        side="bottom"
-        align="end"
+        side={sidebar ? "top" : "bottom"}
+        align={sidebar ? "start" : "end"}
         sideOffset={4}
       >
+        <DemoProgressSection authenticated projects={projects} />
+        <DropdownMenuSeparator />
         <div className="space-y-1 px-2 py-2">
           <p className="font-medium wrap-anywhere">{user.name}</p>
           <p className="text-muted-foreground text-xs wrap-anywhere">{user.email}</p>
