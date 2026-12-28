@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Added (v0.16 — Task 001: Studio colour preset)
+
+- Add the **Studio** (`studio`) colour preset (`src/styles/presets/studio.css`, registered via `npm run generate:presets` after Emerald) with warm neutral surfaces (`--bg`, `--surface`, `--surface-raised`, `--text`, `--text-muted`, `--border`, `--border-strong`, `--sidebar`, `--elevation-low`), an indigo primary (`#4b5bd6` / `#ffffff` in light, `#8e9af3` / `#12131c` in dark) and a dedicated five-colour chart palette, while keeping Cobalt as the default and existing presets unchanged.
+
 ## v0.15.1 — Products card layout (2026-12-18)
 
 Release: [v0.15.1](https://github.com/moeghashim/tenboards/releases/tag/v0.15.1).

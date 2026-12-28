@@ -1,6 +1,6 @@
 # v0.16 — Studio theme and a calmer app shell
 
-Status: **planned**. Contract: PLAN.md Decisions log, "v0.16 Studio theme and shell" (2026-12-28).
+Status: **in progress**. Contract: PLAN.md Decisions log, "v0.16 Studio theme and shell" (2026-12-28).
 
 Goal: add a fourth colour preset, **Studio** (warm neutrals, indigo accent), and give the app shell a flatter, denser structure for every theme. The sidebar runs edge to edge, search moves to the top bar, sections get small uppercase labels, the footer holds Help, Settings and the account, and the top bar gains notifications and a "+ New" menu. Page content does not change.
 

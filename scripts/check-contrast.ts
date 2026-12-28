@@ -67,6 +67,9 @@ try {
             compare("control-edge", surface, 3);
             compare("filter-edge", surface, 3);
           }
+          compare("text", "sidebar");
+          compare("text-muted", "sidebar");
+          compare("ring", "sidebar", 3);
           compare("filter-accent", "filter-fill");
           compare("filter-edge", "filter-fill", 3);
           compare("ring", "filter-fill", 3);
