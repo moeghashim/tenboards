@@ -26,7 +26,7 @@ import {
   SidebarMenuSubItem,
   useSidebar,
 } from "@/components/ui/sidebar";
-import type { ProjectNavigationData } from "@/navigation/project-destinations";
+import type { ProjectNavigationData, ShellUnreadCounts } from "@/navigation/project-destinations";
 import { jumps } from "@/navigation/shortcuts";
 import type {
   AppPath,
@@ -49,6 +49,7 @@ interface NavMainProps {
 
 interface NavItemProps {
   readonly item: NavMainItem;
+  readonly unread?: ShellUnreadCounts;
   readonly isItemActive: (item: NavMainItem) => boolean;
   readonly isSubItemActive: (url: AppPath) => boolean;
   readonly isSubmenuOpen: (item: NavMainParentItem) => boolean;
@@ -56,6 +57,7 @@ interface NavItemProps {
 
 interface NavLinkItemProps {
   readonly item: NavMainLinkItem;
+  readonly unread?: ShellUnreadCounts;
   readonly isActive: boolean;
   readonly showIconFallback: boolean;
 }
@@ -126,6 +128,7 @@ export function NavMain({ items, navigation, expansion }: NavMainProps) {
               <NavItem
                 key={item.id}
                 item={item}
+                unread={navigation.unread}
                 isItemActive={isItemActive}
                 isSubItemActive={isSubItemActive}
                 isSubmenuOpen={isSubmenuOpen}
@@ -192,7 +195,7 @@ function NavSection({
   return (
     <Collapsible open={collapsed || open} onOpenChange={setOpen} className="group/nav-section">
       {!collapsed && (
-        <CollapsibleTrigger className="text-muted-foreground flex h-9 w-full items-center gap-2 rounded-lg px-3 text-[13px]">
+        <CollapsibleTrigger className="shell-section-label flex w-full items-center gap-1">
           {label}
           <ChevronRight className={cn("size-3 transition-transform", open && "rotate-90")} />
         </CollapsibleTrigger>
@@ -202,12 +205,14 @@ function NavSection({
   );
 }
 
-function NavItem({ item, isItemActive, isSubItemActive, isSubmenuOpen }: NavItemProps) {
+function NavItem({ item, unread, isItemActive, isSubItemActive, isSubmenuOpen }: NavItemProps) {
   const { state, isMobile } = useSidebar();
   const isCollapsedDesktop = state === "collapsed" && !isMobile;
 
   if (!hasSubItems(item)) {
-    return <NavLinkItem item={item} isActive={isItemActive(item)} showIconFallback={isCollapsedDesktop} />;
+    return (
+      <NavLinkItem item={item} unread={unread} isActive={isItemActive(item)} showIconFallback={isCollapsedDesktop} />
+    );
   }
 
   if (isCollapsedDesktop) {
@@ -224,8 +229,10 @@ function NavItem({ item, isItemActive, isSubItemActive, isSubmenuOpen }: NavItem
   );
 }
 
-function NavLinkItem({ item, isActive, showIconFallback }: NavLinkItemProps) {
+function NavLinkItem({ item, unread, isActive, showIconFallback }: NavLinkItemProps) {
   const { isMobile, setOpenMobile } = useSidebar();
+  const unreadCount = item.id === "email" ? unread?.email : item.id === "chat" ? unread?.chat : null;
+  const showUnread = typeof unreadCount === "number" && unreadCount > 0;
   return (
     <SidebarMenuItem>
       <SidebarMenuButton
@@ -247,8 +254,14 @@ function NavLinkItem({ item, isActive, showIconFallback }: NavLinkItemProps) {
       >
         <NavLinkIcon item={item} showFallback={showIconFallback} />
         <span>{item.title}</span>
+        {showUnread && (
+          <span className="shell-unread-badge" data-tone={item.id === "email" ? "primary" : "muted"}>
+            <span aria-hidden="true">{unreadCount}</span>
+            <span className="sr-only">{unreadCount} unread</span>
+          </span>
+        )}
       </SidebarMenuButton>
-      <NavItemBadge badge={item.badge} />
+      {!showUnread && <NavItemBadge badge={item.badge} />}
     </SidebarMenuItem>
   );
 }

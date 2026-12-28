@@ -4,7 +4,21 @@ import { searchSchema } from "@/routes/(main)/dashboard/projects/-components/pro
 import { timelineSearch } from "@/routes/(main)/dashboard/projects/-components/timeline-search";
 import type { Project } from "@/server/data/projects.types";
 export type NavigationProject = Pick<Project, "id" | "name" | "status" | "favorite">;
-export type ProjectNavigationData = { projects: NavigationProject[]; error: boolean };
+export type ShellUnreadCounts = { email: number | null; chat: number | null };
+export type ShellNotificationItem = {
+  id: string;
+  projectId: string;
+  projectName: string;
+  detail: string;
+  occurredAt: string;
+  relativeDate: string;
+};
+export type ProjectNavigationData = {
+  projects: NavigationProject[];
+  error: boolean;
+  unread: ShellUnreadCounts;
+  notifications: ShellNotificationItem[];
+};
 export const projectViews = [
   { id: "overview", label: "Overview", icon: LayoutDashboard },
   { id: "board", label: "Board", icon: Columns3 },

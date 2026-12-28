@@ -24,6 +24,7 @@ import {
   dbProjects,
   dbProjectTasks,
   dbProjectTimeline,
+  dbRecentActivity,
   dbWorkspaceHome,
   demoProject,
   demoProjectActivity,
@@ -31,10 +32,12 @@ import {
   demoProjects,
   demoProjectTasks,
   demoProjectTimeline,
+  demoRecentActivity,
   demoWorkspaceHome,
 } from "./projects.ts";
 import { dbRoles, demoRoles } from "./roles.ts";
 import { dbTasks, demoTasks } from "./tasks.ts";
+import { dbUnreadCounts, demoUnreadCounts } from "./unread.ts";
 import { dbUsers, demoUsers } from "./users.ts";
 
 // Each exported domain read owns all of its supported input/variant scenarios here.
@@ -181,6 +184,20 @@ export const readRegistry = [
         input: { projectId },
       })),
     ],
+  }),
+  defineRead({
+    module: "projects",
+    read: "readRecentActivity",
+    demo: demoRecentActivity,
+    db: dbRecentActivity,
+    scenarios: [{ name: "default", input: { renderedAt: "2026-06-20T12:00:00Z", limit: 5 } }],
+  }),
+  defineRead({
+    module: "unread",
+    read: "readUnreadCounts",
+    demo: () => demoUnreadCounts(),
+    db: () => dbUnreadCounts(),
+    scenarios: [{ name: "default", input: undefined }],
   }),
   defineRead({
     module: "projects",

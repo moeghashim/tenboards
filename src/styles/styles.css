@@ -67,12 +67,12 @@
   --chart-4: #d6336c;
   --chart-5: #7c4dff;
   --radius: 0.5rem;
-  --sidebar: var(--surface);
+  --sidebar: var(--surface-raised);
   --sidebar-foreground: var(--text);
   --sidebar-primary: var(--primary);
   --sidebar-primary-foreground: var(--primary-foreground);
-  --sidebar-accent: var(--accent);
-  --sidebar-accent-foreground: var(--accent-foreground);
+  --sidebar-accent: var(--surface);
+  --sidebar-accent-foreground: var(--text);
   --sidebar-border: var(--border);
   --sidebar-ring: var(--ring);
   --space-1: 0.25rem;
@@ -183,6 +183,7 @@
   --text-muted: #b0bacb;
   --border: #343c49;
   --border-strong: #768398;
+  --sidebar: #0c0e12;
   --success: #86efac;
   --success-surface: #142c21;
   --warning: #fde68a;

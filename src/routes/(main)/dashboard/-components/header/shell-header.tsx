@@ -14,31 +14,24 @@ import { type ProjectNavigationData, projectLocation } from "@/navigation/projec
 import { projectRouteTitle, routeCatalog } from "@/navigation/route-catalog";
 
 import { AccountSwitcher } from "./account-switcher";
-import { GitHubRepositoriesMenu } from "./github-repositories-menu";
-import { LayoutControls } from "./layout-controls";
+import { NewMenu } from "./new-menu";
+import { NotificationsMenu } from "./notifications-menu";
 import { SignedInAccount } from "./signed-in-account";
 
 // Ancestor crumbs remain navigable; only the final view is the current page.
 const BreadcrumbLink = createLink((props: ComponentPropsWithRef<"a">) => <a {...props} aria-current={false} />);
 
-type ShellIdentity = { mode: "demo"; accounts: DemoAccount[] } | { mode: "auth"; user: NonNullable<AuthState["user"]> };
+export type ShellIdentity =
+  | { mode: "demo"; accounts: DemoAccount[] }
+  | { mode: "auth"; user: NonNullable<AuthState["user"]> };
 
-export function ShellHeader({ identity }: { identity: ShellIdentity }) {
+export function ShellHeader({ identity, navigation }: { identity: ShellIdentity; navigation: ProjectNavigationData }) {
   const path = useRouterState({ select: (state) => state.location.pathname });
   const project = useRouterState({
     select: (state) =>
       state.matches.find((match) => match.routeId === "/(main)/dashboard/projects/$projectId")?.loaderData?.project,
   });
-  const navigation = useRouterState({
-    select: (s) =>
-      (
-        s.matches.find((m) => m.routeId === "/(main)/dashboard")?.loaderData as
-          | { navigation?: ProjectNavigationData }
-          | undefined
-      )?.navigation,
-  });
-  const projectName =
-    project?.name ?? navigation?.projects.find((p) => p.id === projectLocation(path)?.projectId)?.name;
+  const projectName = project?.name ?? navigation.projects.find((p) => p.id === projectLocation(path)?.projectId)?.name;
   const view = path.split("/").filter(Boolean).at(-1) ?? "overview";
   const projectTitle = projectName ? `Projects / ${projectName} / ${view[0].toUpperCase() + view.slice(1)}` : undefined;
   const entry = routeCatalog.find((item) => item.path === path);
@@ -70,7 +63,7 @@ export function ShellHeader({ identity }: { identity: ShellIdentity }) {
   return (
     <header
       data-scrolled={scrolled}
-      className="bg-background data-[scrolled=true]:bg-card flex h-(--shell-header-height) shrink-0 items-center gap-3 border-b px-4 transition-colors data-[scrolled=false]:border-transparent md:px-6 [html[data-navbar-style=sticky]_&]:sticky [html[data-navbar-style=sticky]_&]:top-0 [html[data-navbar-style=sticky]_&]:z-20"
+      className="bg-background data-[scrolled=true]:bg-card flex h-(--shell-header-height) shrink-0 items-center gap-3 border-b px-4 transition-colors md:px-6 [html[data-navbar-style=sticky]_&]:sticky [html[data-navbar-style=sticky]_&]:top-0 [html[data-navbar-style=sticky]_&]:z-20"
     >
       <SidebarTrigger
         ref={toggleRef}
@@ -137,15 +130,16 @@ export function ShellHeader({ identity }: { identity: ShellIdentity }) {
         <div className="md:hidden">
           <SearchTrigger compact />
         </div>
-        <ThemeSwitcher />
-        <LayoutControls />
-        <div className="hidden sm:block">
-          <GitHubRepositoriesMenu />
+        <div className="mr-1 hidden md:block">
+          <SearchTrigger topbar />
         </div>
+        <ThemeSwitcher />
+        <NotificationsMenu items={navigation.notifications} />
+        <NewMenu />
         {identity.mode === "demo" ? (
-          <AccountSwitcher users={identity.accounts} />
+          <AccountSwitcher users={identity.accounts} projects={navigation.projects} />
         ) : (
-          <SignedInAccount user={identity.user} />
+          <SignedInAccount user={identity.user} projects={navigation.projects} />
         )}
       </div>
     </header>

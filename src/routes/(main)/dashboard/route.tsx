@@ -78,17 +78,12 @@ function DashboardLayout() {
       defaultOpen={defaultOpen}
       style={
         {
-          "--sidebar-width": "18rem",
+          "--sidebar-width": "15.75rem",
           "--sidebar-width-icon": "4.5rem",
         } as CSSProperties
       }
     >
-      <AppSidebar
-        navigation={data.navigation}
-        authenticated={identity.mode === "auth"}
-        variant={variant}
-        collapsible={collapsible}
-      />
+      <AppSidebar navigation={data.navigation} identity={identity} variant={variant} collapsible={collapsible} />
       <SidebarInset
         className={cn(
           "[html[data-content-layout=centered]_&>*]:mx-auto",
@@ -99,7 +94,7 @@ function DashboardLayout() {
           "min-w-0 overflow-x-clip",
         )}
       >
-        <ShellHeader identity={identity} />
+        <ShellHeader identity={identity} navigation={data.navigation} />
         {/* Pages can set data-content-padding="false" to render full-bleed app layouts. */}
         <div
           data-route-content
