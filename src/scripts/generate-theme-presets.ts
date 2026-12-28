@@ -33,7 +33,7 @@ if (!fs.existsSync(presetDir)) {
 
 const outputPath = path.resolve(__dirname, "../lib/preferences/theme.ts");
 
-const presetOrder = ["violet.css", "emerald.css"];
+const presetOrder = ["violet.css", "emerald.css", "studio.css"];
 const files = fs
   .readdirSync(presetDir)
   .filter((file) => file.endsWith(".css"))

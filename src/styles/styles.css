@@ -6,6 +6,7 @@
 /* Theme preset styles: these override CSS variables based on the selected data-theme-preset */
 @import "./presets/violet.css";
 @import "./presets/emerald.css";
+@import "./presets/studio.css";
 @import "./brand.css";
 @import "./ui-overrides.css";
 
@@ -36,6 +37,8 @@
   --accent-violet-dark: #a993ff;
   --accent-emerald-light: #007a52;
   --accent-emerald-dark: #34d399;
+  --accent-studio-light: #4b5bd6;
+  --accent-studio-dark: #8e9af3;
   --background: var(--bg);
   --foreground: var(--text);
   --card: var(--surface);

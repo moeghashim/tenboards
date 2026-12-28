@@ -35,6 +35,14 @@ export const THEME_PRESET_OPTIONS = [
       dark: "#34d399",
     },
   },
+  {
+    label: "Studio",
+    value: "studio",
+    primary: {
+      light: "#4b5bd6",
+      dark: "#8e9af3",
+    },
+  },
 ] as const;
 
 export const THEME_PRESET_VALUES = THEME_PRESET_OPTIONS.map((p) => p.value);
