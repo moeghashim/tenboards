@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { createFileRoute } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
@@ -42,9 +42,13 @@ function Page() {
   const search = Route.useSearch();
   const navigate = Route.useNavigate();
   const [products, setProducts] = useState<Product[]>(data.products);
+  // Products added in this session live only in client state (demo mode). Keep
+  // them when the loader refetches, e.g. after the ?new=1 drawer param is cleared.
+  const added = useRef<Product[]>([]);
 
   useEffect(() => {
-    setProducts(data.products);
+    const ids = new Set(data.products.map((p) => p.id));
+    setProducts([...added.current.filter((p) => !ids.has(p.id)), ...data.products]);
   }, [data.products]);
 
   return (
@@ -61,6 +65,7 @@ function Page() {
               }
             }}
             onAddProduct={(created) => {
+              added.current = [created, ...added.current];
               setProducts((current) => [created, ...current]);
             }}
           />

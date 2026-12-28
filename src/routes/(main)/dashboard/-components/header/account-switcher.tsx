@@ -1,4 +1,4 @@
-import { useContext, useState } from "react";
+import { useContext, useSyncExternalStore } from "react";
 
 import { Link } from "@tanstack/react-router";
 
@@ -58,6 +58,28 @@ export function DemoProgressSection({
   );
 }
 
+// One selected sample identity for every account menu in the shell (sidebar
+// footer and top bar). Client-only state; the server and first client render
+// both use the first account, so hydration matches.
+let selectedDemoAccount: string | undefined;
+const demoAccountListeners = new Set<() => void>();
+function subscribeDemoAccount(listener: () => void) {
+  demoAccountListeners.add(listener);
+  return () => demoAccountListeners.delete(listener);
+}
+function setSelectedDemoAccount(id: string) {
+  selectedDemoAccount = id;
+  for (const listener of demoAccountListeners) listener();
+}
+function useSelectedDemoAccount() {
+  const id = useSyncExternalStore(
+    subscribeDemoAccount,
+    () => selectedDemoAccount,
+    () => undefined,
+  );
+  return [id, setSelectedDemoAccount] as const;
+}
+
 export function AccountSwitcher({
   users,
   projects = [],
@@ -73,7 +95,8 @@ export function AccountSwitcher({
   readonly projects?: readonly NavigationProject[];
   readonly sidebar?: boolean;
 }) {
-  const [activeId, setActiveId] = useState(users[0]?.id);
+  const [selectedId, setActiveId] = useSelectedDemoAccount();
+  const activeId = selectedId ?? users[0]?.id;
   const activeUser = users.find((user) => user.id === activeId) ?? users[0];
 
   if (!activeUser) {
