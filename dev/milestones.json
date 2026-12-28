@@ -315,6 +315,15 @@
         "002-users": "merged",
         "003-products": "merged"
       }
+    },
+    {
+      "id": "v0.16-studio-shell",
+      "status": "planned",
+      "tasks": ["001-studio-preset", "002-shell"],
+      "taskStatuses": {
+        "001-studio-preset": "planned",
+        "002-shell": "planned"
+      }
     }
   ]
 }
