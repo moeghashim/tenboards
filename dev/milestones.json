@@ -318,11 +318,11 @@
     },
     {
       "id": "v0.16-studio-shell",
-      "status": "in-progress",
+      "status": "done",
       "tasks": ["001-studio-preset", "002-shell"],
       "taskStatuses": {
-        "001-studio-preset": "in-review",
-        "002-shell": "in-review"
+        "001-studio-preset": "merged",
+        "002-shell": "merged"
       }
     }
   ]

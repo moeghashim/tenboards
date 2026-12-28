@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## v0.16.0 — Studio theme and calmer shell (2026-12-28)
+
+Release: [v0.16.0](https://github.com/moeghashim/tenboards/releases/tag/v0.16.0). Merged as #115 and #116. Adds the Studio preset and restructures the app shell for every theme; page content is unchanged. All 424 theme contrast checks pass.
 
 ### Changed (v0.16 — Task 002: App shell structure)
 
@@ -8,6 +10,11 @@
 - Update the top bar to an always-divided `--shell-header-height` bar with a `Search or jump to…` (`⌘K`) trigger, Theme toggle, Notifications popover (five most recent workspace activity items with a client-side unread dot), "+ New" menu (opening `/dashboard/products?new=1` for Add product), and Account avatar.
 - Join `StatCard` (`[data-stat]`) grids into a single bordered strip with 1px internal dividers on `sm` and up while keeping mobile's two-column grid.
 - Add session-guarded unread counts (`readUnreadCounts` in `src/server/data/unread.ts`, plus `readRecentActivity` in `src/server/data/projects.ts`) to the dashboard navigation loader with demo/database parity registration and unit test coverage (`scripts/unread-counts-test.ts`).
+
+### Fixed (v0.16 — review)
+
+- The "+ New → New product" link uses `?new=1` (not a JSON-encoded string), and products added in the session survive a Products loader refetch.
+- The sidebar and top-bar account menus share one selected demo identity; the sidebar account avatar is visible on the sidebar surface; account emails are no longer capitalised.
 
 ### Added (v0.16 — Task 001: Studio colour preset)
 
